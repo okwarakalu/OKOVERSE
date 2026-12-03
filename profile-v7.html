@@ -1,5 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OKOVERSE Profile</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:80px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:80px;transition:opacity .25s ease,transform .25s ease}
+body.page-out{opacity:0;transform:translateY(8px)}
 body[data-theme="light"]{background:#EEF1F5;color:#0A1931}
 header{background:#081226;color:#fff;display:flex;gap:10px;align-items:center;padding:13px;position:sticky;top:0;z-index:10}
 body[data-theme="light"] header{background:#fff;color:#0A1931}
@@ -34,7 +35,7 @@ body[data-theme="light"] .bottom{background:#fff}
 <button class="dItem" onclick="go('report')">🚨 Report - Customer Care</button>
 <button class="dItem" onclick="go('theme')">☀️ Dark / Bright</button>
 <button class="dItem" onclick="go('settings')">⚙️ Settings</button>
-<button class="dItem" onclick="location.href='signup-test.html?view=login'" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
+<button class="dItem" onclick="goSmooth('signup-test.html?view=login')" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
 <div id="bg" class="bg hidden" onclick="closeD()"></div>
 <div class="card" style="display:flex;gap:12px;align-items:center"><div><img id="pp" src="https://via.placeholder.com/100" style="width:84px;height:84px;border-radius:50%;border:3px solid #D4AF37"><br><label style="background:#0A1931;border:1px solid #D4AF37;padding:5px 8px;border-radius:20px;font-size:11px">📷 Change<input type="file" id="pi" accept="image/*" hidden></label></div><div><h2 style="margin:0">Yusuf Musa ✓</h2><p style="font-size:12px;margin:3px 0">Premium • Abuja - Wuse<br>Trust: 8/10<br>Keys: <span id="kb">15</span> • Accepted: 12 • Completed: 9<br>Gender: Male • Rented name only in Rooms</p></div></div>
 <div class="card"><h3>⭐ Top 3 Skills</h3><div id="ts"></div><button class="smallBtn" onclick="openPage('My Skills')">✏️ Edit My Skills</button></div>
@@ -48,10 +49,11 @@ body[data-theme="light"] .bottom{background:#fff}
 <button class="gBtn" onclick="openPage('Gift Me')">🎁 Gift Me</button><button class="gBtn" onclick="openPage('Clients')">👥 Clients</button>
 <button class="gBtn" onclick="openPage('My People')">👨‍👩‍👧 My People</button><button class="gBtn" onclick="openPage('Clubs')">🏆 Clubs</button>
 </div></div>
-<div class="bottom"><button class="home" onclick="location.href='homepage-test.html'">🏠 HOME</button><button class="prof" onclick="window.scrollTo({top:0,behavior:'smooth'})">👤 PROFILE</button></div>
+<div class="bottom"><button class="home" onclick="goSmooth('homepage-test.html')">🏠 HOME</button><button class="prof" onclick="window.scrollTo({top:0,behavior:'smooth'})">👤 PROFILE</button></div>
 <div id="m" class="modal hidden"><div class="box"><div style="display:flex;gap:8px;align-items:center"><button onclick="closeM()" style="width:36px;height:36px;border-radius:50%;border:none;font-size:18px">←</button><h2 id="mt" style="margin:0"></h2></div><div id="mb"></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <script>
+function goSmooth(u){document.body.classList.add('page-out');setTimeout(()=>{window.location.href=u},220)}
 let skills=["Plumbing","Driving","Tailoring"],keys=15,myCV=null,rented="",gender="Male";
 let friends=["Ade Johnson","Fatima Bello"],reqs=["Chidi Okafor","Aisha Store"];
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}
@@ -61,7 +63,7 @@ function closeM(){document.getElementById('m').classList.add('hidden')}
 function openD(){document.getElementById('drawer').classList.remove('hidden');document.getElementById('bg').classList.remove('hidden')}
 function closeD(){document.getElementById('drawer').classList.add('hidden');document.getElementById('bg').classList.add('hidden')}
 function setT(t){document.body.setAttribute('data-theme',t);localStorage.setItem('okoverse-theme',t)};setT(localStorage.getItem('okoverse-theme')||'dark');
-function go(x){closeD();if(x==='theme'){setT(document.body.getAttribute('data-theme')==='dark'?'light':'dark');toast('Theme: '+document.body.getAttribute('data-theme'));return}if(x==='history')openM('History','<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p><p>⏳ Driver - Accepted</p><p>Live updates on Homepage.</p>');if(x==='settings')openM('Settings','<p>Language: English (Only)</p><p>Notifications: Always ON</p><p>Privacy: Everyone can see my posts</p><p>Gender: Male</p>');if(x==='report')openM('Report - Customer Care','<p>Choose where to send report. Write it inside that app.</p><button class="act" onclick="location.href=\'mailto:support@okoverse.com\'">📧 Email Customer Care</button><button class="act" onclick="window.open(\'https://t.me/OKOVERSE_support\')">✈️ Telegram</button><button class="act" onclick="window.open(\'https://chat.google.com/\')">💬 Google Chat</button>')}
+function go(x){closeD();if(x==='theme'){setT(document.body.getAttribute('data-theme')==='dark'?'light':'dark');toast('Theme: '+document.body.getAttribute('data-theme'));return}if(x==='history')openM('History','<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p><p>⏳ Driver - Accepted</p>');if(x==='settings')openM('Settings','<p>Language: English (Only)</p><p>Notifications: Always ON</p><p>Privacy: Everyone can see my posts</p><p>Gender: Male</p>');if(x==='report')openM('Report - Customer Care','<p>Choose where to send report. Write it inside that app.</p><button class="act" onclick="location.href=\'mailto:support@okoverse.com\'">📧 Email Customer Care</button><button class="act" onclick="window.open(\'https://t.me/OKOVERSE_support\')">✈️ Telegram</button><button class="act" onclick="window.open(\'https://chat.google.com/\')">💬 Google Chat</button>')}
 document.getElementById('pi').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;document.getElementById('pp').src=URL.createObjectURL(f);toast('Photo updated ✓')});
 function joinClub(t){if(t==='Men Only'&&gender!=='Male')return toast('Men Only is for Male users');if(t==='Women Only'&&gender!=='Female')return toast('Women Only is for Female users');let n=rented||'Yusuf Musa';closeM();toast('Joined '+t+' as '+n+' ✓');setTimeout(()=>openM(t+' Room','<p>You entered as: <b>'+n+'</b></p><p>Rented username ONLY here.</p><input placeholder="Type message..."><button class="act" onclick="toast(\'Message sent ✓\')">Send</button>'),300)}
 function acc(i){let f=reqs.splice(i,1)[0];friends.push(f);openPage('My People');toast(f+' accepted ✓')}
