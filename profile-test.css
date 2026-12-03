@@ -1,87 +1,34 @@
-let mySkills=["Plumbing","Driving","Tailoring"];
-let keys=15, completed=9;
-let myCV=null;
-let rentedUsername="";
-let isVisitor = new URLSearchParams(location.search).get('view')==='visitor';
-
-function renderTopSkills(){ document.getElementById('topSkills').innerHTML = mySkills.slice(0,3).map(s=>`<span class="skillTag">${s}</span>`).join(''); }
-function renderCVStatus(){ document.getElementById('cvStatus').textContent = myCV ? `CV ready: ${myCV.name} - Tap Open CV Portal to view full CV.` : 'No CV uploaded yet.'; }
-function openModal(t,h){ document.getElementById('modalTitle').textContent=t; document.getElementById('modalBody').innerHTML=h; document.getElementById('pageModal').classList.remove('hidden'); }
-document.getElementById('closeModal').onclick=()=>document.getElementById('pageModal').classList.add('hidden');
-
-// THEME - SHARED ACROSS ALL PAGES
-function setTheme(t){ document.body.setAttribute('data-theme',t); localStorage.setItem('okoverse-theme',t); }
-const savedTheme = localStorage.getItem('okoverse-theme') || 'dark'; setTheme(savedTheme);
-document.getElementById('themeDrawerBtn').onclick=()=>{ setTheme(document.body.getAttribute('data-theme')==='dark'?'light':'dark'); alert('Theme changed to '+document.body.getAttribute('data-theme')+' - Same on all pages.'); };
-
-// DRAWER
-const drawer=document.getElementById('drawer'), drawerBg=document.getElementById('drawerBg');
-function openDrawer(){ drawer.classList.remove('hidden'); drawerBg.classList.remove('hidden'); }
-function closeDrawer(){ drawer.classList.add('hidden'); drawerBg.classList.add('hidden'); }
-document.getElementById('menuBtn').onclick=openDrawer; document.getElementById('closeDrawer').onclick=closeDrawer; drawerBg.onclick=closeDrawer;
-document.getElementById('reportBtn').onclick=()=>{ closeDrawer(); openModal('Report - Customer Care',`<textarea id="reportText" placeholder="Describe problem..."></textarea><button onclick="alert('Report sent to Customer Care!')">Send Report</button><hr><button onclick="window.location.href='mailto:support@okoverse.com'">📧 Email</button><button onclick="window.open('https://t.me/OKOVERSE_support','_blank')">✈️ Telegram</button><button onclick="window.open('https://chat.google.com/','_blank')">💬 Google Chat</button>`); };
-document.getElementById('historyDrawerBtn').onclick=()=>{ closeDrawer(); openModal('History',`<p>✅ Plumber Needed - Completed - ₦25,000</p><p>✅ Pick Up Package - Completed - ₦3,500</p><p>⏳ Driver Job - Accepted</p><p class="small">Live updates appear on Homepage.</p>`); };
-document.getElementById('settingsBtn').onclick=()=>{ closeDrawer(); openModal('Settings',`<p><b>Language:</b> English (Only)</p><p><b>Notifications:</b> Always ON</p><p><b>Privacy:</b> Everyone can see my posts</p>`); };
-document.getElementById('logoutBtn').onclick=()=>{ if(confirm('Logout? Go to Sign Up / Login.')) window.location.href='signup-test.html'; };
-
-// NAV - HOME <-> PROFILE SHIFT
-document.getElementById('homeBtn').onclick=()=>{ window.location.href='homepage-test.html'; };
-document.getElementById('profileBtn2').onclick=()=>{ window.scrollTo({top:0,behavior:'smooth'}); };
-document.getElementById('topSkillsBtn').onclick=()=>openModal('My Skills', pages["My Skills"]);
-
-// PHOTO
-document.getElementById('photoInput').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; document.getElementById('profilePhoto').src=URL.createObjectURL(f); alert('Profile photo updated!'); });
-
-// CV PORTAL - SINGLE BUTTON - GALLERY / CAMERA - OWNER EDIT, VISITOR VIEW ONLY
-function cvHTML(){
-  if(!myCV && isVisitor) return `<p>Owner has not uploaded CV yet.</p>`;
-  if(!myCV) return `<p><b>Upload your CV:</b></p>
-  <p>Choose - Snap with Camera or Upload from Gallery:</p>
-  <label>📷 Snap / Upload CV Photo</label><input type="file" id="cvFile" accept="image/*" capture="environment">
-  <label>🖼️ Upload from Gallery (Image / PDF)</label><input type="file" id="cvFile2" accept="image/*,.pdf">
-  <input id="cvName" placeholder="Full Name - e.g. Yusuf Musa">
-  <input id="cvPhone" placeholder="Phone">
-  <input id="cvSkills" placeholder="Skills - e.g. Plumbing, Driving">
-  <textarea id="cvExp" placeholder="Experience..."></textarea>
-  <button onclick="saveCV()">Save CV</button>`;
-  let html = `<p><b>${isVisitor?'Viewing as Visitor - View Only':'Your Full CV'}</b></p><div class="fullCV"><b>${myCV.name}</b><br>📞 ${myCV.phone}<br><b>Skills:</b> ${myCV.skills}<br><br><b>Experience:</b><br>${myCV.experience}</div>`;
-  if(myCV.photo) html+=`<img src="${myCV.photo}" style="width:100%;border-radius:10px;margin-top:10px">`;
-  if(!isVisitor) html+=`<hr><p><b>Update CV:</b></p><label>📷 Snap / Upload New CV</label><input type="file" id="cvFile" accept="image/*" capture="environment"><label>🖼️ Gallery / PDF</label><input type="file" id="cvFile2" accept="image/*,.pdf"><input id="cvName" value="${myCV.name}"><input id="cvPhone" value="${myCV.phone}"><input id="cvSkills" value="${myCV.skills}"><textarea id="cvExp">${myCV.experience}</textarea><button onclick="saveCV()">Update CV</button>`;
-  else html+=`<p class="small">Visitors cannot update CV.</p>`;
-  return html;
-}
-document.getElementById('cvPortalBtn').onclick=()=>openModal('CV Portal', cvHTML());
-window.saveCV=function(){
-  const name=document.getElementById('cvName').value, phone=document.getElementById('cvPhone').value, skills=document.getElementById('cvSkills').value, exp=document.getElementById('cvExp').value;
-  if(!name) return alert('Enter name');
-  let photo = myCV ? myCV.photo : '';
-  const f=document.getElementById('cvFile').files[0] || document.getElementById('cvFile2').files[0];
-  if(f) photo=URL.createObjectURL(f);
-  myCV={name,phone,skills,experience:exp,photo}; renderCVStatus(); alert('CV saved! Tap CV Portal again to view full CV.'); document.getElementById('pageModal').classList.add('hidden');
-};
-
-const pages={
-"My Skills":`<p>List up to 10 skills. Top 3 show on profile.</p>${Array.from({length:10},(_,i)=>`<input id="skill${i}" placeholder="Skill ${i+1}" value="${mySkills[i]||''}">`).join('')}<button onclick="saveSkills()">Save My Skills</button>`,
-"Rent Username":`<p><b>Rent Username</b></p><p>You appear by username in rooms/posts, not profile name.</p><p>Current: <b>${rentedUsername||'Yusuf Musa'}</b></p><input id="rentUserInput" placeholder="@e.g. @YusufWorks"><select><option>1 Day</option><option>7 Days</option><option>30 Days</option></select><button onclick="rentUsernameNow()">Rent Username</button>`,
-"Post Errand":`<input placeholder="Errand Title"><input placeholder="Location"><input placeholder="Price ₦"><textarea placeholder="Details..."></textarea><button onclick="postNow('Errand')">Post Errand</button>`,
-"Post Vacancy":`<input placeholder="Job Title"><input placeholder="Company"><select><option>Male Only</option><option>Female Only</option><option>Both</option></select><input placeholder="Salary ₦"><textarea placeholder="Details..."></textarea><button onclick="postNow('Vacancy')">Post Vacancy</button>`,
-"Post Product":`<input placeholder="Product Name"><input placeholder="Price ₦"><p>Up to 3 Photos:</p><input type="file" accept="image/*"><input type="file" accept="image/*"><input type="file" accept="image/*"><p>Video (optional):</p><input type="file" accept="video/*"><button onclick="postNow('Product')">Post Product</button>`,
-"Sell Property":`<input placeholder="Property Title"><input placeholder="Location"><input placeholder="Price ₦"><select><option>For Sale</option><option>For Rent</option></select><input type="file" accept="image/*"><textarea placeholder="Details..."></textarea><button onclick="postNow('Property')">Post Property</button>`,
-"Key Shop":`<p><b>Key Shop - Buy Keys</b></p><select><option>10 Keys - ₦1,000</option><option>50 Keys - ₦4,500</option><option>100 Keys - ₦8,000</option></select><button onclick="buyKeys()">Buy Keys</button><p><b>Verified Agents:</b><br>Ade - 0123456789 - GTBank<br>Fatima - 9876543210 - Access Bank</p>`,
-"My Key Bag":`<p><b>My Key Bag</b></p><p>Balance: <b>${keys} Keys</b></p><p>Keys are safe here.</p><button onclick="alert('History: Bought 20, Used 5, Balance 15')">View Key History</button>`,
-"Share Keys":`<label>Recipient Wallet / Key Bag ID</label><input id="shareWallet" placeholder="e.g. OKO-123456"><label>Amount</label><input id="shareAmt" type="number" placeholder="5"><p>Balance: ${keys} Keys</p><button onclick="shareKeysNow()">Send Keys</button>`,
-"Watch Me":`<p><b>Watch Me - Video Intro</b></p><input type="file" id="watchVideo" accept="video/*"><button onclick="uploadWatchMe()">Upload Watch Me Video</button><div id="watchPreview"></div>`,
-"Gift Me":`<p><b>Gift Me - Request a Gift</b></p><p>Valid for <b>1 Day</b> only. General users can gift you.</p><input placeholder="What gift do you need?"><textarea placeholder="Describe..."></textarea><button onclick="postNow('Gift Me Request - 1 Day')">Post Gift Me (1 Day)</button>`,
-"Clients":`<p><b>Clients - Friends List</b></p><div id="clientsList"></div>`,
-"My People":`<p><b>My People - Create Room</b></p><input placeholder="Room Name"><label><input type="checkbox"> Ade Johnson ✓</label><br><label><input type="checkbox"> Fatima Bello ✓</label><br><label><input type="checkbox"> Chidi Okafor ✓</label><br><button onclick="alert('Room created! Invites sent.')">Create Room</button>`,
-"Clubs":`<p><b>Clubs</b></p><button onclick="alert('Joined Men Only Club')">👨 Men Only Club</button><button onclick="alert('Joined Women Only Club')">👩 Women Only Club</button><button onclick="alert('Joined General Club')">👨‍👩‍👧 General Club</button>`
-};
-document.querySelectorAll('[data-page]').forEach(b=>{ b.onclick=()=>{ openModal(b.dataset.page, pages[b.dataset.page]); if(b.dataset.page==='Clients'){ document.getElementById('clientsList').innerHTML=[{n:'Ade Johnson',s:'🟢 Online'},{n:'Fatima Bello',s:'⚫ Offline'},{n:'Chidi Okafor',s:'🟢 Online'},{n:'Aisha Store',s:'🟢 Online'}].map(c=>`<div class="clientRow"><span>👤 ${c.n}</span><span>${c.s}</span></div>`).join(''); } }; });
-
-window.saveSkills=function(){ mySkills=[]; for(let i=0;i<10;i++){ const v=document.getElementById('skill'+i).value.trim(); if(v) mySkills.push(v); } renderTopSkills(); alert(`Saved ${mySkills.length} skills!`); document.getElementById('pageModal').classList.add('hidden'); };
-window.rentUsernameNow=function(){ const v=document.getElementById('rentUserInput').value.trim(); if(!v) return alert('Enter username'); rentedUsername=v; alert(`Rented ${v}!`); document.getElementById('pageModal').classList.add('hidden'); };
-window.postNow=function(t){ alert(`${t} posted! It will appear on Homepage Live Feed.`); document.getElementById('pageModal').classList.add('hidden'); };
-window.buyKeys=function(){ keys+=10; document.getElementById('keysBalTop').textContent=keys; alert('Bought 10 Keys! Balance: '+keys); document.getElementById('pageModal').classList.add('hidden'); };
-window.shareKeysNow=function(){ const w=document.getElementById('shareWallet').value; const a=parseInt(document.getElementById('shareAmt').value); if(!w||!a) return alert('Enter Wallet ID + Amount'); if(a>keys) return alert('Not enough Keys'); keys-=a; document.getElementById('keysBalTop').textContent=keys; alert(`Sent ${a} Keys to ${w}`); document.getElementById('pageModal').classList.add('hidden'); };
-window.uploadWatchMe=function(){ const f=document.getElementById('watchVideo').files[0]; if(!f) return alert('Choose video first'); const url=URL.createObjectURL(f); document.getElementById('watchPreview').innerHTML=`<video controls style="width:100%;border-radius:10px" src="${url}"></video>`; alert('Watch Me video uploaded!'); };
-renderTopSkills(); renderCVStatus();
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:76px}
+body[data-theme="light"]{background:#f2f2f2;color:#000}
+body[data-theme="light"] .card,body[data-theme="light"] .modalBox{background:#fff;color:#000}
+body[data-theme="light"] .gBtn{background:#fff;color:#0A1931}
+header{background:#0A1931;color:#fff;display:flex;align-items:center;gap:10px;padding:12px;position:sticky;top:0;z-index:10}
+.logo{background:#D4AF37;color:#0A1931;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+header h1{margin:0;font-size:17px}header p{margin:0;font-size:11px;color:#D4AF37}
+.card{background:#13294B;margin:10px;padding:12px;border-radius:12px;border-left:3px solid #D4AF37}
+.profileCard{display:flex;gap:12px;align-items:center}
+.profileLeft{position:relative;flex-shrink:0}
+#profilePhoto{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #D4AF37}
+.photoBtn{position:absolute;bottom:-4px;left:0;background:#0A1931;color:#fff;padding:4px 7px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid #D4AF37}
+.profileInfo h2{margin:0;font-size:18px}.profileInfo p{margin:3px 0;font-size:12px}
+.trustBar{background:#0005;height:8px;border-radius:10px;overflow:hidden}.trustBar div{background:#D4AF37;height:100%}
+.small{font-size:12px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gBtn{background:#0A1931;color:#fff;border:1px solid #D4AF37;padding:12px 6px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.bigBtn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;background:#D4AF37;color:#0A1931;font-size:14px}
+.smallBtn{padding:9px 12px;border-radius:9px;border:1px solid #ddd;background:#fff;color:#000;cursor:pointer;margin-top:6px;font-size:13px}
+.skillTag{display:inline-block;background:#D4AF37;color:#0A1931;padding:5px 9px;border-radius:20px;font-weight:800;margin:3px;font-size:12px}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:320px;background:#fff;color:#000;z-index:60;padding:14px;box-shadow:0 0 20px #0005;overflow:auto}
+.drawerBg{position:fixed;inset:0;background:#0005;z-index:55}
+.drawerTop{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px}
+.dItem{width:100%;text-align:left;padding:13px;border:none;border-bottom:1px solid #eee;background:#fff;font-size:14px;cursor:pointer}.logout{color:red;font-weight:800}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#0008;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modalBox{background:#13294B;color:#fff;width:100%;max-width:500px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.modalBox input,.modalBox select,.modalBox textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin:5px 0}
+.modalBox button{padding:11px;border:none;border-radius:9px;background:#D4AF37;color:#0A1931;font-weight:800;cursor:pointer;margin-top:6px;width:100%}
+.modalBox .fullCV{white-space:pre-wrap;background:#fff;color:#000;padding:12px;border-radius:9px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:8px;gap:8px;border-top:1px solid #ddd}
+.bottom button{flex:1;padding:12px;border-radius:10px;font-weight:800;border:none;cursor:pointer;font-size:13px}.home{background:#D4AF37;color:#0A1931}.profile{background:#0A1931;color:#fff}
+.clientRow{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #eee}
