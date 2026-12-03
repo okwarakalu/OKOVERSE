@@ -4,55 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OKOVERSE - My Profile</title>
-<link rel="stylesheet" href="profile-test.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:76px}
+body[data-theme="light"]{background:#f2f2f2;color:#000}
+body[data-theme="light"] .card,body[data-theme="light"] .modalBox{background:#fff;color:#000}
+body[data-theme="light"] .gBtn{background:#fff;color:#0A1931}
+header{background:#0A1931;color:#fff;display:flex;align-items:center;gap:10px;padding:12px;position:sticky;top:0;z-index:10}
+.logo{background:#D4AF37;color:#0A1931;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex-shrink:0}
+header h1{margin:0;font-size:17px}header p{margin:0;font-size:11px;color:#D4AF37}
+.card{background:#13294B;margin:10px;padding:12px;border-radius:12px;border-left:3px solid #D4AF37}
+.profileCard{display:flex;gap:12px;align-items:center}
+.profileLeft{position:relative;flex-shrink:0}
+#profilePhoto{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #D4AF37;background:#ddd}
+.photoBtn{position:absolute;bottom:-4px;left:0;background:#0A1931;color:#fff;padding:4px 7px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid #D4AF37}
+.profileInfo h2{margin:0;font-size:18px}.profileInfo p{margin:3px 0;font-size:12px}
+.trustBar{background:#0005;height:8px;border-radius:10px;overflow:hidden}.trustBar div{background:#D4AF37;height:100%}
+.small{font-size:12px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gBtn{background:#0A1931;color:#fff;border:1px solid #D4AF37;padding:12px 6px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.bigBtn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer;background:#D4AF37;color:#0A1931;font-size:14px}
+.smallBtn{padding:9px 12px;border-radius:9px;border:1px solid #ddd;background:#fff;color:#000;cursor:pointer;margin-top:6px;font-size:13px}
+.skillTag{display:inline-block;background:#D4AF37;color:#0A1931;padding:5px 9px;border-radius:20px;font-weight:800;margin:3px;font-size:12px}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:320px;background:#fff;color:#000;z-index:60;padding:14px;box-shadow:0 0 20px #0005;overflow:auto}
+.drawerBg{position:fixed;inset:0;background:#0005;z-index:55}
+.drawerTop{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding-bottom:10px}
+.dItem{width:100%;text-align:left;padding:13px;border:none;border-bottom:1px solid #eee;background:#fff;font-size:14px;cursor:pointer}.logout{color:red;font-weight:800}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#0008;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.modalBox{background:#13294B;color:#fff;width:100%;max-width:500px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.modalBox input,.modalBox select,.modalBox textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin:5px 0}
+.modalBox button{padding:11px;border:none;border-radius:9px;background:#D4AF37;color:#0A1931;font-weight:800;cursor:pointer;margin-top:6px;width:100%}
+.modalBox .fullCV{white-space:pre-wrap;background:#fff;color:#000;padding:12px;border-radius:9px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;padding:8px;gap:8px;border-top:1px solid #ddd}
+.bottom button{flex:1;padding:12px;border-radius:10px;font-weight:800;border:none;cursor:pointer;font-size:13px}.home{background:#D4AF37;color:#0A1931}.profile{background:#0A1931;color:#fff}
+.clientRow{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #eee}
+</style>
 </head>
 <body data-theme="dark">
-<header>
-<button id="menuBtn">☰</button>
-<div class="logo">O</div>
-<div><h1>OKOVERSE</h1><p>My Profile</p></div>
-</header>
-
-<div id="drawer" class="drawer hidden">
-<div class="drawerTop"><div class="logo">O</div><div><b>OKOVERSE</b><p>Folder Menu</p></div><button id="closeDrawer">✕</button></div>
+<header><button id="menuBtn">☰</button><div class="logo">O</div><div><h1>OKOVERSE</h1><p>My Profile</p></div></header>
+<div id="drawer" class="drawer hidden"><div class="drawerTop"><div class="logo">O</div><div><b>OKOVERSE</b><p>Folder Menu</p></div><button id="closeDrawer">✕</button></div>
 <button class="dItem" id="historyDrawerBtn">📜 History</button>
 <button class="dItem" id="reportBtn">🚨 Report - Customer Care</button>
 <button class="dItem" id="themeDrawerBtn">☀️ Dark / Bright</button>
 <button class="dItem" id="settingsBtn">⚙️ Settings</button>
-<button class="dItem logout" id="logoutBtn">🚪 Logout</button>
-</div>
+<button class="dItem logout" id="logoutBtn">🚪 Logout</button></div>
 <div id="drawerBg" class="drawerBg hidden"></div>
 
-<div class="card profileCard">
-<div class="profileLeft">
-<img id="profilePhoto" src="https://via.placeholder.com/100" alt="Profile">
-<label class="photoBtn">📷 Change<input type="file" id="photoInput" accept="image/*" hidden></label>
-</div>
-<div class="profileInfo">
-<h2>Yusuf Musa ✓</h2>
-<p>Premium Member • Abuja - Wuse</p>
-<p><b>Trust:</b> 8 / 10</p>
-<div class="trustBar"><div style="width:80%"></div></div>
-<p><b>Keys:</b> <span id="keysBalTop">15</span> • <b>Accepted:</b> 12 • <b>Completed:</b> <span id="completedTop">9</span></p>
-</div>
-</div>
+<div class="card profileCard"><div class="profileLeft"><img id="profilePhoto" src="https://via.placeholder.com/100"><label class="photoBtn">📷 Change<input type="file" id="photoInput" accept="image/*" hidden></label></div><div class="profileInfo"><h2>Yusuf Musa ✓</h2><p>Premium Member • Abuja - Wuse</p><p><b>Trust:</b> 8 / 10</p><div class="trustBar"><div style="width:80%"></div></div><p><b>Keys:</b> <span id="keysBalTop">15</span> • <b>Accepted:</b> 12 • <b>Completed:</b> <span id="completedTop">9</span></p></div></div>
 
-<div class="card">
-<h3>⭐ Top 3 Skills</h3>
-<div id="topSkills"></div>
-<button class="smallBtn" id="topSkillsBtn">✏️ Edit My Skills</button>
-</div>
+<div class="card"><h3>⭐ Top 3 Skills</h3><div id="topSkills"></div><button class="smallBtn" id="topSkillsBtn">✏️ Edit My Skills</button></div>
 
-<div class="card">
-<h3>📄 CV Portal</h3>
-<p class="small">Tap to open gallery / camera. You can snap or upload CV. Visitors can only view.</p>
-<button class="bigBtn" id="cvPortalBtn">📄 Open CV Portal</button>
-<p id="cvStatus" class="small">No CV uploaded yet.</p>
-</div>
+<div class="card"><h3>📄 CV Portal</h3><p class="small">Tap to open gallery / camera. You can snap or upload CV. Visitors can only view.</p><button class="bigBtn" id="cvPortalBtn">📄 Open CV Portal</button><p id="cvStatus" class="small">No CV uploaded yet.</p></div>
 
-<div class="card">
-<h3>📱 My Dashboard</h3>
-<div class="grid">
+<div class="card"><h3>📱 My Dashboard</h3><div class="grid">
 <button class="gBtn" data-page="My Skills">🛠️ My Skills</button>
 <button class="gBtn" data-page="Rent Username">🏷️ Rent Username</button>
 <button class="gBtn" data-page="Post Errand">📦 Post Errand</button>
@@ -67,15 +71,42 @@
 <button class="gBtn" data-page="Clients">👥 Clients</button>
 <button class="gBtn" data-page="My People">👨‍👩‍👧 My People</button>
 <button class="gBtn" data-page="Clubs">🏆 Clubs</button>
-</div>
-</div>
+</div></div>
 
-<div class="bottom">
-<button id="homeBtn" class="home">🏠 HOME</button>
-<button id="profileBtn2" class="profile">👤 PROFILE</button>
-</div>
-
+<div class="bottom"><button id="homeBtn" class="home">🏠 HOME</button><button id="profileBtn2" class="profile">👤 PROFILE</button></div>
 <div id="pageModal" class="modal hidden"><div class="modalBox"><button id="closeModal">✕</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
-<script src="profile-test.js"></script>
+
+<script>
+let mySkills=["Plumbing","Driving","Tailoring"];let keys=15;let myCV=null;let rentedUsername="";let isVisitor=new URLSearchParams(location.search).get('view')==='visitor';
+function renderTopSkills(){document.getElementById('topSkills').innerHTML=mySkills.slice(0,3).map(s=>`<span class="skillTag">${s}</span>`).join('')}
+function renderCVStatus(){document.getElementById('cvStatus').textContent=myCV?`CV ready: ${myCV.name} - Tap Open CV Portal to view full CV.`:'No CV uploaded yet.'}
+function openModal(t,h){document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').innerHTML=h;document.getElementById('pageModal').classList.remove('hidden')}
+document.getElementById('closeModal').onclick=()=>document.getElementById('pageModal').classList.add('hidden');
+function setTheme(t){document.body.setAttribute('data-theme',t);localStorage.setItem('okoverse-theme',t)};setTheme(localStorage.getItem('okoverse-theme')||'dark');
+document.getElementById('themeDrawerBtn').onclick=()=>{setTheme(document.body.getAttribute('data-theme')==='dark'?'light':'dark');alert('Theme: '+document.body.getAttribute('data-theme'))};
+const drawer=document.getElementById('drawer'),drawerBg=document.getElementById('drawerBg');
+function openDrawer(){drawer.classList.remove('hidden');drawerBg.classList.remove('hidden')}function closeDrawer(){drawer.classList.add('hidden');drawerBg.classList.add('hidden')}
+document.getElementById('menuBtn').onclick=openDrawer;document.getElementById('closeDrawer').onclick=closeDrawer;drawerBg.onclick=closeDrawer;
+document.getElementById('reportBtn').onclick=()=>{closeDrawer();openModal('Report - Customer Care',`<textarea placeholder="Describe..."></textarea><button onclick="alert('Report sent!')">Send Report</button><hr><button onclick="window.location.href='mailto:support@okoverse.com'">📧 Email</button><button onclick="window.open('https://t.me/OKOVERSE_support','_blank')">✈️ Telegram</button>`)}; 
+document.getElementById('historyDrawerBtn').onclick=()=>{closeDrawer();openModal('History',`<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p><p>⏳ Driver - Accepted</p><p class="small">Live updates on Homepage.</p>`)}; 
+document.getElementById('settingsBtn').onclick=()=>{closeDrawer();openModal('Settings',`<p>Language: English (Only)</p><p>Notifications: Always ON</p><p>Privacy: Everyone can see my posts</p>`)}; 
+document.getElementById('logoutBtn').onclick=()=>{if(confirm('Logout? Go to Sign Up / Login.'))window.location.href='signup-test.html'};
+document.getElementById('homeBtn').onclick=()=>{window.location.href='homepage-test.html'};
+document.getElementById('profileBtn2').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('topSkillsBtn').onclick=()=>openModal('My Skills',pages["My Skills"]);
+document.getElementById('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;document.getElementById('profilePhoto').src=URL.createObjectURL(f);alert('Photo updated!')});
+function cvHTML(){if(!myCV&&isVisitor)return `<p>No CV yet.</p>`;if(!myCV)return `<p><b>Upload CV:</b></p><label>📷 Snap / Upload</label><input type="file" id="cvFile" accept="image/*" capture="environment"><label>🖼️ Gallery / PDF</label><input type="file" id="cvFile2" accept="image/*,.pdf"><input id="cvName" placeholder="Full Name"><input id="cvPhone" placeholder="Phone"><input id="cvSkills" placeholder="Skills"><textarea id="cvExp" placeholder="Experience..."></textarea><button onclick="saveCV()">Save CV</button>`;let h=`<p><b>${isVisitor?'Visitor View Only':'Your Full CV'}</b></p><div class="fullCV"><b>${myCV.name}</b><br>📞 ${myCV.phone}<br><b>Skills:</b> ${myCV.skills}<br><br>${myCV.experience}</div>`;if(myCV.photo)h+=`<img src="${myCV.photo}" style="width:100%;border-radius:10px;margin-top:10px">`;if(!isVisitor)h+=`<hr><label>📷 Snap / Upload New</label><input type="file" id="cvFile" accept="image/*" capture="environment"><label>🖼️ Gallery</label><input type="file" id="cvFile2" accept="image/*,.pdf"><input id="cvName" value="${myCV.name}"><input id="cvPhone" value="${myCV.phone}"><input id="cvSkills" value="${myCV.skills}"><textarea id="cvExp">${myCV.experience}</textarea><button onclick="saveCV()">Update CV</button>`;else h+=`<p class="small">Visitors cannot update.</p>`;return h}
+document.getElementById('cvPortalBtn').onclick=()=>openModal('CV Portal',cvHTML());
+window.saveCV=function(){const n=document.getElementById('cvName').value,p=document.getElementById('cvPhone').value,s=document.getElementById('cvSkills').value,e=document.getElementById('cvExp').value;if(!n)return alert('Enter name');let photo=myCV?myCV.photo:'';const f=document.getElementById('cvFile').files[0]||document.getElementById('cvFile2').files[0];if(f)photo=URL.createObjectURL(f);myCV={name:n,phone:p,skills:s,experience:e,photo};renderCVStatus();alert('CV saved!');document.getElementById('pageModal').classList.add('hidden')};
+const pages={"My Skills":`<p>Up to 10 skills.</p>${Array.from({length:10},(_,i)=>`<input id="skill${i}" placeholder="Skill ${i+1}" value="${mySkills[i]||''}">`).join('')}<button onclick="saveSkills()">Save My Skills</button>`,"Rent Username":`<p><b>Rent Username</b></p><p>Current: <b>${rentedUsername||'Yusuf Musa'}</b></p><input id="rentUserInput" placeholder="@e.g. @YusufWorks"><select><option>1 Day</option><option>7 Days</option><option>30 Days</option></select><button onclick="rentUsernameNow()">Rent Username</button>`,"Post Errand":`<input placeholder="Errand Title"><input placeholder="Location"><input placeholder="Price ₦"><textarea placeholder="Details..."></textarea><button onclick="postNow('Errand')">Post Errand</button>`,"Post Vacancy":`<input placeholder="Job Title"><input placeholder="Company"><select><option>Male Only</option><option>Female Only</option><option>Both</option></select><input placeholder="Salary ₦"><textarea placeholder="Details..."></textarea><button onclick="postNow('Vacancy')">Post Vacancy</button>`,"Post Product":`<input placeholder="Product Name"><input placeholder="Price ₦"><input type="file" accept="image/*"><input type="file" accept="image/*"><input type="file" accept="image/*"><input type="file" accept="video/*"><button onclick="postNow('Product')">Post Product</button>`,"Sell Property":`<input placeholder="Property Title"><input placeholder="Location"><input placeholder="Price ₦"><select><option>For Sale</option><option>For Rent</option></select><input type="file" accept="image/*"><textarea placeholder="Details..."></textarea><button onclick="postNow('Property')">Post Property</button>`,"Key Shop":`<p><b>Key Shop</b></p><select><option>10 Keys - ₦1,000</option><option>50 Keys - ₦4,500</option><option>100 Keys - ₦8,000</option></select><button onclick="buyKeys()">Buy Keys</button><p>Agents:<br>Ade - 0123456789 - GTBank<br>Fatima - 9876543210 - Access</p>`,"My Key Bag":`<p><b>My Key Bag</b></p><p>Balance: <b>${keys} Keys</b></p><button onclick="alert('Bought 20, Used 5, Balance 15')">View History</button>`,"Share Keys":`<input id="shareWallet" placeholder="Wallet ID e.g. OKO-123456"><input id="shareAmt" type="number" placeholder="5"><p>Balance: ${keys}</p><button onclick="shareKeysNow()">Send Keys</button>`,"Watch Me":`<p><b>Watch Me</b></p><input type="file" id="watchVideo" accept="video/*"><button onclick="uploadWatchMe()">Upload Video</button><div id="watchPreview"></div>`,"Gift Me":`<p><b>Gift Me - 1 Day Only</b></p><input placeholder="What gift?"><textarea placeholder="Describe..."></textarea><button onclick="postNow('Gift Me - 1 Day')">Post Gift Me</button>`,"Clients":`<p><b>Clients</b></p><div id="clientsList"></div>`,"My People":`<p><b>My People - Create Room</b></p><input placeholder="Room Name"><label><input type="checkbox"> Ade ✓</label><br><label><input type="checkbox"> Fatima ✓</label><br><button onclick="alert('Room created!')">Create Room</button>`,"Clubs":`<p><b>Clubs</b></p><button onclick="alert('Joined Men Only')">👨 Men Only</button><button onclick="alert('Joined Women Only')">👩 Women Only</button><button onclick="alert('Joined General')">👨‍👩‍👧 General</button>`};
+document.querySelectorAll('[data-page]').forEach(b=>{b.onclick=()=>{openModal(b.dataset.page,pages[b.dataset.page]);if(b.dataset.page==='Clients'){document.getElementById('clientsList').innerHTML=[{n:'Ade Johnson',s:'🟢 Online'},{n:'Fatima Bello',s:'⚫ Offline'},{n:'Chidi Okafor',s:'🟢 Online'}].map(c=>`<div class="clientRow"><span>👤 ${c.n}</span><span>${c.s}</span></div>`).join('')}}});
+window.saveSkills=function(){mySkills=[];for(let i=0;i<10;i++){const v=document.getElementById('skill'+i).value.trim();if(v)mySkills.push(v)}renderTopSkills();alert(`Saved ${mySkills.length} skills!`);document.getElementById('pageModal').classList.add('hidden')};
+window.rentUsernameNow=function(){const v=document.getElementById('rentUserInput').value.trim();if(!v)return alert('Enter username');rentedUsername=v;alert(`Rented ${v}!`);document.getElementById('pageModal').classList.add('hidden')};
+window.postNow=function(t){alert(`${t} posted! Appears on Homepage.`);document.getElementById('pageModal').classList.add('hidden')};
+window.buyKeys=function(){keys+=10;document.getElementById('keysBalTop').textContent=keys;alert('Bought 10 Keys! Balance: '+keys);document.getElementById('pageModal').classList.add('hidden')};
+window.shareKeysNow=function(){const w=document.getElementById('shareWallet').value,a=parseInt(document.getElementById('shareAmt').value);if(!w||!a)return alert('Enter Wallet + Amount');if(a>keys)return alert('Not enough Keys');keys-=a;document.getElementById('keysBalTop').textContent=keys;alert(`Sent ${a} Keys to ${w}`);document.getElementById('pageModal').classList.add('hidden')};
+window.uploadWatchMe=function(){const f=document.getElementById('watchVideo').files[0];if(!f)return alert('Choose video');const u=URL.createObjectURL(f);document.getElementById('watchPreview').innerHTML=`<video controls style="width:100%" src="${u}"></video>`;alert('Watch Me uploaded!')};
+renderTopSkills();renderCVStatus();
+</script>
 </body>
-</html>
+  </html>
