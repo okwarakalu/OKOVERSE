@@ -26,11 +26,13 @@
 <label>Surname</label><input required placeholder="Surname">
 
 <label>State of Origin</label>
-<select id="state" required><option value="">Select State</option></select>
+<input id="state" list="stateList" required placeholder="Type your State - e.g. Abia" autocomplete="off">
+<datalist id="stateList"></datalist>
 
 <label>Local Government Area</label>
-<select id="lga" required><option value="">Select LGA - select State first</option></select>
-<p class="hint">LGA list updates after State is selected.</p>
+<input id="lga" list="lgaList" required placeholder="Type your LGA - e.g. Umuahia North" autocomplete="off">
+<datalist id="lgaList"></datalist>
+<p class="hint">Type your State and LGA. Suggestions will show as you type.</p>
 
 <label>Email (optional)</label><input type="email" placeholder="Email (optional)">
 <label>Phone Number</label><input type="tel" required placeholder="Phone Number">
