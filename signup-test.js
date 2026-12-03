@@ -1,8 +1,8 @@
 // ===== OKOVERSE - Signup / Login - TEST =====
 // Signup -> homepage-test.html
 // Login -> homepage-test.html
+// State + LGA = TYPE + SUGGESTIONS (no dropdown block)
 
-// --- 36 States + LGA (short list, add more later) ---
 const STATES_LGA = {
 "Lagos": ["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Ajah","Victoria Island"],
 "Abuja": ["Wuse","Garki","Maitama","Asokoro","Kubwa","Lugbe"],
@@ -43,24 +43,33 @@ const STATES_LGA = {
 "Zamfara": ["Gusau","Kaura Namoda","Anka"]
 };
 
-// --- Fill State dropdown ---
-const stateSelect = document.getElementById('state');
-const lgaSelect = document.getElementById('lga');
+// --- State + LGA: Type + Suggestions ---
+const stateInput = document.getElementById('state');
+const lgaInput = document.getElementById('lga');
+const stateList = document.getElementById('stateList');
+const lgaList = document.getElementById('lgaList');
 
-if(stateSelect){
+if(stateInput && stateList){
   Object.keys(STATES_LGA).sort().forEach(s=>{
     const o = document.createElement('option');
-    o.value = s; o.textContent = s;
-    stateSelect.appendChild(o);
+    o.value = s;
+    stateList.appendChild(o);
   });
-  stateSelect.addEventListener('change', ()=>{
-    const lgas = STATES_LGA[stateSelect.value] || [];
-    lgaSelect.innerHTML = '<option value="">Select LGA</option>';
-    lgas.forEach(l=>{
+  stateInput.addEventListener('input', ()=>{
+    const lgas = STATES_LGA[stateInput.value] || [];
+    const allLgas = lgas.length ? lgas : Object.values(STATES_LGA).flat();
+    lgaList.innerHTML = '';
+    allLgas.forEach(l=>{
       const o = document.createElement('option');
-      o.value = l; o.textContent = l;
-      lgaSelect.appendChild(o);
+      o.value = l;
+      lgaList.appendChild(o);
     });
+  });
+  // Load all LGAs at start so user can type any LGA
+  Object.values(STATES_LGA).flat().forEach(l=>{
+    const o = document.createElement('option');
+    o.value = l;
+    lgaList.appendChild(o);
   });
 }
 
@@ -89,7 +98,6 @@ if(tabSignup && tabLogin){
 if(formSignup){
   formSignup.addEventListener('submit', (e) => {
     e.preventDefault();
-    // Password check
     const pw = formSignup.querySelectorAll('input[type="password"]');
     if(pw.length >= 2 && pw[0].value !== pw[1].value){
       alert('Passwords do not match');
@@ -105,4 +113,4 @@ if(formLogin){
     e.preventDefault();
     window.location.href = 'homepage-test.html';
   });
-  }
+}
