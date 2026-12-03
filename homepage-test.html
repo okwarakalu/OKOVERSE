@@ -1,25 +1,24 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OKOVERSE - Homepage</title><style>
-/* THEME COPIED FROM MY PROFILE - DO NOT CHANGE - SAME ON BOTH PAGES */
 :root{--bg:#0A1931;--card:#13294B;--card2:#0F2547;--text:#FFFFFF;--muted:#9AA8C0;--gold:#D4AF37;--line:#FFFFFF22;--header:#0A1931}
 body.light{--bg:#EEF1F5;--card:#FFFFFF;--card2:#FFFFFF;--text:#0A1931;--muted:#5A6B84;--gold:#D4AF37;--line:#0A19311A;--header:#FFFFFF}
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);padding-bottom:90px}
-header{background:var(--header);display:flex;gap:10px;align-items:center;padding:12px;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+header{background:var(--header);display:flex;gap:10px;align-items:center;padding:12px 14px;position:sticky;top:0;z-index:10;border-bottom:2px solid var(--gold)}
 .menuBtn{background:var(--text);color:var(--bg);border:none;width:38px;height:38px;border-radius:6px;font-size:20px;font-weight:800}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#0A1931;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;flex-shrink:0}
-.hTitle{line-height:1.1}.hTitle b{font-size:20px;color:var(--text)}.hTitle small{color:var(--gold);font-size:12px}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--gold);color:#0A1931;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;border:3px solid #fff;flex-shrink:0}
+.hTitle{line-height:1.1}.hTitle b{font-size:22px;letter-spacing:1px}.hTitle small{color:var(--gold);font-size:12px;font-weight:700}
 .online{margin-left:auto;color:#3DDC84;font-weight:700;font-size:13px;white-space:nowrap}
 .search{margin:14px 12px 10px;background:var(--card);border-radius:12px;padding:14px 12px;border:1px solid var(--line)}
 .search input{width:100%;border:none;background:transparent;color:var(--text);outline:none;font-size:15px}.search input::placeholder{color:var(--muted)}
 .filters{display:flex;gap:8px;padding:0 12px}.filters select{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);padding:11px 6px;border-radius:10px;font-size:13px}
 .tip{padding:10px 12px;color:var(--muted);font-size:13px}
-/* STATS - SAME AS PROFILE - ALWAYS VISIBLE IN DARK + BRIGHT */
 .stats{display:flex;justify-content:space-between;text-align:center;padding:12px;border-bottom:2px solid var(--gold);background:var(--card);margin:0 12px;border-radius:12px}.stats b{color:var(--gold);font-size:20px;display:block}.stats span{font-size:11px;color:var(--text);font-weight:700}
-.live{padding:14px 12px 6px;font-weight:900;font-size:17px;color:var(--text)}
+.live{padding:14px 12px 6px;font-weight:900;font-size:17px}
 .card{background:var(--card);margin:12px;border-radius:16px;padding:16px;border-left:5px solid var(--gold);border:1px solid var(--line)}
 .badge{display:inline-block;background:#FFF3D6;color:#0A1931;padding:5px 11px;border-radius:20px;font-size:11px;font-weight:800}
 .card h2{margin:10px 0 6px;font-size:21px;line-height:1.2;color:var(--text)}.card p{margin:4px 0;color:var(--muted);font-size:14px}
 .price{color:var(--gold)!important;font-weight:900;font-size:19px;margin:8px 0!important}
 .row{display:flex;gap:10px;margin-top:12px}.row button{flex:1;padding:12px;border-radius:12px;font-weight:800;border:none;font-size:14px}.share{background:#fff;color:#0A1931}.chat{background:var(--gold);color:#0A1931}
+.viewBtn{width:100%;margin-top:8px;padding:10px;border:none;border-radius:10px;background:transparent;color:var(--muted);font-size:13px}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:320px;background:var(--card2);color:var(--text);z-index:60;padding:14px}
 .bg{position:fixed;inset:0;background:#0006;z-index:55}.dItem{width:100%;text-align:left;padding:14px 6px;border:none;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font-size:15px}
 .hidden{display:none!important}
@@ -27,17 +26,18 @@ header{background:var(--header);display:flex;gap:10px;align-items:center;padding
 .userRow{display:flex;gap:10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line)}.userRow button{margin-left:auto;padding:8px 14px;border:none;border-radius:20px;background:var(--gold);font-weight:800}
 .bottom{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;background:var(--header);padding:10px 12px;border-top:1px solid var(--line)}.bottom button{flex:1;padding:14px;border-radius:14px;font-weight:900;border:none;font-size:15px}.homeBtn{background:var(--gold);color:#0A1931}.myprof{background:#081226;color:#fff;border:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-weight:700;z-index:999;border:1px solid var(--gold);white-space:nowrap}
-.chatPage{position:fixed;inset:0;background:var(--bg);color:var(--text);z-index:200;display:flex;flex-direction:column}.chatHead{padding:12px;display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);background:var(--header)}.chatHead button{width:36px;height:36px;border-radius:50%;border:none;font-size:18px}.callBtn{padding:8px 10px;border:none;border-radius:20px;font-weight:800}.msgs{flex:1;overflow:auto;padding:12px}.msg{background:var(--card);padding:10px 12px;border-radius:12px;margin:6px 0;max-width:85%}.msg.me{margin-left:auto;background:var(--gold);color:#0A1931}.chatInput{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);flex-wrap:wrap}.chatInput input{flex:1;padding:12px;border-radius:20px;border:1px solid #ddd}.chatInput button{padding:10px 12px;border:none;border-radius:20px;background:var(--gold);font-weight:800}
 img{display:none!important}
 </style></head>
 <body>
 <header><button class="menuBtn" onclick="openD()">☰</button><div class="logo">O</div><div class="hTitle"><b>OKOVERSE</b><br><small>Work. Hustle. Get Paid.</small></div><div class="online">• 124 Online</div></header>
 <div id="drawer" class="drawer hidden"><div style="display:flex;gap:10px;align-items:center"><div class="logo">O</div><div><b>OKOVERSE</b><br><small>Folder Menu</small></div><button onclick="closeD()" style="margin-left:auto;background:none;border:none;color:var(--text);font-size:20px">✕</button></div>
 <button class="dItem" onclick="openM('History','<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p><p>⏳ Driver - Accepted</p>');closeD()">📜 History</button>
-<button class="dItem" onclick="openM('Report - Customer Care','<p>Choose where to send report.</p><button class=act onclick=&quot;location.href=\'mailto:support@okoverse.com\'&quot;>📧 Email</button><button class=act onclick=&quot;window.open(\'https://t.me/OKOVERSE_support\')&quot;>✈️ Telegram</button>');closeD()">🚨 Report</button>
+<button class="dItem" onclick="openM('Report - Customer Care','<p>Email: support@okoverse.com</p><p>Telegram: @OKOVERSE_support</p>');closeD()">🚨 Report - Customer Care</button>
 <button class="dItem" onclick="toggleTheme();closeD()">☀️ Dark / Bright</button>
 <button class="dItem" onclick="openM('Settings','<p>Language: English (Only)</p><p>Notifications: Always ON</p>');closeD()">⚙️ Settings</button>
-<button class="dItem" onclick="window.location.href='signup-test.html?view=login'" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
+<button class="dItem" onclick="openM('About Us','<p><b>OKOVERSE - Work. Hustle. Get Paid.</b></p><p>OKOVERSE connects Nigerians to Jobs, Errands, Vacancies, Products and Property.</p><p>Workers find work. Buyers find trusted sellers. Verified users get priority.</p><p>Keys are used inside OKOVERSE for Chat, Boost, Rent Username and View Profile.</p><p>Head Office: Abuja, Nigeria<br>Email: support@okoverse.com</p>');closeD()">ℹ️ About Us</button>
+<button class="dItem" onclick="openM('Terms and Conditions','<p><b>1. Use</b> - Lawful work, buying and selling only.</p><p><b>2. Verification</b> - True name, live selfie and ONE valid ID.</p><p><b>3. Keys</b> - Keys for use inside OKOVERSE only. Prices set by Admin.</p><p><b>4. Rooms</b> - Rented username shows ONLY in Rooms. No profile view, no add friend in Rooms.</p><p><b>5. Privacy</b> - Do not share passwords. Report abuse.</p><p><b>6. Payment</b> - Agree price before work.</p>');closeD()">📄 Terms and Conditions</button>
+<button class="dItem" onclick="doLogout()" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
 <div id="bg" class="bg hidden" onclick="closeD()"></div>
 <div class="search"><input id="searchIn" placeholder="Search jobs, errands, products..." oninput="filterFeed()"></div>
 <div class="filters"><select id="fState" onchange="filterFeed()"><option>All States</option><option>Lagos</option><option>Abuja - FCT</option><option>Kano</option><option>Rivers</option></select><select id="fLga" onchange="filterFeed()"><option>All LGA</option><option>Lekki</option><option>Wuse</option><option>Kano Municipal</option><option>Gwarinpa</option></select><select id="fType" onchange="filterFeed()"><option>All Types</option><option>Property</option><option>Product</option><option>Job</option><option>Vacancy</option><option>Errand</option></select></div>
@@ -47,19 +47,18 @@ img{display:none!important}
 <div id="feed"></div>
 <div class="bottom"><button class="homeBtn" onclick="window.scrollTo(0,0)">🏠 HOMEPAGE</button><button class="myprof" onclick="window.location.href='profile-v7.html'">👤 MY PROFILE</button></div>
 <div id="m" class="modal hidden"><div class="box"><div style="display:flex;gap:8px;align-items:center"><button onclick="closeM()" style="width:36px;height:36px;border-radius:50%;border:none;font-size:18px">←</button><h2 id="mt" style="margin:0"></h2></div><div id="mb"></div></div></div>
-<div id="chatPage" class="chatPage hidden"><div class="chatHead"><button onclick="closeChat()">←</button><div><b id="chatName">Chat</b><br><small id="chatCostLabel">Chat costs 5 Keys</small></div><button class="callBtn" onclick="toast('🎤 Voice recording...')">🎤</button><button class="callBtn" onclick="toast('📞 Audio call...')">📞</button><button class="callBtn" onclick="toast('📹 Video call...')">📹</button><button class="callBtn" onclick="toggleTrans()">🌐 <span id="transLabel">Translator OFF</span></button></div><div class="msgs" id="msgs"><div class="msg">Hello, I saw your post. Is it still available?</div></div><div class="chatInput"><input id="chatText" placeholder="Type message..."><button onclick="sendMsg()">Send</button></div></div>
 <div id="toast" class="toast hidden"></div>
 <script>
-let ADMIN={CHAT_COST:5};
-let MY_KEYS=15;
+let ADMIN={CHAT_COST:5,VIEW_PROFILE_COST:3,RENT_1DAY:10,RENT_7DAYS:50,RENT_30DAYS:120,RENT_CUSTOM_PER_DAY:10};
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}
 function openM(t,h){document.getElementById('mt').textContent=t;document.getElementById('mb').innerHTML=h;document.getElementById('m').classList.remove('hidden')}
 function closeM(){document.getElementById('m').classList.add('hidden')}
 function openD(){document.getElementById('drawer').classList.remove('hidden');document.getElementById('bg').classList.remove('hidden')}
 function closeD(){document.getElementById('drawer').classList.add('hidden');document.getElementById('bg').classList.add('hidden')}
-// SAME KEY AS PROFILE - so Dark/Bright stays same when you go Homepage <-> Profile
 if(localStorage.getItem('okoverse_theme')==='light'){document.body.classList.add('light')}
-function toggleTheme(){document.body.classList.toggle('light');let mode=document.body.classList.contains('light')?'light':'dark';localStorage.setItem('okoverse_theme',mode);toast('Theme: '+mode)}
+function toggleTheme(){document.body.classList.toggle('light');let m=document.body.classList.contains('light')?'light':'dark';localStorage.setItem('okoverse_theme',m);toast('Theme: '+m)}
+window.addEventListener('storage',function(e){if(e.key==='okoverse_theme'){document.body.classList.toggle('light',e.newValue==='light')}});
+function doLogout(){window.location.href='signup-test.html?view=login'}
 let users=['Yusuf Musa - Abuja','Aisha Store - Kano','Tunde Properties - Lagos','Fatima Bello - Abuja','Ade Johnson - Abuja'];
 let posts=[
 {type:'Property',badge:'PROPERTY',title:'2-Bedroom Flat - Lekki ✓ Verified',user:'Tunde Properties',loc:'Lagos - Lekki',desc:'Clean, water, security',price:'₦1,200,000/yr'},
@@ -68,15 +67,11 @@ let posts=[
 {type:'Vacancy',badge:'VACANCY',title:'Plumber Needed - Wuse',user:'Yusuf Musa',loc:'Abuja - Wuse',desc:'Fix leaking pipe, urgent today.',price:'₦25,000'},
 {type:'Errand',badge:'ERRAND',title:'Pick Up Package - Jabi',user:'Yusuf Musa',loc:'Abuja - Jabi',desc:'Small parcel, Jabi to Wuse.',price:'₦3,500'}
 ];
-function render(list){document.getElementById('feed').innerHTML=list.map((p,i)=>'<div class="card"><span class="badge">'+p.badge+'</span><h2>'+p.title+'</h2><p>👤 '+p.user+' • 📍 '+p.loc+'</p><p>'+p.desc+'</p><p class="price">'+p.price+'</p><div class="row"><button class="share" onclick="openShare('+i+')">↗ Share</button><button class="chat" onclick="openChat(\''+p.user+'\')">💬 Chat • '+ADMIN.CHAT_COST+' Keys</button></div></div>').join('')}
+function render(list){document.getElementById('feed').innerHTML=list.map((p,i)=>'<div class="card"><span class="badge">'+p.badge+'</span><h2>'+p.title+'</h2><p>👤 '+p.user+' • 📍 '+p.loc+'</p><p>'+p.desc+'</p><p class="price">'+p.price+'</p><div class="row"><button class="share" onclick="openShare('+i+')">↗ Share</button><button class="chat" onclick="openChatPage(\''+p.user+'\')">💬 Chat</button></div><button class="viewBtn" onclick="viewProfile(\''+p.user+'\')">👤 View Full Profile • '+ADMIN.VIEW_PROFILE_COST+' Keys</button></div>').join('')}
 function filterFeed(){let q=(document.getElementById('searchIn').value||'').toLowerCase();let ty=document.getElementById('fType').value;let list=posts.filter(p=>(ty==='All Types'||p.type===ty)&&(p.title.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));render(list)}
-function openShare(i){let p=posts[i];openM('Share - '+p.title,users.map(u=>'<div class="userRow"><b>'+u+'</b><button onclick="shareTo(\''+u+'\',\''+p.title+'\')">Share</button></div>').join('')+'<p style="color:var(--muted)">Shares inside OKOVERSE only - to friends / users on this platform.</p>')}
+function openShare(i){let p=posts[i];openM('Share - '+p.title,users.map(u=>'<div class="userRow"><b>'+u+'</b><button onclick="shareTo(\''+u+'\',\''+p.title+'\')">Share</button></div>').join('')+'<p style="color:var(--muted)">Shares inside OKOVERSE only.</p>')}
 function shareTo(u,t){closeM();toast('Shared "'+t+'" to '+u+' ✓')}
-let transOn=false;
-function toggleTrans(){transOn=!transOn;document.getElementById('transLabel').textContent=transOn?'Translator ON':'Translator OFF';toast(transOn?'🌐 Translator ON':'🌐 Translator OFF')}
-let chatOpened=false;
-function openChat(name){if(!chatOpened){if(MY_KEYS<ADMIN.CHAT_COST){toast('Not enough Keys. Need '+ADMIN.CHAT_COST+' Keys');return}MY_KEYS-=ADMIN.CHAT_COST;chatOpened=true;toast('Chat opened - '+ADMIN.CHAT_COST+' Keys. Balance: '+MY_KEYS)}document.getElementById('chatName').textContent='Chat with '+name;document.getElementById('chatCostLabel').textContent='Chat costs '+ADMIN.CHAT_COST+' Keys • Balance: '+MY_KEYS+' Keys';document.getElementById('chatPage').classList.remove('hidden')}
-function closeChat(){document.getElementById('chatPage').classList.add('hidden')}
-function sendMsg(){let v=document.getElementById('chatText').value.trim();if(!v)return;let d=document.createElement('div');d.className='msg me';d.textContent=v+(transOn?' 🌐 [Translated]':'');document.getElementById('msgs').appendChild(d);document.getElementById('chatText').value=''}
+function viewProfile(name){if(confirm('View full profile of '+name+' for '+ADMIN.VIEW_PROFILE_COST+' Keys?')){window.location.href='view-profile.html?user='+encodeURIComponent(name)+'&cost='+ADMIN.VIEW_PROFILE_COST}}
+function openChatPage(name){window.location.href='chat.html?user='+encodeURIComponent(name)}
 render(posts);
 </script></body></html>
