@@ -6,26 +6,35 @@
 <title>OKOVERSE - Homepage TEST</title>
 <link rel="stylesheet" href="homepage-test.css">
 </head>
-<body>
+<body data-theme="light">
 
+<!-- ===== HOMEPAGE ===== -->
+<div id="homePage">
 <header>
 <button id="menuBtn">☰</button>
 <div class="logo">O</div>
 <div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid.</p></div>
-<span class="online">● 124 Online</span>
+<span class="online">● <span id="onlineCount">124</span> Online</span>
 </header>
 
 <div class="searchWrap">
 <input id="searchInput" placeholder="Search jobs, errands, products...">
 <div class="filters">
-<select id="filterState"><option value="">All States</option><option>Lagos</option><option>Abuja</option><option>Kano</option><option>Rivers</option></select>
-<select id="filterLGA"><option value="">All LGA</option><option>Ikeja</option><option>Lekki</option><option>Wuse</option><option>Kano Municipal</option></select>
-<select id="filterType"><option value="">All Types</option><option>Job</option><option>Vacancy</option><option>Errand</option><option>Product</option><option>Property</option></select>
+<!-- STATE -->
+<select id="filterState"><option value="">All States</option><option value="__custom">✏️ Customize State...</option><option>Lagos</option><option>Abuja</option><option>Kano</option><option>Rivers</option></select>
+<input id="customState" class="hidden" placeholder="Type your State - e.g. Abia">
+<!-- LGA -->
+<select id="filterLGA"><option value="">All LGA</option><option value="__custom">✏️ Customize LGA...</option><option>Ikeja</option><option>Lekki</option><option>Wuse</option><option>Kano Municipal</option></select>
+<input id="customLGA" class="hidden" placeholder="Type your LGA - e.g. Umuahia North">
+<!-- TYPE -->
+<select id="filterType"><option value="">All Types</option><option value="__custom">✏️ Customize Type...</option><option>Job</option><option>Vacancy</option><option>Errand</option><option>Product</option><option>Property</option></select>
+<input id="customType" class="hidden" placeholder="Type - e.g. Cleaning">
 </div>
+<p class="hint">Tip: Choose Customize and type — feed updates automatically.</p>
 </div>
 
 <div class="stats" id="statsBar"></div>
-<p class="liveTitle">LIVE FEED • Verified users get priority</p>
+<p class="liveTitle">LIVE FEED • Verified users get priority • <span id="liveDot">● LIVE</span></p>
 <div id="feed"></div>
 
 <div class="bottom">
@@ -37,29 +46,55 @@
 <div class="drawerTop"><div class="logo">O</div><div><b>OKOVERSE</b><p>Yusuf Musa • Verified</p></div><button id="closeDrawer">✕</button></div>
 <button class="dItem" data-page="Settings">⚙️ Settings</button>
 <button class="dItem" data-page="General Platforms">🌐 General Platforms</button>
-<button class="dItem" data-page="Background">🎨 Background / Brightness <input type="range" id="brightness" min="70" max="120" value="100"></button>
+<div class="dItem"><b>🎨 Background</b><br><br>
+<button id="lightBtn" class="themeBtn active">☀️ White Background</button>
+<button id="darkBtn" class="themeBtn">🌙 Dark Background</button>
+</div>
 <button class="dItem" data-page="Customer Care">💬 Customer Care<br><small>Telegram • Google Chat • Email</small></button>
 <button class="dItem" data-page="About Us">ℹ️ About Us</button>
 <button class="dItem" data-page="Terms">📄 Terms & Conditions</button>
 <button class="dItem" data-page="Key Makers">🔑 Key Makers / Agents → Coin Shop</button>
 <button class="dItem logout" id="logoutBtn">🚪 Logout</button>
 </div>
+<div id="drawerBg" class="drawerBg hidden"></div>
 
 <div id="pageModal" class="modal hidden"><div class="modalBox"><button id="closeModal">✕</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
 
-<div id="chatModal" class="modal hidden"><div class="modalBox">
-<button id="closeChat">✕</button>
-<h2 id="chatTitle">Chat Room</h2>
+<!-- SHARE INSIDE OKOVERSE -->
+<div id="shareModal" class="modal hidden"><div class="modalBox"><button id="closeShare">✕</button>
+<h2>Share Inside OKOVERSE</h2><p id="sharePostTitle"></p><p class="small">Share this opportunity to another OKOVERSE user. Not outside the platform.</p>
+<input id="shareSearch" placeholder="Search OKOVERSE user...">
+<div id="shareUsers"></div>
+</div></div>
+</div>
+
+<!-- ===== CHAT FULL PAGE ===== -->
+<div id="chatPage" class="hidden">
+<div class="chatHeader">
+<button id="backHome">← Back</button>
+<div class="logo">O</div>
+<div><b id="chatTitle">Chat</b><p id="chatSub">Online</p></div>
+<span id="callStatus"></span>
+</div>
 <div id="chatMessages"></div>
-<div class="chatInput"><input id="chatText" placeholder="Type message..."><button id="sendText">Send</button></div>
+<div id="callBox" class="hidden">
+<video id="localVideo" autoplay muted playsinline></video>
+<video id="remoteVideo" autoplay playsinline></video>
+<p id="callLabel">Call in progress...</p>
+<button id="endCallBtn">End Call</button>
+</div>
+<div class="chatInputRow">
+<input id="chatText" placeholder="Type message...">
+<button id="sendText">Send</button>
+</div>
 <div class="chatTools">
 <button id="recordBtn">🎤 Audio Record</button>
 <button id="audioCallBtn">📞 Audio Call</button>
 <button id="videoCallBtn">📹 Video Call</button>
 </div>
-<p class="small">Chat costs <b id="chatKeyCost"></b> Keys to open • Set by Admin</p>
-</div></div>
+<p class="small" id="recordStatus"></p>
+</div>
 
 <script src="homepage-test.js"></script>
 </body>
-  </html>
+</html>
