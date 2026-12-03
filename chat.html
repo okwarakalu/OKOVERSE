@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat - OKOVERSE</title><style>
+:root{--bg:#0A1931;--card:#13294B;--text:#fff;--muted:#9AA8C0;--gold:#D4AF37}body.light{--bg:#EEF1F5;--card:#fff;--text:#0A1931;--muted:#5A6B84}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh}
+.head{padding:12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #FFFFFF22}.head button{padding:8px 10px;border:none;border-radius:20px;font-weight:800}.head .back{width:36px;height:36px;border-radius:50%;font-size:18px}
+.msgs{flex:1;overflow:auto;padding:12px}.msg{background:var(--card);padding:10px 12px;border-radius:12px;margin:6px 0;max-width:85%}.msg.me{margin-left:auto;background:var(--gold);color:#0A1931}.msg img{max-width:100%;border-radius:10px;display:block;margin-top:6px}
+.input{display:flex;gap:6px;padding:10px;border-top:1px solid #FFFFFF22;flex-wrap:wrap}.input input[type=text]{flex:1;padding:12px;border-radius:20px;border:1px solid #ddd}.input button{padding:10px 12px;border:none;border-radius:20px;background:var(--gold);font-weight:800}
+.callBar{background:#0008;padding:10px;text-align:center;display:none}.callBar button{padding:10px 16px;border:none;border-radius:20px;background:#FF5A5A;color:#fff;font-weight:800;margin:0 4px}
+</style></head><body>
+<div class="head"><button class="back" onclick="history.back()">←</button><div><b id="n">Chat</b><br><small>Business Chat • 2 Users Only</small></div><button onclick="startVoice()">🎤 Voice</button><button onclick="startCall('Audio')">📞 Audio</button><button onclick="startCall('Video')">📹 Video</button><button onclick="toggleTrans()">🌐 <span id="tr">Translator OFF</span></button></div>
+<div id="callBar" class="callBar"><span id="callLabel">Audio Call...</span> <button onclick="endCall()">End Call</button></div>
+<div class="msgs" id="msgs"><div class="msg">Hello, I saw your post. Is it still available?</div></div>
+<div class="input"><label style="padding:10px;background:var(--card);border-radius:20px;cursor:pointer">📎 File<input type="file" id="f" hidden onchange="shareFile()"></label><input type="text" id="t" placeholder="Type message..."><button onclick="send()">Send</button></div>
+<script>
+if(localStorage.getItem('okoverse_theme')==='light'){document.body.classList.add('light')}
+let p=new URLSearchParams(location.search);document.getElementById('n').textContent='Chat with '+(p.get('user')||'User');
+let trans=false;function toggleTrans(){trans=!trans;document.getElementById('tr').textContent=trans?'Translator ON':'Translator OFF'}
+function send(){let v=document.getElementById('t').value.trim();if(!v)return;let d=document.createElement('div');d.className='msg me';d.textContent=v+(trans?' 🌐 [Translated]':'');document.getElementById('msgs').appendChild(d);document.getElementById('t').value='';document.getElementById('msgs').scrollTop=9999}
+let rec=false;function startVoice(){rec=!rec;alert(rec?'🎤 Recording... Tap Voice again to stop & send':'🎤 Voice recorded - sent ✓')}
+function startCall(type){document.getElementById('callBar').style.display='block';document.getElementById('callLabel').textContent=type+' Call with '+(p.get('user')||'User')+'...'}
+function endCall(){document.getElementById('callBar').style.display='none'}
+function shareFile(){let f=document.getElementById('f');if(!f.files[0])return;let d=document.createElement('div');d.className='msg me';let url=URL.createObjectURL(f.files[0]);if(f.files[0].type.startsWith('image/')){d.innerHTML='📷 Photo shared<br><img src="'+url+'">'}else if(f.files[0].type.startsWith('video/')){d.innerHTML='🎥 Video shared<br><video src="'+url+'" controls style="width:100%"></video>'}else{d.textContent='📎 File shared: '+f.files[0].name}document.getElementById('msgs').appendChild(d)}
+</script></body></html>
