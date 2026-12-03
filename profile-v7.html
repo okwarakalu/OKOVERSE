@@ -1,11 +1,12 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OKOVERSE Profile</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:80px;transition:opacity .25s ease,transform .25s ease}
-body.page-out{opacity:0;transform:translateY(8px)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:80px;animation:cleanIn .28s ease}
+@keyframes cleanIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+html{scroll-behavior:smooth}
 body[data-theme="light"]{background:#EEF1F5;color:#0A1931}
 header{background:#081226;color:#fff;display:flex;gap:10px;align-items:center;padding:13px;position:sticky;top:0;z-index:10}
 body[data-theme="light"] header{background:#fff;color:#0A1931}
 .logo{width:40px;height:40px;border-radius:50%;background:#D4AF37;color:#0A1931;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;flex-shrink:0}
-.card{background:#13294B;margin:12px;padding:14px;border-radius:16px}
+.card{background:#13294B;margin:12px;padding:14px;border-radius:16px;overflow:hidden;clear:both}
 body[data-theme="light"] .card{background:#fff;color:#0A1931}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .gBtn{background:#0A1931;color:#fff;border:1px solid #D4AF37;padding:13px 6px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
@@ -35,7 +36,7 @@ body[data-theme="light"] .bottom{background:#fff}
 <button class="dItem" onclick="go('report')">🚨 Report - Customer Care</button>
 <button class="dItem" onclick="go('theme')">☀️ Dark / Bright</button>
 <button class="dItem" onclick="go('settings')">⚙️ Settings</button>
-<button class="dItem" onclick="goSmooth('signup-test.html?view=login')" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
+<button class="dItem" onclick="window.location.href='signup-test.html?view=login'" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
 <div id="bg" class="bg hidden" onclick="closeD()"></div>
 <div class="card" style="display:flex;gap:12px;align-items:center"><div><img id="pp" src="https://via.placeholder.com/100" style="width:84px;height:84px;border-radius:50%;border:3px solid #D4AF37"><br><label style="background:#0A1931;border:1px solid #D4AF37;padding:5px 8px;border-radius:20px;font-size:11px">📷 Change<input type="file" id="pi" accept="image/*" hidden></label></div><div><h2 style="margin:0">Yusuf Musa ✓</h2><p style="font-size:12px;margin:3px 0">Premium • Abuja - Wuse<br>Trust: 8/10<br>Keys: <span id="kb">15</span> • Accepted: 12 • Completed: 9<br>Gender: Male • Rented name only in Rooms</p></div></div>
 <div class="card"><h3>⭐ Top 3 Skills</h3><div id="ts"></div><button class="smallBtn" onclick="openPage('My Skills')">✏️ Edit My Skills</button></div>
@@ -49,11 +50,10 @@ body[data-theme="light"] .bottom{background:#fff}
 <button class="gBtn" onclick="openPage('Gift Me')">🎁 Gift Me</button><button class="gBtn" onclick="openPage('Clients')">👥 Clients</button>
 <button class="gBtn" onclick="openPage('My People')">👨‍👩‍👧 My People</button><button class="gBtn" onclick="openPage('Clubs')">🏆 Clubs</button>
 </div></div>
-<div class="bottom"><button class="home" onclick="goSmooth('homepage-test.html')">🏠 HOME</button><button class="prof" onclick="window.scrollTo({top:0,behavior:'smooth'})">👤 PROFILE</button></div>
+<div class="bottom"><button class="home" onclick="window.location.href='homepage-test.html'">🏠 HOME</button><button class="prof" onclick="window.scrollTo({top:0,behavior:'smooth'})">👤 PROFILE</button></div>
 <div id="m" class="modal hidden"><div class="box"><div style="display:flex;gap:8px;align-items:center"><button onclick="closeM()" style="width:36px;height:36px;border-radius:50%;border:none;font-size:18px">←</button><h2 id="mt" style="margin:0"></h2></div><div id="mb"></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <script>
-function goSmooth(u){document.body.classList.add('page-out');setTimeout(()=>{window.location.href=u},220)}
 let skills=["Plumbing","Driving","Tailoring"],keys=15,myCV=null,rented="",gender="Male";
 let friends=["Ade Johnson","Fatima Bello"],reqs=["Chidi Okafor","Aisha Store"];
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}
