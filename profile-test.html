@@ -7,83 +7,67 @@
 <link rel="stylesheet" href="profile-test.css">
 </head>
 <body data-theme="dark">
-
 <header>
 <button id="menuBtn">☰</button>
 <div class="logo">O</div>
 <div><h1>OKOVERSE</h1><p>My Profile</p></div>
-<button id="themeBtn">☀️ Bright</button>
 </header>
 
-<!-- LEFT FOLDER DRAWER -->
 <div id="drawer" class="drawer hidden">
 <div class="drawerTop"><div class="logo">O</div><div><b>OKOVERSE</b><p>Folder Menu</p></div><button id="closeDrawer">✕</button></div>
+<button class="dItem" id="historyDrawerBtn">📜 History</button>
 <button class="dItem" id="reportBtn">🚨 Report - Customer Care</button>
+<button class="dItem" id="themeDrawerBtn">☀️ Dark / Bright</button>
 <button class="dItem" id="settingsBtn">⚙️ Settings</button>
 <button class="dItem logout" id="logoutBtn">🚪 Logout</button>
 </div>
 <div id="drawerBg" class="drawerBg hidden"></div>
 
-<!-- PROFILE - PHOTO LEFT -->
 <div class="card profileCard">
 <div class="profileLeft">
 <img id="profilePhoto" src="https://via.placeholder.com/100" alt="Profile">
 <label class="photoBtn">📷 Change<input type="file" id="photoInput" accept="image/*" hidden></label>
 </div>
 <div class="profileInfo">
-<h2 id="userName">Yusuf Musa ✓</h2>
+<h2>Yusuf Musa ✓</h2>
 <p>Premium Member • Abuja - Wuse</p>
-<p><b>Trust Status:</b> <span id="trustVal">8</span> / 10</p>
-<div class="trustBar"><div id="trustFill" style="width:80%"></div></div>
-<p><b>Keys:</b> <span id="keysBalTop">15</span> • <b>Accepted:</b> <span id="acceptedTop">12</span> • <b>Completed:</b> <span id="completedTop">9</span></p>
+<p><b>Trust:</b> 8 / 10</p>
+<div class="trustBar"><div style="width:80%"></div></div>
+<p><b>Keys:</b> <span id="keysBalTop">15</span> • <b>Accepted:</b> 12 • <b>Completed:</b> <span id="completedTop">9</span></p>
 </div>
 </div>
 
-<!-- TOP 3 SKILLS -->
 <div class="card">
-<h3>⭐ Top 3 Skills <span class="small">- from My Skills</span></h3>
-<div id="topSkills"><p>No skills yet. Tap My Skills to add.</p></div>
+<h3>⭐ Top 3 Skills</h3>
+<div id="topSkills"></div>
 <button class="smallBtn" id="topSkillsBtn">✏️ Edit My Skills</button>
 </div>
 
-<!-- CV PORTAL -->
-<div class="card cvCard">
+<div class="card">
 <h3>📄 CV Portal</h3>
-<p class="small">You: Upload / View your CV. Visitors: View CV only.</p>
-<div class="cvRow">
-<button class="bigBtn gold" id="cvPortalBtn">📄 Open CV Portal</button>
-<button class="smallBtn" id="viewAsVisitorBtn">👁️ Preview As Visitor</button>
-</div>
+<p class="small">Tap to open gallery / camera. You can snap or upload CV. Visitors can only view.</p>
+<button class="bigBtn" id="cvPortalBtn">📄 Open CV Portal</button>
 <p id="cvStatus" class="small">No CV uploaded yet.</p>
 </div>
 
-<!-- DASHBOARD - 14 BUTTONS -->
 <div class="card">
 <h3>📱 My Dashboard</h3>
 <div class="grid">
-<button class="gBtn gold" data-page="My Skills">🛠️ My Skills</button>
-<button class="gBtn navy" data-page="Rent Username">🏷️ Rent Username</button>
-<button class="gBtn gold" data-page="Post Errand">📦 Post Errand</button>
-<button class="gBtn navy" data-page="Post Vacancy">💼 Post Vacancy</button>
-<button class="gBtn gold" data-page="Post Product">🛍️ Post Product</button>
-<button class="gBtn navy" data-page="Sell Property">🏠 Sell Property</button>
-<button class="gBtn gold" data-page="Key Shop">🪙 Key Shop</button>
-<button class="gBtn navy" data-page="My Key Bag">🎒 My Key Bag</button>
-<button class="gBtn gold" data-page="Share Keys">↗️ Share Keys</button>
-<button class="gBtn navy" data-page="Watch Me">👁️ Watch Me</button>
-<button class="gBtn gold" data-page="Help Me">🆘 Help Me</button>
-<button class="gBtn navy" data-page="Clients">👥 Clients</button>
-<button class="gBtn gold" data-page="My People">👨‍👩‍👧 My People</button>
-<button class="gBtn navy" data-page="Clubs">🏆 Clubs</button>
+<button class="gBtn" data-page="My Skills">🛠️ My Skills</button>
+<button class="gBtn" data-page="Rent Username">🏷️ Rent Username</button>
+<button class="gBtn" data-page="Post Errand">📦 Post Errand</button>
+<button class="gBtn" data-page="Post Vacancy">💼 Post Vacancy</button>
+<button class="gBtn" data-page="Post Product">🛍️ Post Product</button>
+<button class="gBtn" data-page="Sell Property">🏠 Sell Property</button>
+<button class="gBtn" data-page="Key Shop">🪙 Key Shop</button>
+<button class="gBtn" data-page="My Key Bag">🎒 My Key Bag</button>
+<button class="gBtn" data-page="Share Keys">↗️ Share Keys</button>
+<button class="gBtn" data-page="Watch Me">👁️ Watch Me</button>
+<button class="gBtn" data-page="Gift Me">🎁 Gift Me</button>
+<button class="gBtn" data-page="Clients">👥 Clients</button>
+<button class="gBtn" data-page="My People">👨‍👩‍👧 My People</button>
+<button class="gBtn" data-page="Clubs">🏆 Clubs</button>
 </div>
-</div>
-
-<!-- HISTORY -->
-<div class="card">
-<h3>📜 History</h3>
-<div id="historyList"><p>✅ Plumber Needed - Completed - ₦25,000</p><p>✅ Pick Up Package - Completed - ₦3,500</p><p>⏳ Driver Job - Accepted</p></div>
-<button class="smallBtn" id="completeTaskBtn">✅ Mark 1 Task Completed</button>
-<p id="liveUpdate" class="small">Live updates appear here.</p>
 </div>
 
 <div class="bottom">
@@ -92,7 +76,6 @@
 </div>
 
 <div id="pageModal" class="modal hidden"><div class="modalBox"><button id="closeModal">✕</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
-
 <script src="profile-test.js"></script>
 </body>
-                                                                                                                                                </html>
+</html>
