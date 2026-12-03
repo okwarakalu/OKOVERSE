@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKOVERSE - Homepage TEST</title>
+<link rel="stylesheet" href="homepage-test.css">
+</head>
+<body>
+
+<header>
+<button id="menuBtn">☰</button>
+<div class="logo">O</div>
+<div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid.</p></div>
+<span class="online">● 124 Online</span>
+</header>
+
+<div class="searchWrap">
+<input id="searchInput" placeholder="Search jobs, errands, products...">
+<div class="filters">
+<select id="filterState"><option value="">All States</option><option>Lagos</option><option>Abuja</option><option>Kano</option><option>Rivers</option></select>
+<select id="filterLGA"><option value="">All LGA</option><option>Ikeja</option><option>Lekki</option><option>Wuse</option><option>Kano Municipal</option></select>
+<select id="filterType"><option value="">All Types</option><option>Job</option><option>Vacancy</option><option>Errand</option><option>Product</option><option>Property</option></select>
+</div>
+</div>
+
+<div class="stats" id="statsBar"></div>
+<p class="liveTitle">LIVE FEED • Verified users get priority</p>
+<div id="feed"></div>
+
+<div class="bottom">
+<button id="viralBtn" class="viral">GO VIRAL</button>
+<button id="profileBtn" class="profile">MY PROFILE</button>
+</div>
+
+<div id="drawer" class="drawer hidden">
+<div class="drawerTop"><div class="logo">O</div><div><b>OKOVERSE</b><p>Yusuf Musa • Verified</p></div><button id="closeDrawer">✕</button></div>
+<button class="dItem" data-page="Settings">⚙️ Settings</button>
+<button class="dItem" data-page="General Platforms">🌐 General Platforms</button>
+<button class="dItem" data-page="Background">🎨 Background / Brightness <input type="range" id="brightness" min="70" max="120" value="100"></button>
+<button class="dItem" data-page="Customer Care">💬 Customer Care<br><small>Telegram • Google Chat • Email</small></button>
+<button class="dItem" data-page="About Us">ℹ️ About Us</button>
+<button class="dItem" data-page="Terms">📄 Terms & Conditions</button>
+<button class="dItem" data-page="Key Makers">🔑 Key Makers / Agents → Coin Shop</button>
+<button class="dItem logout" id="logoutBtn">🚪 Logout</button>
+</div>
+
+<div id="pageModal" class="modal hidden"><div class="modalBox"><button id="closeModal">✕</button><h2 id="modalTitle"></h2><div id="modalBody"></div></div></div>
+
+<div id="chatModal" class="modal hidden"><div class="modalBox">
+<button id="closeChat">✕</button>
+<h2 id="chatTitle">Chat Room</h2>
+<div id="chatMessages"></div>
+<div class="chatInput"><input id="chatText" placeholder="Type message..."><button id="sendText">Send</button></div>
+<div class="chatTools">
+<button id="recordBtn">🎤 Audio Record</button>
+<button id="audioCallBtn">📞 Audio Call</button>
+<button id="videoCallBtn">📹 Video Call</button>
+</div>
+<p class="small">Chat costs <b id="chatKeyCost"></b> Keys to open • Set by Admin</p>
+</div></div>
+
+<script src="homepage-test.js"></script>
+</body>
+  </html>
