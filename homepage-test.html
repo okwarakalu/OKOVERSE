@@ -1,6 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OKOVERSE - Homepage</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:80px;transition:opacity .25s ease,transform .25s ease}
-body.page-out{opacity:0;transform:translateY(8px)}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:80px;animation:cleanIn .28s ease}
+@keyframes cleanIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+html{scroll-behavior:smooth}
 body[data-theme="light"]{background:#EEF1F5;color:#0A1931}
 header{background:#081226;color:#fff;display:flex;gap:10px;align-items:center;padding:13px;position:sticky;top:0;z-index:10}
 body[data-theme="light"] header{background:#fff;color:#0A1931}
@@ -8,16 +9,15 @@ body[data-theme="light"] header{background:#fff;color:#0A1931}
 .search{margin:12px;background:#13294B;border-radius:12px;padding:10px;display:flex;gap:8px}
 body[data-theme="light"] .search{background:#fff}
 .search input{flex:1;border:none;background:transparent;color:inherit;outline:none;font-size:14px}
-.card{background:#13294B;margin:12px;padding:14px;border-radius:16px}
+.card{background:#13294B;margin:12px;padding:14px;border-radius:16px;overflow:hidden;clear:both}
 body[data-theme="light"] .card{background:#fff;color:#0A1931}
 .cat{display:flex;gap:8px;overflow:auto;padding:0 12px}.cat button{white-space:nowrap;padding:9px 14px;border-radius:20px;border:1px solid #D4AF37;background:#0A1931;color:#fff;font-weight:700}
 .cat button.active{background:#D4AF37;color:#0A1931}
-.post{background:#13294B;margin:12px;border-radius:16px;overflow:hidden}
+.post{background:#13294B;margin:12px;border-radius:16px;overflow:hidden;clear:both}
 body[data-theme="light"] .post{background:#fff;color:#0A1931}
-.post img{width:100%;height:220px;object-fit:cover;background:#333}.postBody{padding:13px}
+.post img{display:block;width:100%;height:220px;object-fit:cover;background:#333}.postBody{padding:13px}
 .pBtn{padding:9px 12px;border-radius:20px;border:1px solid #D4AF37;background:transparent;color:inherit;font-weight:700;margin-right:6px}
 .viral{width:100%;padding:13px;border:none;border-radius:12px;background:#D4AF37;color:#0A1931;font-weight:800;font-size:14px}
-.big{width:100%;padding:13px;border:none;border-radius:12px;background:#D4AF37;color:#0A1931;font-weight:800}
 .drawer{position:fixed;top:0;left:0;bottom:0;width:85%;max-width:320px;background:#0F2547;color:#fff;z-index:60;padding:14px}
 body[data-theme="light"] .drawer{background:#fff;color:#0A1931}
 .bg{position:fixed;inset:0;background:#0006;z-index:55}
@@ -34,27 +34,22 @@ body[data-theme="light"] .bottom{background:#fff}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-weight:700;z-index:999;border:1px solid #D4AF37;white-space:nowrap}
 </style></head>
 <body data-theme="dark">
-<header><button onclick="openD()" style="background:none;border:none;color:inherit;font-size:22px">☰</button><div class="logo">O</div><div><b>OKOVERSE</b><br><small style="color:#D4AF37">Homepage</small></div><button onclick="goSmooth('profile-v7.html')" style="margin-left:auto;background:#D4AF37;border:none;padding:8px 12px;border-radius:20px;font-weight:800">👤 MY PROFILE</button></header>
+<header><button onclick="openD()" style="background:none;border:none;color:inherit;font-size:22px">☰</button><div class="logo">O</div><div><b>OKOVERSE</b><br><small style="color:#D4AF37">Homepage</small></div></header>
 <div id="drawer" class="drawer hidden"><div style="display:flex;gap:10px;align-items:center"><div class="logo">O</div><div><b>OKOVERSE</b><br><small>Folder Menu</small></div><button onclick="closeD()" style="margin-left:auto;background:none;border:none;color:inherit;font-size:20px">✕</button></div>
 <button class="dItem" onclick="openM('History','<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p><p>⏳ Driver - Accepted</p>');closeD()">📜 History</button>
 <button class="dItem" onclick="openM('Report - Customer Care','<p>Choose where to send report.</p><button class=act onclick=&quot;location.href=\'mailto:support@okoverse.com\'&quot;>📧 Email</button><button class=act onclick=&quot;window.open(\'https://t.me/OKOVERSE_support\')&quot;>✈️ Telegram</button><button class=act onclick=&quot;window.open(\'https://chat.google.com/\')&quot;>💬 Google Chat</button>');closeD()">🚨 Report</button>
 <button class="dItem" onclick="toggleTheme();closeD()">☀️ Dark / Bright</button>
 <button class="dItem" onclick="openM('Settings','<p>Language: English (Only)</p><p>Notifications: Always ON</p><p>Gender: Male</p>');closeD()">⚙️ Settings</button>
-<button class="dItem" onclick="goSmooth('signup-test.html?view=login')" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
+<button class="dItem" onclick="window.location.href='signup-test.html?view=login'" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
 <div id="bg" class="bg hidden" onclick="closeD()"></div>
-
 <div class="search"><span>🔍</span><input id="searchIn" placeholder="Search errands, jobs, products..." oninput="filterPosts()"></div>
 <div class="cat"><button class="active" onclick="filterCat('All',this)">All</button><button onclick="filterCat('Errand',this)">Errands</button><button onclick="filterCat('Job',this)">Jobs</button><button onclick="filterCat('Product',this)">Products</button><button onclick="filterCat('Property',this)">Property</button><button onclick="filterCat('Gift',this)">Gift Me</button></div>
-
 <div class="card"><h3 style="margin:0 0 8px">🔥 Go Viral</h3><p style="font-size:12px;margin:0 0 10px">Boost your post to reach more people in Abuja & Nigeria.</p><button class="viral" onclick="openM('Go Viral - Boost Your Post','<p>Boost your post to reach more people.</p><select><option>1 Day - 5 Keys</option><option>3 Days - 12 Keys</option><option>7 Days - 25 Keys</option></select><input placeholder=\'Post link / title\'><button class=act onclick=&quot;boostNow()&quot;>🚀 Boost Now</button><p style=font-size:12px>Your post will show at top of Homepage.</p>')">🚀 GO VIRAL</button></div>
-
 <div id="feed"></div>
-
-<div class="bottom"><button class="home" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 HOME</button><button class="prof" onclick="goSmooth('profile-v7.html')">👤 PROFILE</button></div>
+<div class="bottom"><button class="home" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 HOME</button><button class="prof" onclick="window.location.href='profile-v7.html'">👤 PROFILE</button></div>
 <div id="m" class="modal hidden"><div class="box"><div style="display:flex;gap:8px;align-items:center"><button onclick="closeM()" style="width:36px;height:36px;border-radius:50%;border:none;font-size:18px">←</button><h2 id="mt" style="margin:0"></h2></div><div id="mb"></div></div></div>
 <div id="toast" class="toast hidden"></div>
 <script>
-function goSmooth(u){document.body.classList.add('page-out');setTimeout(()=>{window.location.href=u},220)}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}
 function openM(t,h){document.getElementById('mt').textContent=t;document.getElementById('mb').innerHTML=h;document.getElementById('m').classList.remove('hidden')}
 function closeM(){document.getElementById('m').classList.add('hidden')}
