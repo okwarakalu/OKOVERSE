@@ -13,7 +13,7 @@ header h1{margin:0;font-size:18px}header p{margin:0;font-size:11px;color:#D4AF37
 .small{font-size:12px;opacity:.75}
 input,select{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
 button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin:6px 0}
-.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnRed{background:#ef4444;color:#fff}
+.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnRed{background:#ef4444;color:#fff}.btnDark{background:#0f172a;color:#fff;border:1px solid #D4AF37}
 .row{display:flex;gap:8px}.row button{flex:1}
 .hidden{display:none!important}
 .item{background:#0A1931;border:1px solid #D4AF37AA;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
@@ -43,11 +43,12 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 <div id="dashBox" class="hidden">
 <div class="card"><h2 id="welcomeTitle" style="margin:0">Welcome</h2><p class="small" id="welcomeSub"></p>
 <div class="row"><button class="btnGold" onclick="showTab('users')">👥 Users</button><button class="btnGold" onclick="showTab('keys')">🔑 Key Orders</button></div>
+<div class="row"><button class="btnGold" onclick="showTab('tasks')">📋 Tasks</button><button class="btnGold" onclick="showTab('pricing')">💰 Pricing</button></div>
 <div class="row"><button class="btnGold" onclick="showTab('audit')">📜 Audit</button><button class="btnGold" onclick="showTab('settings')">⚙️ Settings</button></div>
-<p class="small">Mode Admin One: <b id="modeA1Label"></b> | Mode Admin Two: <b id="modeA2Label"></b></p>
+<p class="small">Mode Admin One: <b id="modeA1Label"></b> | Mode Admin Two: <b id="modeA2Label"></b> | Price Lock: <b id="priceLockLabel"></b></p>
 </div>
 <div id="modeCard" class="card hidden" style="border:1px solid #ffcc00">
-<h3 style="margin:0">👑 CEO ONLY — Set Mode</h3><p class="small">CEO decision overrides all. GM cannot change Mode. FULLY MANUAL = Safest. Algorithm does NOT approve alone.</p>
+<h3 style="margin:0">👑 CEO ONLY — Set Mode</h3><p class="small">CEO decision overrides all. GM cannot change Mode. FULLY MANUAL = Safest.</p>
 <label class="small">Admin One Mode</label>
 <select id="modeA1Sel"><option>AUTOMATIC</option><option>SEMI-AUTOMATIC</option><option selected>FULLY MANUAL</option></select>
 <label class="small">Admin Two Mode</label>
@@ -56,7 +57,8 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 <div id="modeMsg" class="small"></div>
 </div>
 <div id="credCard" class="card hidden" style="background:#facc15;color:#000">
-<h3 style="margin:0">✏️ CEO + GM ONLY — Update Username + Password + PIN</h3>
+<h3 style="margin:0">✏️ CEO + GM — Update Username + Password + PIN</h3>
+<p class="small">CEO can change ALL. GM can change GM / Admin One / Admin Two ONLY — GM CANNOT change CEO credentials. CEO Supreme.</p>
 <label class="small">Select Department</label>
 <select id="credDept"><option value="ceo">CEO Department</option><option value="gm">General Managers Department</option><option value="a1">Admin One</option><option value="a2">Admin Two</option></select>
 <label class="small">New Username</label><input id="credNewUser" placeholder="New Username">
@@ -67,7 +69,6 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 </div>
 <div id="keySettingsCard" class="card hidden">
 <h3 style="margin:0">🔑 Key Shop Settings — CEO + GM</h3>
-<p class="small">Boxes below are already filled with REAL values. Edit to your real agent. Do NOT leave Account Name as "Account Name".</p>
 <label class="small">Key Agent Name *</label><input id="ksAgent" value="Adea">
 <label class="small">Agent Account Name * — Real Name</label><input id="ksAcctName" value="Adea Johnson">
 <label class="small">Agent Bank *</label><input id="ksBank" value="GTBank">
@@ -76,13 +77,36 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 <button class="btnGold" onclick="saveKeyAgent()">Save Key Agent</button>
 <div id="ksMsg" class="small"></div>
 </div>
+<div id="pricingCard" class="card hidden" style="border:1px solid #22c55e">
+<h3 style="margin:0">💰 Task Price Control — CEO Supreme + APPROVAL Rule</h3>
+<p class="small" id="pricingRoleInfo"></p>
+<p class="small">Live Price = What users pay NOW. GM edits create PENDING proposal. CEO must Approve for it to go live. If Locked, GM cannot edit.</p>
+<div id="pricingPendingBox" class="small" style="background:#0A1931;padding:10px;border-radius:10px"></div>
+<label class="small">Post Vacancy / Job (Keys)</label><input id="prVacancy" type="number" value="5">
+<label class="small">Apply For Job (Keys)</label><input id="prApply" type="number" value="1">
+<label class="small">Send Errand (Keys)</label><input id="prSendErrand" type="number" value="3">
+<label class="small">Accept Errand (Keys)</label><input id="prAcceptErrand" type="number" value="1">
+<label class="small">Create Viral Post (Keys)</label><input id="prViral" type="number" value="4">
+<label class="small">Post Property (Keys)</label><input id="prProperty" type="number" value="6">
+<label class="small">Boost Post 24h (Keys)</label><input id="prBoost" type="number" value="2">
+<label class="small">Send Private Task (Keys)</label><input id="prPrivate" type="number" value="2">
+<label class="small">Verify / Badge Post (Keys)</label><input id="prBadge" type="number" value="3">
+<label class="small">Open Dispute (Keys)</label><input id="prDispute" type="number" value="1">
+<label class="small">Platform Fee % on Escrow (CEO Only)</label><input id="prFee" type="number" value="10">
+<div id="pricingButtons"></div>
+<div id="pricingMsg" class="small"></div>
+</div>
 <div id="tab-users" class="card">
 <h3 style="margin:0">👥 Users — Admin One Queue</h3><p class="small" id="userCount"></p><div id="userList"></div>
-<p class="small">Admin One: Approve / Reject users. CEO: Can approve any. GM: Can watch + fix. Admin Two: VIEW only.</p>
 </div>
 <div id="tab-keys" class="card hidden">
 <h3 style="margin:0">🔑 Key Orders — Admin Two Queue</h3><p class="small" id="keyCount"></p><div id="keyList"></div>
-<p class="small">Admin Two: Approve / Reject keys after checking bank/receipt. CEO: Can approve any. GM: Can watch + fix. Admin One: VIEW only.</p>
+</div>
+<div id="tab-tasks" class="card hidden">
+<h3 style="margin:0">📋 Tasks — Admin One Queue (FULLY MANUAL)</h3><p class="small">Admin One approves tasks. CEO / GM can override. Keys already deducted FIRST — If Admin rejects, Keys are refunded.</p><p class="small" id="taskCount"></p><div id="taskList"></div>
+</div>
+<div id="tab-pricing" class="card hidden">
+<h3 style="margin:0">💰 Pricing — Live Prices Users Pay</h3><div id="pricingLiveBox" class="small"></div><p class="small">Edit prices in 💰 Task Price Control card above (scroll up). GM edits need CEO Approval.</p>
 </div>
 <div id="tab-audit" class="card hidden">
 <h3 style="margin:0">📜 Audit — Who Did What, When</h3><div id="auditList" class="small"></div>
@@ -100,6 +124,10 @@ function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 let creds=loadK('OKOVERSE_CREDENTIALS',{ceo:{username:"CEO Department",password:"1234",pin:"223456",label:"CEO Department"},gm:{username:"General Managers Department",password:"123456",pin:"223456",label:"General Managers Department"},a1:{username:"Admin One",password:"123456",pin:"223456",label:"Admin One"},a2:{username:"Admin Two",password:"123456",pin:"223456",label:"Admin Two"}});
 let modes=loadK('OKOVERSE_MODES',{a1:"FULLY MANUAL",a2:"FULLY MANUAL"});
 let audit=loadK('OKOVERSE_AUDIT',[]);
+let DEFAULT_PRICES={vacancy:5,apply:1,sendErrand:3,acceptErrand:1,viral:4,property:6,boost:2,private:2,badge:3,dispute:1,fee:10};
+let prices=loadK('OKOVERSE_TASK_PRICES',DEFAULT_PRICES);
+let pendingPrices=loadK('OKOVERSE_TASK_PRICES_PENDING',null);
+let priceLocked=loadK('OKOVERSE_PRICE_LOCKED',false);
 function addAudit(who,action){audit.push({when:new Date().toLocaleString(),who,action});saveK('OKOVERSE_AUDIT',audit);}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000);}
 function me(){return sessionStorage.getItem('OKOVERSE_ADMIN');}
@@ -123,19 +151,92 @@ function openDash(){
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('dashBox').classList.remove('hidden');
   document.getElementById('welcomeTitle').textContent='Welcome — '+creds[m].label;
-  document.getElementById('welcomeSub').textContent=(m==='ceo'?'👑 You control everything: Modes + Credentials + Key Shop + Users + Keys + Audit':m==='gm'?'👀 You watch everything + Can update Credentials + Fix. You cannot change Modes (CEO only).':m==='a1'?'You control Users / Jobs / Property. You cannot approve Keys or change Credentials.':'You control Key Shop / Trust Key Safety. You cannot approve Users or change Credentials.');
+  document.getElementById('welcomeSub').textContent=(m==='ceo'?'👑 SUPREME: You control everything — Modes, Pricing, Lock, Credentials, Users, Keys, Tasks, Audit. GM proposals need your approval.':m==='gm'?'👀 GM: You can propose prices (CEO must approve), update GM/A1/A2 credentials, fix users/keys. You CANNOT change Modes, Lock prices, or change CEO credentials.':m==='a1'?'You control Users + Tasks. You cannot approve Keys or change Pricing/Credentials.':'You control Key Shop / Trust Key Safety. You cannot approve Users or change Pricing/Credentials.');
   document.getElementById('modeCard').classList.toggle('hidden', m!=='ceo');
   let canCred=(m==='ceo'||m==='gm');
   document.getElementById('credCard').classList.toggle('hidden', !canCred);
   document.getElementById('keySettingsCard').classList.toggle('hidden', !canCred);
+  document.getElementById('pricingCard').classList.toggle('hidden', !(m==='ceo'||m==='gm'));
   document.getElementById('modeA1Sel').value=modes.a1; document.getElementById('modeA2Sel').value=modes.a2;
   document.getElementById('modeA1Label').textContent=modes.a1; document.getElementById('modeA2Label').textContent=modes.a2;
+  document.getElementById('priceLockLabel').textContent=priceLocked?'🔒 LOCKED by CEO':'🔓 UNLOCKED';
   let ag=loadK('okoverse_key_agents_v1',[])[0]||{agent:'Adea',accountName:'Adea Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'};
   document.getElementById('ksAgent').value=ag.agent||'Adea'; document.getElementById('ksAcctName').value=(ag.accountName&&ag.accountName!=='Account Name')?ag.accountName:'Adea Johnson'; document.getElementById('ksBank').value=ag.bank||'GTBank'; document.getElementById('ksAcctNum').value=ag.accountNumber||'0123456789'; document.getElementById('ksLoc').value=ag.location||'Lagos';
+  renderPricing();
   renderAll();
 }
 if(me()) openDash();
-function showTab(t){['users','keys','audit','settings'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');renderAll();}
+function showTab(t){['users','keys','tasks','pricing','audit','settings'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');renderAll();}
+<// --- PRICING ENGINE — CEO SUPREME + APPROVAL ---
+function getPricingInputs(){
+  return {vacancy:parseInt(document.getElementById('prVacancy').value)||5,apply:parseInt(document.getElementById('prApply').value)||1,sendErrand:parseInt(document.getElementById('prSendErrand').value)||3,acceptErrand:parseInt(document.getElementById('prAcceptErrand').value)||1,viral:parseInt(document.getElementById('prViral').value)||4,property:parseInt(document.getElementById('prProperty').value)||6,boost:parseInt(document.getElementById('prBoost').value)||2,private:parseInt(document.getElementById('prPrivate').value)||2,badge:parseInt(document.getElementById('prBadge').value)||3,dispute:parseInt(document.getElementById('prDispute').value)||1,fee:parseInt(document.getElementById('prFee').value)||10};
+}
+function fillPricingInputs(p){
+  document.getElementById('prVacancy').value=p.vacancy;document.getElementById('prApply').value=p.apply;document.getElementById('prSendErrand').value=p.sendErrand;document.getElementById('prAcceptErrand').value=p.acceptErrand;document.getElementById('prViral').value=p.viral;document.getElementById('prProperty').value=p.property;document.getElementById('prBoost').value=p.boost;document.getElementById('prPrivate').value=p.private;document.getElementById('prBadge').value=p.badge;document.getElementById('prDispute').value=p.dispute;document.getElementById('prFee').value=p.fee;
+}
+function renderPricing(){
+  let m=me();
+  fillPricingInputs(prices);
+  let labels={vacancy:'Post Vacancy',apply:'Apply Job',sendErrand:'Send Errand',acceptErrand:'Accept Errand',viral:'Viral Post',property:'Post Property',boost:'Boost Post',private:'Private Task',badge:'Verify Badge',dispute:'Open Dispute',fee:'Platform Fee %'};
+  document.getElementById('pricingLiveBox').innerHTML='LIVE Prices (What users pay NOW):<br>'+Object.keys(labels).map(k=>labels[k]+': <b>'+prices[k]+(k==='fee'?'%':' Keys')+'</b>').join('<br>')+'<br><br>Price Lock: <b>'+(priceLocked?'🔒 LOCKED by CEO — GM cannot edit':'🔓 UNLOCKED')+'</b>';
+  if(pendingPrices){
+    document.getElementById('pricingPendingBox').innerHTML='<b style="color:#ffcc00">⏳ PENDING CEO APPROVAL — GM Proposed:</b><br>'+Object.keys(labels).map(k=>labels[k]+': Live <b>'+prices[k]+'</b> → Proposed <b>'+pendingPrices[k]+'</b> '+(prices[k]!==pendingPrices[k]?'🟡 CHANGED':'')).join('<br>');
+  } else {
+    document.getElementById('pricingPendingBox').innerHTML='No pending proposal. Live prices are active.';
+  }
+  document.getElementById('pricingRoleInfo').innerHTML=(m==='ceo'?'👑 CEO: Your Save goes LIVE instantly. You can Approve / Reject GM proposal + Lock / Unlock.':m==='gm'?'👀 GM: Your Save creates PENDING proposal for CEO approval. Users still pay OLD price until CEO approves. If Locked, you cannot save.':'');
+  let btns='';
+  if(m==='ceo'){
+    btns+='<button class="btnGreen" onclick="ceoSavePricesLive()">CEO — Save Prices LIVE Instantly 👑</button>';
+    if(pendingPrices) btns+='<div class="row"><button class="btnGreen" style="width:auto" onclick="approvePendingPrices()">✅ Approve GM Prices</button><button class="btnRed" style="width:auto" onclick="rejectPendingPrices()">❌ Reject GM Prices</button></div>';
+    btns+='<div class="row"><button class="btnDark" style="width:auto" onclick="togglePriceLock(true)">🔒 Lock Prices</button><button class="btnDark" style="width:auto" onclick="togglePriceLock(false)">🔓 Unlock Prices</button></div>';
+  } else if(m==='gm'){
+    btns+='<button class="btnGold" onclick="gmProposePrices()" '+(priceLocked?'disabled style="opacity:.5"':'')+'>'+(priceLocked?'🔒 LOCKED by CEO — Cannot Propose':'GM — Propose Prices To CEO For Approval')+'</button>';
+  }
+  document.getElementById('pricingButtons').innerHTML=btns;
+}
+function ceoSavePricesLive(){
+  if(me()!=='ceo') return toast('CEO ONLY');
+  let np=getPricingInputs();
+  prices=np; saveK('OKOVERSE_TASK_PRICES',prices);
+  pendingPrices=null; saveK('OKOVERSE_TASK_PRICES_PENDING',null);
+  addAudit('CEO Department','Set Task Prices LIVE: Vacancy '+np.vacancy+', Apply '+np.apply+', Send Errand '+np.sendErrand+', Accept '+np.acceptErrand+', Viral '+np.viral+', Property '+np.property+', Boost '+np.boost+', Private '+np.private+', Badge '+np.badge+', Dispute '+np.dispute+', Fee '+np.fee+'%');
+  document.getElementById('pricingMsg').innerHTML='<b>✅ CEO Prices LIVE:</b> Users pay new prices from next task.';
+  toast('CEO Prices LIVE ✅'); renderPricing(); renderAll();
+}
+function gmProposePrices(){
+  if(me()!=='gm') return toast('GM ONLY — CEO saves live directly');
+  if(priceLocked) return toast('🔒 LOCKED by CEO — GM cannot propose');
+  let np=getPricingInputs();
+  pendingPrices=np; saveK('OKOVERSE_TASK_PRICES_PENDING',np);
+  addAudit('General Managers Department','Proposed Task Prices for CEO Approval: Vacancy '+np.vacancy+', Apply '+np.apply+', Send Errand '+np.sendErrand+', Accept '+np.acceptErrand+', Viral '+np.viral+', Property '+np.property+', Boost '+np.boost+', Private '+np.private+', Badge '+np.badge+', Dispute '+np.dispute+', Fee '+np.fee+'%');
+  document.getElementById('pricingMsg').innerHTML='<b>⏳ GM Proposal Sent To CEO.</b> Users still pay OLD prices until CEO approves.';
+  toast('Proposal Sent To CEO ⏳'); renderPricing();
+}
+function approvePendingPrices(){
+  if(me()!=='ceo') return toast('CEO ONLY');
+  if(!pendingPrices) return toast('No pending proposal');
+  prices=pendingPrices; saveK('OKOVERSE_TASK_PRICES',prices);
+  addAudit('CEO Department','APPROVED GM Task Prices: Vacancy '+prices.vacancy+', Apply '+prices.apply+', Send Errand '+prices.sendErrand+', Accept '+prices.acceptErrand+', Viral '+prices.viral+', Property '+prices.property+', Boost '+prices.boost+', Private '+prices.private+', Badge '+prices.badge+', Dispute '+prices.dispute+', Fee '+prices.fee+'%');
+  pendingPrices=null; saveK('OKOVERSE_TASK_PRICES_PENDING',null);
+  document.getElementById('pricingMsg').innerHTML='<b>✅ CEO APPROVED GM Prices — Now LIVE.</b>';
+  toast('GM Prices Approved ✅ LIVE'); renderPricing(); renderAll();
+}
+function rejectPendingPrices(){
+  if(me()!=='ceo') return toast('CEO ONLY');
+  if(!pendingPrices) return toast('No pending proposal');
+  addAudit('CEO Department','REJECTED GM Task Prices proposal. Live prices kept: Vacancy '+prices.vacancy+', Send Errand '+prices.sendErrand+', Viral '+prices.viral);
+  pendingPrices=null; saveK('OKOVERSE_TASK_PRICES_PENDING',null);
+  document.getElementById('pricingMsg').innerHTML='<b>❌ CEO REJECTED GM Prices.</b> Old live prices kept.';
+  toast('GM Prices Rejected'); renderPricing();
+}
+function togglePriceLock(lock){
+  if(me()!=='ceo') return toast('CEO ONLY');
+  priceLocked=lock; saveK('OKOVERSE_PRICE_LOCKED',priceLocked);
+  addAudit('CEO Department',(lock?'LOCKED Task Prices — GM cannot edit':'UNLOCKED Task Prices — GM can propose again'));
+  document.getElementById('priceLockLabel').textContent=priceLocked?'🔒 LOCKED by CEO':'🔓 UNLOCKED';
+  toast(lock?'Prices Locked 🔒':'Prices Unlocked 🔓'); renderPricing();
+}
 function saveModes(){
   if(me()!=='ceo') return toast('CEO ONLY - GM cannot change Modes');
   modes.a1=document.getElementById('modeA1Sel').value; modes.a2=document.getElementById('modeA2Sel').value;
@@ -148,6 +249,7 @@ function saveModes(){
 function updateCred(){
   let m=me(); if(m!=='ceo'&&m!=='gm') return toast('LOCKED - CEO + GM ONLY');
   let dept=document.getElementById('credDept').value;
+  if(m==='gm'&&dept==='ceo') return alert('❌ GM CANNOT change CEO credentials. CEO Supreme. GM can change GM / Admin One / Admin Two only.');
   let nu=document.getElementById('credNewUser').value.trim();
   let np=document.getElementById('credNewPass').value.trim();
   let npin=document.getElementById('credNewPin').value.trim();
@@ -172,7 +274,6 @@ function saveKeyAgent(){
   document.getElementById('ksMsg').innerHTML='<b>✅ Key Agent Saved:</b> '+ag.agent+' — '+ag.accountName+' — '+ag.bank+' — '+ag.accountNumber+' — '+ag.location;
   addAudit(meLabel(),'Updated Key Agent to '+ag.agent+' — '+ag.accountName+' — '+ag.bank+' — '+ag.accountNumber);
   toast('Key Agent Saved ✅');
-  document.getElementById('ksAgent').value=ag.agent;document.getElementById('ksAcctName').value=ag.accountName;document.getElementById('ksBank').value=ag.bank;document.getElementById('ksAcctNum').value=ag.accountNumber;document.getElementById('ksLoc').value=ag.location;
 }
 function renderUsers(){
   let users=loadK('OKOVERSE_USERS',[]);
@@ -180,9 +281,9 @@ function renderUsers(){
   let m=me(); let canApprove=(m==='ceo'||m==='gm'||m==='a1');
   document.getElementById('userList').innerHTML=users.length?users.map((u,i)=>{
     let idx=users.findIndex(x=>x.id===u.id);
-    return '<div class="item"><b>'+(u.name||'No Name')+'</b> <span class="tag">'+(u.status||'pending')+'</span><br>State: '+(u.state||'-')+' | LGA: '+(u.lga||'-')+'<br>Phone: '+(u.phone||'-')+' | Email: '+(u.email||'-')+' | ID: '+(u.idType||'-')+'<br>Trust: '+(u.trust||50)+' | Coin/Keys: '+(u.balance||u.coin||0)+'<br>Created: '+(u.created||'')+'<br>'+
+    return '<div class="item"><b>'+(u.name||'No Name')+'</b> <span class="tag">'+(u.status||'pending')+'</span><br>State: '+(u.state||'-')+' | LGA: '+(u.lga||'-')+'<br>Phone: '+(u.phone||'-')+' | Email: '+(u.email||'-')+' | ID: '+(u.idType||'-')+'<br>Trust: '+(u.trust||50)+' | Keys: '+(u.balance||u.coin||0)+'<br>Created: '+(u.created||'')+'<br>'+
     (canApprove?'<div class="row"><button class="btnGreen" style="width:auto" onclick="approveUser('+idx+')">✅ Approve</button><button class="btnRed" style="width:auto" onclick="rejectUser('+idx+')">❌ Reject</button></div>':'<small>View Only — Admin Two cannot approve users.</small>')+'</div>';
-  }).join(''):'<p class="small">No users yet. Users from Signup will appear here.</p>';
+  }).join(''):'<p class="small">No users yet.</p>';
 }
 function approveUser(i){
   let m=me(); if(!(m==='ceo'||m==='gm'||m==='a1')) return toast('Admin One / CEO / GM ONLY');
@@ -206,7 +307,7 @@ function renderKeys(){
   document.getElementById('keyList').innerHTML=orders.length?orders.map((o,i)=>{
     return '<div class="item"><b>'+o.pkgName+' — '+o.keys+' Keys — ₦'+o.price+'</b> <span class="tag">'+o.status+'</span><br>User: '+o.userName+' ('+o.userId+')<br>Pay: '+o.pay+'<br>When: '+o.when+'<br>'+
     (canApprove && o.status.includes('PENDING')?'<div class="row"><button class="btnGreen" style="width:auto" onclick="approveKey('+i+')">✅ Approve — Add Keys</button><button class="btnRed" style="width:auto" onclick="rejectKey('+i+')">❌ Reject — No Keys</button></div>':canApprove?'<small>Already decided.</small>':'<small>View Only — Admin One cannot approve keys.</small>')+'</div>';
-  }).join(''):'<p class="small">No key orders yet. Orders from Key Shop will appear here.</p>';
+  }).join(''):'<p class="small">No key orders yet.</p>';
 }
 function approveKey(i){
   let m=me(); if(!(m==='ceo'||m==='gm'||m==='a2')) return toast('Admin Two / CEO / GM ONLY');
@@ -227,6 +328,34 @@ function rejectKey(i){
   addAudit(meLabel(),'Rejected Key Order: '+orders[i].keys+' Keys for '+orders[i].userName+' — Reason: '+reason);
   toast('Key Order Rejected'); renderAll();
 }
+function renderTasks(){
+  let tasks=loadK('OKOVERSE_TASKS',[]);
+  document.getElementById('taskCount').textContent='Total Tasks: '+tasks.length+' | Pending Admin: '+tasks.filter(t=>t.status.includes('PENDING')).length+' | Active: '+tasks.filter(t=>t.status==='ACTIVE').length+' | Completed: '+tasks.filter(t=>t.status==='COMPLETED').length;
+  let m=me(); let canApprove=(m==='ceo'||m==='gm'||m==='a1');
+  document.getElementById('taskList').innerHTML=tasks.length?tasks.slice().reverse().map((t)=>{
+    let all=loadK('OKOVERSE_TASKS',[]); let idx=all.findIndex(x=>x.id===t.id);
+    return '<div class="item"><b>'+t.type+' — '+t.title+'</b> <span class="tag">'+t.status+'</span><br>By: '+t.ownerName+' ('+t.ownerId+')<br>Cost Paid: '+t.costPaid+' Keys | Escrow: '+(t.escrow||0)+' Keys<br>Details: '+t.details+'<br>Location: '+(t.location||'-')+'<br>When: '+t.when+'<br>'+
+    (canApprove && t.status.includes('PENDING')?'<div class="row"><button class="btnGreen" style="width:auto" onclick="approveTask('+idx+')">✅ Approve — Go Live</button><button class="btnRed" style="width:auto" onclick="rejectTask('+idx+')">❌ Reject — Refund Keys</button></div>':canApprove?'<small>Already decided.</small>':'<small>View Only.</small>')+'</div>';
+  }).join(''):'<p class="small">No tasks yet. Tasks from Tasks page will appear here. Keys are deducted FIRST before task shows here.</p>';
+}
+function approveTask(i){
+  let m=me(); if(!(m==='ceo'||m==='gm'||m==='a1')) return toast('Admin One / CEO / GM ONLY');
+  let tasks=loadK('OKOVERSE_TASKS',[]); if(!tasks[i]) return;
+  tasks[i].status='ACTIVE'; saveK('OKOVERSE_TASKS',tasks);
+  addAudit(meLabel(),'Approved Task: '+tasks[i].type+' — '+tasks[i].title+' — Owner: '+tasks[i].ownerName);
+  toast('Task Approved ✅ — Now Live'); renderAll();
+}
+function rejectTask(i){
+  let m=me(); if(!(m==='ceo'||m==='gm'||m==='a1')) return toast('Admin One / CEO / GM ONLY');
+  let tasks=loadK('OKOVERSE_TASKS',[]); if(!tasks[i]) return;
+  let reason=prompt('Reason for Rejecting task '+tasks[i].title+'? Keys will be REFUNDED to owner.')||'Rejected by Admin';
+  let users=loadK('OKOVERSE_USERS',[]);
+  let u=users.find(x=>x.id===tasks[i].ownerId);
+  if(u){ let refund=(tasks[i].costPaid||0)+(tasks[i].escrow||0); u.balance=(u.balance||0)+refund; u.coin=u.balance; u.history=[`Refund ${refund} Keys — Task Rejected: ${tasks[i].title} — Reason: ${reason}`,...(u.history||[])].slice(0,100); saveK('OKOVERSE_USERS',users); }
+  tasks[i].status='REJECTED - '+reason; saveK('OKOVERSE_TASKS',tasks);
+  addAudit(meLabel(),'Rejected Task: '+tasks[i].title+' — Refunded '+(tasks[i].costPaid+tasks[i].escrow)+' Keys to '+tasks[i].ownerName+' — Reason: '+reason);
+  toast('Task Rejected — Keys Refunded'); renderAll();
+}
 function renderAudit(){
   let list=loadK('OKOVERSE_AUDIT',[]); let m=me(); let shown=list;
   if(m==='a1') shown=list.filter(a=>a.who.includes('Admin One')||a.who.includes('CEO'));
@@ -234,15 +363,15 @@ function renderAudit(){
   document.getElementById('auditList').innerHTML=shown.length?shown.slice().reverse().map(a=>a.when+' — <b>'+a.who+'</b> — '+a.action+'<br>').join(''):'No audit yet.';
 }
 function renderSettings(){
-  document.getElementById('settingsBox').innerHTML='Logged in as: <b>'+meLabel()+'</b><br>Mode Admin One: <b>'+modes.a1+'</b><br>Mode Admin Two: <b>'+modes.a2+'</b><br>Total Users: '+loadK('OKOVERSE_USERS',[]).length+'<br>Total Key Orders: '+loadK('OKOVERSE_KEY_ORDERS',[]).length+'<br>Total Audit Entries: '+loadK('OKOVERSE_AUDIT',[]).length+'<br><br>Logins:<br>'+Object.keys(creds).map(k=>creds[k].label+' — '+creds[k].username+' / '+creds[k].password+' / PIN '+creds[k].pin).join('<br>');
+  document.getElementById('settingsBox').innerHTML='Logged in as: <b>'+meLabel()+'</b><br>Mode Admin One: <b>'+modes.a1+'</b><br>Mode Admin Two: <b>'+modes.a2+'</b><br>Price Lock: <b>'+(priceLocked?'LOCKED by CEO':'UNLOCKED')+'</b><br>Live Prices: Vacancy '+prices.vacancy+', Apply '+prices.apply+', Send Errand '+prices.sendErrand+', Accept '+prices.acceptErrand+', Viral '+prices.viral+', Property '+prices.property+', Boost '+prices.boost+', Private '+prices.private+', Badge '+prices.badge+', Dispute '+prices.dispute+', Fee '+prices.fee+'%<br>Total Users: '+loadK('OKOVERSE_USERS',[]).length+'<br>Total Key Orders: '+loadK('OKOVERSE_KEY_ORDERS',[]).length+'<br>Total Tasks: '+loadK('OKOVERSE_TASKS',[]).length+'<br>Total Audit Entries: '+loadK('OKOVERSE_AUDIT',[]).length;
 }
 function clearAllData(){
   if(me()!=='ceo') return toast('CEO ONLY');
   if(!confirm('CEO ONLY - Clear ALL test Users + Orders + Audit? This cannot be undone.')) return;
-  localStorage.removeItem('OKOVERSE_USERS'); localStorage.removeItem('OKOVERSE_KEY_ORDERS'); localStorage.removeItem('OKOVERSE_AUDIT');
+  localStorage.removeItem('OKOVERSE_USERS'); localStorage.removeItem('OKOVERSE_KEY_ORDERS'); localStorage.removeItem('OKOVERSE_AUDIT'); localStorage.removeItem('OKOVERSE_TASKS');
   audit=[]; saveK('OKOVERSE_AUDIT',[]); toast('Cleared ✅'); renderAll();
 }
-function renderAll(){ renderUsers(); renderKeys(); renderAudit(); renderSettings(); }
+function renderAll(){ renderUsers(); renderKeys(); renderTasks(); renderPricing(); renderAudit(); renderSettings(); }
 </script>
 </body>
 </html>
