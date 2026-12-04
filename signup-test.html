@@ -1,44 +1,81 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OKOVERSE - Sign Up / Login</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#0A1931}.top{background:#0A1931;color:#fff;text-align:center;padding:22px 12px 18px}.top .logo{width:64px;height:64px;border-radius:50%;background:#D4AF37;color:#0A1931;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;margin:0 auto;border:3px solid #fff}.top b{font-size:24px;letter-spacing:1px}.top small{color:#D4AF37}
-.wrap{background:#F2F3F5;border-radius:22px 22px 0 0;padding:16px;min-height:70vh}
-.tabs{display:flex;gap:8px}.tabs button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:900}.tabs .on{background:#0A1931;color:#fff}.tabs .off{background:#E8EAF0;color:#0A1931}
-label{display:block;font-weight:700;font-size:13px;margin:14px 0 5px}input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;background:#fff}.row2{display:flex;gap:10px}.row2>div{flex:1}
-.gold{width:100%;padding:14px;border:none;border-radius:12px;background:#D4AF37;font-weight:900;margin-top:16px}.muted{color:#5A6B84;font-size:12px}
-</style></head><body>
-<div class="top"><div class="logo">O</div><b>OKOVERSE</b><br><small>Work. Hustle. Get Paid.</small></div>
-<div class="wrap">
-<div class="tabs"><button id="tabSignup" class="on" onclick="showForm('signup')">Sign Up</button><button id="tabLogin" class="off" onclick="showForm('login')">Login</button></div>
-<div id="signupForm">
-<div class="row2"><div><label>First Name</label><input id="firstName" placeholder="First Name"></div><div><label>Middle Name</label><input id="middleName" placeholder="Middle Name"></div></div>
-<label>Surname</label><input placeholder="Surname">
-<label>State of Origin</label><input placeholder="Type your State - e.g. Abia">
-<label>Local Government Area</label><input placeholder="Type your LGA - e.g. Umuahia North">
-<label>Email (optional)</label><input placeholder="Email (optional)">
-<label>Phone Number</label><input placeholder="Phone Number">
-<label>Gender</label><select><option>Select Gender</option><option>Male</option><option>Female</option></select>
-<label>Residential Address</label><input placeholder="Residential Address">
-<label>Live Selfie *</label><input type="file" id="selfie" accept="image/*" capture="user"><p id="selfieMsg" style="color:#FF5A5A;font-size:13px">⚠️ Live Selfie is required - Camera only</p>
-<label>Choose ONE ID ONLY *</label><select id="idType"><option value="">-- Select ONE ID --</option><option>NIN</option><option>International Passport</option><option>Voters Card</option><option>Drivers License</option><option>State or Local Government of Origin Certificate</option></select>
-<label>Upload Your ONE ID *</label><input type="file" id="idFile" accept="image/*,.pdf"><p class="muted">Upload ONLY the ONE ID you selected above. Do not upload 2 IDs.</p>
-<button class="gold" onclick="doSignup()">Create Account</button>
-<p class="muted">By signing up you agree to OKOVERSE Terms.</p>
-</div>
-<div id="loginForm" style="display:none">
-<label>Phone Number or Email</label><input placeholder="Phone or Email">
-<label>Password</label><input type="password" placeholder="Password">
-<button class="gold" onclick="window.location.href='homepage-test.html'">Login</button>
-<p style="text-align:center"><b>Forgotten Password?</b></p><p class="muted" style="text-align:center">By signing up you agree to OKOVERSE Terms.</p>
-</div>
-</div>
+<!-- OKOVERSE - signup-test.html - FIXED STATE PORTAL - 36 STATES + FCT -->
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE - Sign Up</title>
+<link rel="stylesheet" href="style.css">
+<style>body{font-family:system-ui;padding:16px;max-width:520px;margin:auto}input,select,textarea,button{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ccc;box-sizing:border-box}button{background:#16a34a;color:#fff;font-weight:700;border:0}label{font-size:13px;font-weight:600}img{width:100%;border-radius:12px}</style>
+</head><body>
+<h2>OKOVERSE — Create Account</h2>
+<p><small>Admin One verifies you. Admin Two handles Trust Key. CEO + GM watch all.</small></p>
+
+<label>First Name *</label><input id="firstName" placeholder="First Name">
+<label>Middle Name *</label><input id="middleName" placeholder="Middle Name">
+<label>Surname *</label><input id="surname" placeholder="Surname">
+
+<!-- ===== FIXED: STATE + LGA PORTAL ===== -->
+<label>State of Origin * — Select, Do Not Type</label>
+<select id="state"><option value="">Select State of Origin</option></select>
+
+<label>LGA * — Select After State</label>
+<select id="lga"><option value="">Select LGA</option></select>
+<!-- ===== END FIXED PORTAL ===== -->
+
+<label>Email (optional)</label><input id="email" type="email" placeholder="Email (optional)">
+<label>Phone Number *</label><input id="phone" placeholder="Phone Number">
+<label>Gender</label>
+<select id="gender"><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select>
+<label>Residential Address</label><textarea id="address" placeholder="Residential Address"></textarea>
+
+<label>Live Selfie * — Camera Only</label>
+<input type="file" id="selfieFile" accept="image/*" capture="user">
+<img id="selfieImg" style="display:none">
+
+<label>Choose ONE ID ONLY *</label>
+<select id="idType"><option value="">Select ONE ID</option><option>NIN</option><option>Voters Card</option><option>Drivers Licence</option><option>State of Origin Cert</option><option>Local Govt ID</option></select>
+<input type="file" id="idFile" accept="image/*,.pdf">
+
+<label>Create Password</label><input id="password" type="password" placeholder="Create Password">
+<button onclick="doSignup()">Create Account</button>
+<div id="signupMsg"></div>
+
+<hr><h3>Login</h3>
+<label>Phone or Email</label><input id="loginId" placeholder="Phone or Email">
+<label>Password</label><input id="loginPass" type="password" placeholder="Password">
+<button onclick="doLogin()" style="background:#0f172a">Login → Homepage</button>
+
+<!-- MUST LOAD app.js - It contains 36 States + FCT + LGA list -->
+<script src="app.js"></script>
 <script>
-function showForm(which){let s=document.getElementById('signupForm');let l=document.getElementById('loginForm');let ts=document.getElementById('tabSignup');let tl=document.getElementById('tabLogin');if(which==='login'){s.style.display='none';l.style.display='block';ts.className='off';tl.className='on'}else{s.style.display='block';l.style.display='none';ts.className='on';tl.className='off'}}
-if(window.location.search.includes('view=login')){showForm('login')}
-document.getElementById('selfie').addEventListener('change',function(){let m=document.getElementById('selfieMsg');m.textContent='✅ Live Selfie captured';m.style.color='#2E9E5A'})
+const selfieFile=document.getElementById('selfieFile'), selfieImg=document.getElementById('selfieImg');
+selfieFile.addEventListener('change',()=>{ const f=selfieFile.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ selfieImg.src=e.target.result; selfieImg.style.display='block'; }; r.readAsDataURL(f); });
+
 function doSignup(){
-  if(!document.getElementById('firstName').value.trim()||!document.getElementById('middleName').value.trim()){alert('First + Middle Names are required - they show in Rooms if you do not rent a username');return}
-  if(!document.getElementById('selfie').files.length){alert('Live Selfie is required');return}
-  if(!document.getElementById('idType').value){alert('Choose ONE ID');return}
-  if(!document.getElementById('idFile').files.length){alert('Upload your ONE ID');return}
-  alert('Account created ✓');window.location.href='homepage-test.html';
+  const first=document.getElementById('firstName').value.trim();
+  const middle=document.getElementById('middleName').value.trim();
+  const sur=document.getElementById('surname').value.trim();
+  const state=document.getElementById('state').value;
+  const lga=document.getElementById('lga').value;
+  const phone=document.getElementById('phone').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const gender=document.getElementById('gender').value;
+  const address=document.getElementById('address').value.trim();
+  const idType=document.getElementById('idType').value;
+  const hasSelfie=selfieFile.files.length>0;
+  const hasId=document.getElementById('idFile').files.length>0;
+  if(!first||!middle||!sur) return alert('Enter First + Middle + Surname');
+  if(!state) return alert('Select State of Origin from list - 36 States + FCT');
+  if(!lga) return alert('Select LGA from list');
+  if(!phone) return alert('Enter Phone Number');
+  if(!hasSelfie) return alert('Live Selfie required - Camera Only');
+  if(!idType||!hasId) return alert('Upload ONE ID ONLY');
+
+  // SAVE to SAME OKOVERSE storage - Admin One sees it instantly
+  let users=[]; try{ users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]'); }catch(e){}
+  const user={ id:Date.now(), name:first+' '+middle+' '+sur, first, middle, surname:sur, state, lga, phone, email, gender, address, idType, status:'pending', trust:50, coin:0, created:new Date().toLocaleString() };
+  users.push(user); localStorage.setItem('OKOVERSE_USERS', JSON.stringify(users));
+  document.getElementById('signupMsg').innerHTML='<b style="color:green">Account created ✓ — State: '+state+' | LGA: '+lga+' — Now in Admin One queue — Status: Pending Verification</b>';
+  setTimeout(()=>{ location.href='homepage-test.html'; },1200);
 }
-</script></body></html>
+function doLogin(){ location.href='homepage-test.html'; }
+</script>
+</body></html>
