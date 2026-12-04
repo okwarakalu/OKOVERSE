@@ -5,116 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OKOVERSE - Key Shop</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:30px}
-header{background:#081226;padding:13px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
-.logo{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#F5D67A,#D4AF37);color:#0A1931;border:2px solid #fff;flex-shrink:0}
-header h1{margin:0;font-size:18px}header p{margin:0;font-size:11px;color:#D4AF37}
-.wrap{padding:12px;max-width:520px;margin:0 auto}
-.backBtn{background:#fff;color:#0A1931;border:none;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer;margin:10px 0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:40px}
+header{background:#081226;padding:14px;text-align:center}header h1{margin:0;font-size:20px}header p{margin:0;font-size:11px;color:#D4AF37}
+.wrap{padding:12px;max-width:560px;margin:0 auto}
 .card{background:#13294B;padding:14px;border-radius:16px;border:1px solid #FFFFFF1A;margin:10px 0}
 .small{font-size:12px;opacity:.75}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.pkg{background:#0A1931;border:1px solid #D4AF37AA;padding:14px;border-radius:12px;cursor:pointer;text-align:center}
-.pkg.gold{background:#D4AF37;color:#0A1931}
-.pkg b{font-size:16px}.pkg p{margin:5px 0;font-size:13px}
-.tag{display:inline-block;background:#D4AF37;color:#0A1931;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.bigBtn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer;background:#D4AF37;color:#0A1931;font-size:14px;margin-top:8px}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0;color:#000}
-.payRow{display:flex;gap:8px}.payRow button{flex:1;padding:11px;border-radius:20px;border:1px solid #D4AF37;background:transparent;color:#fff;cursor:pointer;font-weight:700}.payRow button.on{background:#D4AF37;color:#0A1931}
+input,select{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin:6px 0}
+.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnDark{background:#0f172a;color:#fff;border:1px solid #D4AF37}.btnRed{background:#ef4444;color:#fff}
+.row{display:flex;gap:8px}.row button{flex:1}
 .hidden{display:none!important}
+.item{background:#0A1931;border:1px solid #D4AF37AA;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
+.tag{display:inline-block;background:#D4AF37;color:#0A1931;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:999;border:1px solid #D4AF37;white-space:nowrap}
-.agentHead{width:100%;background:transparent;border:none;color:#fff;text-align:left;font-size:15px;font-weight:800;cursor:pointer;padding:0;display:flex;justify-content:space-between;align-items:center}
-.agentRow{width:100%;background:#0A1931;border:1px solid #D4AF37AA;color:#fff;text-align:left;padding:12px;border-radius:12px;margin-top:8px;cursor:pointer}
-.agentRow b{color:#D4AF37}.agentRow small{opacity:.8}
-.agentDetail{background:#fff;color:#0A1931;border-radius:12px;padding:12px;margin-top:6px;font-size:13px;line-height:1.5}
-.agentDetail b{color:#0A1931}.copyBtn{width:100%;padding:11px;border:none;border-radius:10px;background:#D4AF37;color:#0A1931;font-weight:800;cursor:pointer;margin-top:8px}
+.ok{color:#22c55e;font-weight:800}.err{color:#ff6b6b;font-weight:800}
 </style>
 </head>
 <body>
-<header><div class="logo">O</div><div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid. • 124 Online</p></div></header>
+<header><h1>OKOVERSE</h1><p>Key Shop • Buy Keys • Unlock Services</p></header>
 <div class="wrap">
-<button class="backBtn" onclick="goBack()">← Back To Previous Portal</button>
-<h2 style="margin:6px 0 0">🔑 Key Shop</h2>
-<p class="small" style="margin:4px 0">Buy Keys — Same for every user. Logged in as <b id="userName">—</b></p>
-<div class="card"><p style="margin:0">Wallet Balance <span style="float:right;background:#D4AF37;color:#0A1931;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800" id="tierLabel">Silver Tier</span></p><h1 style="margin:6px 0"><span id="balTop">0</span> 🔑 <span style="font-size:14px;float:right">≈ <span id="powerTop">₦0</span> Access Power</span></h1><p style="margin:0">Wallet: <b id="walletTop">—</b> <button onclick="copyWallet()" style="padding:4px 10px;border-radius:20px;border:none;background:#D4AF37;font-weight:800;cursor:pointer">Copy</button></p></div>
-<div style="text-align:center;border:1px solid #D4AF37AA;padding:10px;border-radius:20px;font-weight:700">Minimum Purchase ₦500 = 3 Keys</div>
-<div class="grid" style="margin-top:10px">
-<div class="pkg" onclick="selectPkg(0,this)"><span class="tag">Minimum</span><p>🔑</p><b>Starter</b><p>3 Keys • ₦500</p></div>
-<div class="pkg" onclick="selectPkg(1,this)"><span class="tag">Best Value</span><p>🔑</p><b>Popular</b><p>7 Keys • ₦1,000</p></div>
-<div class="pkg" onclick="selectPkg(2,this)"><span class="tag">+Bonus</span><p>🔑</p><b>Diamond</b><p>17 Keys • ₦2,000</p></div>
-<div class="pkg" onclick="selectPkg(3,this)"><span class="tag">+Bonus</span><p>🔑</p><b>Silver Key</b><p>40 Keys • ₦5,000<br>Access Power ₦6,000</p></div>
+<div class="card">
+<h2 style="margin:0">🔑 Your Wallet</h2>
+<div id="walletBox" class="small">Login / Signup first to see wallet.</div>
+<button class="btnDark" onclick="refreshWallet()">Refresh Wallet 🔄</button>
+<button class="btnDark" onclick="location.href='signup-test.html'">Go To Signup / Login</button>
 </div>
-<div class="pkg gold" style="margin-top:9px" onclick="selectPkg(4,this)"><span class="tag">Top Value</span><p>🔑</p><b>Gold Key</b><p>85 Keys • ₦10,000<br>Access Power ₦12,000</p></div>
-<div class="card"><b>Payment Method</b><div class="payRow" style="margin-top:8px"><button class="on" onclick="setPay('Flutterwave',this)">Flutterwave</button><button onclick="setPay('Paystack',this)">Paystack</button><button onclick="setPay('Key Agent',this)">Key Agent</button></div><p class="small" id="payNote">You will pay with Flutterwave. Keys are added after Admin Two approval.</p><button class="bigBtn" onclick="buyNow()">Buy <span id="buyLabel">3 Keys — ₦500</span></button></div>
-<div class="card" id="pendingCard" style="border:1px solid #ffcc00"><b>⏳ Pending Key Orders — Admin Two Must Approve</b><p class="small">Your Keys are NOT added until Admin Two confirms payment. Do NOT pay an unapproved agent.</p><div id="pendingBox" class="small">No pending orders.</div><p class="small" id="modeNote">Mode Admin Two: SEMI-AUTOMATIC — Algorithm marks Ready, Admin Two clicks Approve.</p></div>
-<div class="card"><button class="agentHead" onclick="toggleAgents()">✅ Check Available Approved Key Agent <span id="agentArrow">∨</span></button><p class="small">Agents are approved by OKOVERSE. Never pay an unapproved agent.</p><div id="agentFolder" class="hidden"><div id="agentList"></div><p class="small">⚠️ Pay ONLY to this exact Account Name + Account Number. Never pay an unapproved agent.</p></div></div>
-<div class="card"><b>Send Keys — Share to Another Wallet ∨</b><input id="sendWallet" placeholder="Receiver Wallet ID e.g. OKO-987654"><input id="sendAmt" type="number" placeholder="How many Keys e.g. 5"><button class="bigBtn" onclick="sendKeysNow()">Send Keys</button></div>
-<div class="card"><b>History</b><div id="histBox" class="small">No Key transactions yet.</div></div>
-<p class="small" style="text-align:center">All transactions secure • OKOVERSE</p>
+<div class="card" style="border:1px solid #22c55e">
+<h3 style="margin:0">✅ Approved Key Agent — Pay ONLY To This Agent</h3>
+<p class="small">Do NOT pay any other person. If agent name is different, STOP. Contact Admin.</p>
+<div id="agentBox" class="small">Loading agent...</div>
+<button class="btnGreen" onclick="loadAgent()">Check Available Approved Key Agent 🔍</button>
+</div>
+<div class="card">
+<h3 style="margin:0">Buy Keys</h3>
+<p class="small">FULLY MANUAL: You pay → You submit order → Admin Two checks bank + receipt → Admin Two clicks Approve → Keys enter your wallet. No auto-add.</p>
+<label class="small">Select Package *</label>
+<select id="ksPkg" onchange="updatePkg()">
+<option value="7|7000">7 Keys — ₦7,000 — Starter</option>
+<option value="20|18000">20 Keys — ₦18,000 — Popular</option>
+<option value="50|40000">50 Keys — ₦40,000 — Business</option>
+<option value="100|75000">100 Keys — ₦75,000 — VIP</option>
+</select>
+<div id="pkgInfo" class="small"></div>
+<label class="small">How Did You Pay? *</label>
+<select id="ksPay"><option value="">-- Select Payment Method --</option><option>Bank Transfer to Key Agent</option><option>USSD</option><option>Cash to Agent - With Receipt</option></select>
+<label class="small">Your Phone (Must Match Signup Phone)</label>
+<input id="ksPhone" placeholder="Phone you signed up with e.g. 08031234567">
+<label class="small">Amount You Paid (Naira)</label>
+<input id="ksAmount" placeholder="e.g. 7000" type="number">
+<label class="small">Receipt / Transfer Reference (Optional but helps Admin Two approve faster)</label>
+<input id="ksRef" placeholder="e.g. TRF-123456 or Receipt No">
+<button class="btnGold" onclick="submitKeyOrder()">I Have Paid — Submit Order To Admin Two</button>
+<div id="ksMsg" class="small"></div>
+</div>
+<div class="card">
+<h3 style="margin:0">📜 Your Key Orders</h3>
+<div id="orderList" class="small">No orders yet.</div>
+</div>
+<div class="card">
+<h3 style="margin:0">📜 Wallet History</h3>
+<div id="historyBox" class="small">No history yet.</div>
+</div>
 </div>
 <div id="toast" class="toast hidden"></div>
 <script>
-const CEO_PRICES=[{name:'Starter',keys:3,price:500},{name:'Popular',keys:7,price:1000},{name:'Diamond',keys:17,price:2000},{name:'Silver Key',keys:40,price:5000,power:6000},{name:'Gold Key',keys:85,price:10000,power:12000}];
-const USERS_KEY='OKOVERSE_USERS',CURRENT_KEY='okoverse_current_v1';
-const AGENTS_KEY='okoverse_key_agents_v1';
-const ORDERS_KEY='OKOVERSE_KEY_ORDERS';
-const DEFAULT_AGENTS=[
-{agent:'Ade',accountName:'Ade Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'},
-{agent:'Fatima',accountName:'Fatima Bello',bank:'Access Bank',accountNumber:'9876543210',location:'Abuja'},
-{agent:'Chidi',accountName:'Chidi Okafor',bank:'FirstBank',accountNumber:'09012345678',location:'Enugu'}
-];
-let sel=0,pay='Flutterwave',openAgent=-1;
-function getFrom(){let p=new URLSearchParams(location.search).get('from');if(p&&/^[a-z0-9\-]+\.html$/i.test(p))return p;return 'homepage-test.html';}
-function goBack(){window.location.href=getFrom();}
-function loadUsers(){try{let u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u;}catch(e){}return [];}
-function getMe(){let id=localStorage.getItem(CURRENT_KEY);let us=loadUsers();if(id){let u=us.find(x=>x.id===id||x.id==id);if(u)return u;}return us[us.length-1]||{id:'NO-USER',name:'Please Sign Up First',balance:0,history:[]};}
-function saveUsers(us){localStorage.setItem(USERS_KEY,JSON.stringify(us));}
-function loadOrders(){try{return JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]');}catch(e){return [];}}
-function saveOrders(o){localStorage.setItem(ORDERS_KEY,JSON.stringify(o));}
-function getModeA2(){try{let m=JSON.parse(localStorage.getItem('OKOVERSE_MODES')||'{}');return m.a2||'SEMI-AUTOMATIC';}catch(e){return 'SEMI-AUTOMATIC';}}
+function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000);}
-function copyWallet(){navigator.clipboard.writeText(getMe().id);toast('Wallet ID Copied: '+getMe().id);}
-function loadAgents(){try{let a=JSON.parse(localStorage.getItem(AGENTS_KEY));if(Array.isArray(a)&&a.length)return a.map(x=>({agent:x.agent||x.name||'',accountName:x.accountName||'',bank:x.bank||'',accountNumber:x.accountNumber||'',location:x.location||''}));}catch(e){}return DEFAULT_AGENTS;}
-function toggleAgents(){let f=document.getElementById('agentFolder');let open=f.classList.contains('hidden');f.classList.toggle('hidden');document.getElementById('agentArrow').textContent=open?'∧':'∨';if(open)renderAgents();}
-function renderAgents(){let list=loadAgents();document.getElementById('agentList').innerHTML=list.map((a,i)=>'<div><button class="agentRow" onclick="toggleAgentDetail('+i+')"><b>'+a.agent+'</b> • '+a.accountName+' • '+a.bank+' <span style="float:right">›</span><br><small>Tap to view account details</small></button>'+(openAgent===i?'<div class="agentDetail"><b>Agent:</b> '+a.agent+'<br><b>Account Name:</b> '+a.accountName+'<br><b>Bank:</b> '+a.bank+'<br><b>Account Number:</b> '+a.accountNumber+'<br><b>Location:</b> '+a.location+'<br>✅ Approved by OKOVERSE<br><small>Pay ONLY to this exact Account Name + Number.</small><button class="copyBtn" onclick="copyAgentDetail('+i+')">Copy Account Details</button></div>':'')+'</div>').join('');}
-function toggleAgentDetail(i){openAgent=(openAgent===i?-1:i);renderAgents();}
-function copyAgentDetail(i){let a=loadAgents()[i];navigator.clipboard.writeText('Agent: '+a.agent+' | Account Name: '+a.accountName+' | Bank: '+a.bank+' | Account Number: '+a.accountNumber+' | Location: '+a.location);toast('Account Details Copied ✓');}
-function render(){
-  let u=getMe();
-  document.getElementById('userName').textContent=u.name+' ('+u.id+')';
-  document.getElementById('balTop').textContent=u.balance||u.coin||0;
-  document.getElementById('walletTop').textContent=u.id;
-  document.getElementById('powerTop').textContent='₦'+(((u.balance||0)*300)).toLocaleString();
-  document.getElementById('tierLabel').textContent=(u.balance||0)>=50?'Gold Tier':(u.balance||0)>=15?'Silver Tier':'Starter Tier';
-  document.getElementById('histBox').innerHTML=(u.history||[]).map(h=>h+'<br>').join('')||'No Key transactions yet.';
-  document.getElementById('buyLabel').textContent=CEO_PRICES[sel].keys+' Keys — ₦'+CEO_PRICES[sel].price.toLocaleString();
-  document.getElementById('modeNote').textContent='Mode Admin Two: '+getModeA2()+' — '+(getModeA2()==='AUTOMATIC'?'Algorithm auto-confirms if receipt present':getModeA2()==='SEMI-AUTOMATIC'?'Algorithm marks Ready, Admin Two clicks Approve':'Admin Two checks bank + receipt manually');
-  let orders=loadOrders().filter(o=>o.userId===u.id);
-  document.getElementById('pendingBox').innerHTML=orders.length?orders.map(o=>o.pkgName+' — '+o.keys+' Keys — ₦'+o.price+' via '+o.pay+' — Status: <b>'+o.status+'</b> — '+o.when+'<br>').join(''):'No pending orders.';
+let PKGS={7:{name:'Starter',price:7000},20:{name:'Popular',price:18000},50:{name:'Business',price:40000},100:{name:'VIP',price:75000}};
+function getCurrentUser(){
+  let cur=loadK('OKOVERSE_CURRENT_USER',null);
+  if(!cur) return null;
+  let users=loadK('OKOVERSE_USERS',[]);
+  let fresh=users.find(u=>u.id===cur.id)||cur;
+  return fresh;
 }
-function selectPkg(i,el){sel=i;document.querySelectorAll('.pkg').forEach(p=>p.style.outline='none');if(el)el.style.outline='3px solid #fff';render();}
-function setPay(p,el){pay=p;document.querySelectorAll('.payRow button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('payNote').textContent='You will pay with '+p+'. Keys are added after Admin Two approval.';if(p==='Key Agent'){let f=document.getElementById('agentFolder');if(f.classList.contains('hidden'))toggleAgents();}}
-function buyNow(){
-  let u=getMe(); if(!u||u.id==='NO-USER') return toast('Please Sign Up First - No User Found');
-  let pk=CEO_PRICES[sel];
-  let orders=loadOrders();
-  let mode=getModeA2();
-  let order={ id:Date.now(), userId:u.id, userName:u.name, pkgName:pk.name, keys:pk.keys, price:pk.price, pay:pay, status:'PENDING - Waiting Admin Two', when:new Date().toLocaleString() };
-  if(mode==='AUTOMATIC' && pay!=='Key Agent'){
-    order.status='APPROVED - Auto (Gateway)';
-    u.balance=(u.balance||0)+pk.keys; u.coin=u.balance;
-    u.history=[`Bought ${pk.keys} Keys — ${pk.name} — ₦${pk.price} via ${pay} — AUTO APPROVED`,...(u.history||[])].slice(0,100);
-    let us=loadUsers().map(x=>x.id===u.id?u:x); saveUsers(us);
-    toast(`Bought ${pk.keys} Keys ✓ — AUTO APPROVED — Balance ${u.balance}`);
-  } else {
-    toast(`Order Sent to Admin Two ✓ — ${pk.keys} Keys PENDING — Pay to Agent, Admin Two will Approve`);
-    u.history=[`PENDING: ${pk.keys} Keys — ${pk.name} — ₦${pk.price} via ${pay} — Waiting Admin Two Approval`,...(u.history||[])].slice(0,100);
-    let us=loadUsers().map(x=>x.id===u.id?u:x); saveUsers(us);
-  }
-  orders.push(order); saveOrders(orders); render();
+function loadAgent(){
+  let agents=loadK('okoverse_key_agents_v1',[]);
+  let ag=agents[0]||{agent:'Adea',accountName:'Adea Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'};
+  // NEVER show placeholder "Account Name"
+  if(!ag.accountName||ag.accountName.toLowerCase()==='account name') ag.accountName=ag.agent+' Johnson';
+  document.getElementById('agentBox').innerHTML='<b>Agent:</b> '+ag.agent+'<br><b>Account Name:</b> '+ag.accountName+'<br><b>Bank:</b> '+ag.bank+'<br><b>Account Number:</b> '+ag.accountNumber+'<br><b>Location:</b> '+ag.location+'<br><br><span style="color:#ffcc00">⚠️ Pay EXACTLY to this Account Name + Number. Save receipt. Then submit order below.</span>';
+  return ag;
 }
-function sendKeysNow(){let w=document.getElementById('sendWallet').value.trim().toUpperCase(),a=parseInt(document.getElementById('sendAmt').value);if(!w||!a)return toast('Enter Wallet + Amount');let me=getMe();if(a>(me.balance||0))return toast('Not enough Keys — Buy Keys');if(w===me.id)return toast('Cannot send to your own wallet');let us=loadUsers();let recv=us.find(u=>u.id===w);me.balance=(me.balance||0)-a;me.coin=me.balance;me.history=[`Sent ${a} Keys to ${w} — -${a} Keys`,...(me.history||[])].slice(0,100);if(recv){recv.balance=(recv.balance||0)+a;recv.coin=recv.balance;recv.history=[`Received ${a} Keys from ${me.id} — +${a} Keys`,...(recv.history||[])].slice(0,100);}else{us.push({id:w,name:w,balance:a,coin:a,history:[`Received ${a} Keys from ${me.id} — +${a} Keys`]});}us=us.map(u=>u.id===me.id?me:u);saveUsers(us);localStorage.setItem(CURRENT_KEY,me.id);render();toast(`Sent ${a} Keys to ${w} ✓`);}
-render();
+function updatePkg(){
+  let v=document.getElementById('ksPkg').value.split('|');
+  let keys=parseInt(v[0]); let price=parseInt(v[1]);
+  document.getElementById('pkgInfo').innerHTML='You selected: <b>'+keys+' Keys — ₦'+price.toLocaleString()+' — '+PKGS[keys].name+'</b>';
+  document.getElementById('ksAmount').value=price;
+}
+updatePkg(); loadAgent();
+function refreshWallet(){
+  let u=getCurrentUser();
+  if(!u){document.getElementById('walletBox').innerHTML='No user on this phone. <b>Go to Signup / Login first.</b>';document.getElementById('historyBox').innerHTML='No history yet.';renderOrders();return;}
+  // Sync phone input
+  document.getElementById('ksPhone').value=u.phone||'';
+  document.getElementById('walletBox').innerHTML='Name: <b>'+u.name+'</b><br>ID: <b>'+u.id+'</b><br>Status: <b>'+u.status.toUpperCase()+'</b> | Trust: '+u.trust+'<br>Keys Balance: <b style="font-size:18px;color:#D4AF37">'+(u.balance||u.coin||0)+' Keys</b><br>State: '+u.state+' | LGA: '+u.lga;
+  document.getElementById('historyBox').innerHTML=(u.history&&u.history.length)?u.history.map(h=>h+'<br>').join(''):'No history yet.';
+  renderOrders();
+}
+function renderOrders(){
+  let u=getCurrentUser();
+  let orders=loadK('OKOVERSE_KEY_ORDERS',[]);
+  let mine=u?orders.filter(o=>o.userId===u.id):[];
+  document.getElementById('orderList').innerHTML=mine.length?mine.slice().reverse().map(o=>'<div class="item"><b>'+o.pkgName+' — '+o.keys+' Keys — ₦'+o.price+'</b> <span class="tag">'+o.status+'</span><br>Pay: '+o.pay+'<br>Amount Paid: ₦'+(o.amountPaid||o.price)+'<br>Ref: '+(o.ref||'-')+'<br>When: '+o.when+'<br>'+(o.status.includes('PENDING')?'<span style="color:#ffcc00">⏳ FULLY MANUAL: Admin Two must check bank + click Approve. Keys NOT added yet.</span>':o.status.includes('APPROVED')?'<span class="ok">✅ APPROVED — Keys added to wallet.</span>':'<span class="err">❌ REJECTED — Contact Admin. No keys added.</span>')+'</div>').join(''):'No orders yet. Your orders will show here after you submit.';
+}
+function submitKeyOrder(){
+  let u=getCurrentUser();
+  if(!u) return document.getElementById('ksMsg').innerHTML='<span class="err">Signup / Login first. Go to Signup page.</span>';
+  if(u.status!=='approved') return document.getElementById('ksMsg').innerHTML='<span class="err">⏳ Your account is '+u.status.toUpperCase()+'. Admin One must Approve you first in FULLY MANUAL mode. You cannot buy keys until APPROVED.</span>';
+  let pkgVal=document.getElementById('ksPkg').value.split('|');
+  let keys=parseInt(pkgVal[0]); let price=parseInt(pkgVal[1]);
+  let pay=document.getElementById('ksPay').value;
+  let phone=document.getElementById('ksPhone').value.trim();
+  let amount=parseInt(document.getElementById('ksAmount').value)||price;
+  let ref=document.getElementById('ksRef').value.trim();
+  if(!pay) return document.getElementById('ksMsg').innerHTML='<span class="err">Select How You Paid</span>';
+  if(!phone) return document.getElementById('ksMsg').innerHTML='<span class="err">Enter Phone that matches signup</span>';
+  if(amount!==price) return document.getElementById('ksMsg').innerHTML='<span class="err">Amount Paid ₦'+amount+' does not match Package Price ₦'+price+'. Pay exact amount to Agent.</span>';
+  let ag=loadAgent();
+  let order={id:'KEY'+Date.now().toString().slice(-6),userId:u.id,userName:u.name,keys:keys,price:price,amountPaid:amount,pkgName:PKGS[keys].name+' Package',pay:pay,phone:phone,ref:ref,agent:ag.agent,agentAccount:ag.accountName,agentBank:ag.bank,agentNumber:ag.accountNumber,status:'PENDING - Waiting Admin Two Approval (FULLY MANUAL)',when:new Date().toLocaleString()};
+  let orders=loadK('OKOVERSE_KEY_ORDERS',[]);
+  orders.push(order); saveK('OKOVERSE_KEY_ORDERS',orders);
+  document.getElementById('ksMsg').innerHTML='<span class="ok">✅ Order Submitted! ID: '+order.id+'<br>Paid ₦'+price+' to '+ag.accountName+' — '+ag.bank+' — '+ag.accountNumber+'<br>Status: PENDING — Admin Two must check bank + Approve. Keys will appear after approval. Do NOT submit twice.</span>';
+  toast('Key Order Submitted ✅ — Pending Admin Two'); refreshWallet();
+}
+refreshWallet();
 </script>
 </body>
 </html>
