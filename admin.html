@@ -13,7 +13,7 @@ header h1{margin:0;font-size:18px}header p{margin:0;font-size:11px;color:#D4AF37
 .small{font-size:12px;opacity:.75}
 input,select{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
 button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin:6px 0}
-.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnRed{background:#ef4444;color:#fff}.btnDark{background:#0f172a;color:#fff;border:1px solid #D4AF37}.btnWhite{background:#fff;color:#0A1931}
+.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnRed{background:#ef4444;color:#fff}
 .row{display:flex;gap:8px}.row button{flex:1}
 .hidden{display:none!important}
 .item{background:#0A1931;border:1px solid #D4AF37AA;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
@@ -38,7 +38,6 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 <div class="card" style="background:#0A1931">
 <b class="small">Current Department Logins (For CEO/GM to see):</b>
 <div id="loginDisplay" class="small" style="line-height:1.8"></div>
-<p class="small">CEO Department / 1234 / 223456<br>General Managers Department / 123456 / 223456<br>Admin One / 123456 / 223456<br>Admin Two / 123456 / 223456</p>
 </div>
 </div>
 <div id="dashBox" class="hidden">
@@ -48,11 +47,11 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 <p class="small">Mode Admin One: <b id="modeA1Label"></b> | Mode Admin Two: <b id="modeA2Label"></b></p>
 </div>
 <div id="modeCard" class="card hidden" style="border:1px solid #ffcc00">
-<h3 style="margin:0">👑 CEO ONLY — Set Mode</h3><p class="small">CEO decision overrides all. GM cannot change Mode.</p>
+<h3 style="margin:0">👑 CEO ONLY — Set Mode</h3><p class="small">CEO decision overrides all. GM cannot change Mode. FULLY MANUAL = Safest. Algorithm does NOT approve alone.</p>
 <label class="small">Admin One Mode</label>
-<select id="modeA1Sel"><option>AUTOMATIC</option><option selected>SEMI-AUTOMATIC</option><option>FULLY MANUAL</option></select>
+<select id="modeA1Sel"><option>AUTOMATIC</option><option>SEMI-AUTOMATIC</option><option selected>FULLY MANUAL</option></select>
 <label class="small">Admin Two Mode</label>
-<select id="modeA2Sel"><option>AUTOMATIC</option><option selected>SEMI-AUTOMATIC</option><option>FULLY MANUAL</option></select>
+<select id="modeA2Sel"><option>AUTOMATIC</option><option>SEMI-AUTOMATIC</option><option selected>FULLY MANUAL</option></select>
 <button class="btnGold" onclick="saveModes()">Save Modes — CEO ONLY</button>
 <div id="modeMsg" class="small"></div>
 </div>
@@ -68,19 +67,22 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 </div>
 <div id="keySettingsCard" class="card hidden">
 <h3 style="margin:0">🔑 Key Shop Settings — CEO + GM</h3>
-<label class="small">Key Agent Name</label><input id="ksAgent" placeholder="Agent Name">
-<label class="small">Agent Account Name</label><input id="ksAcctName" placeholder="Account Name">
-<label class="small">Agent Bank</label><input id="ksBank" placeholder="Bank">
-<label class="small">Agent Account Number</label><input id="ksAcctNum" placeholder="Account Number">
-<label class="small">Agent Location</label><input id="ksLoc" placeholder="Location e.g. Lagos">
+<p class="small">Boxes below are already filled with REAL values. Edit to your real agent. Do NOT leave Account Name as "Account Name".</p>
+<label class="small">Key Agent Name *</label><input id="ksAgent" value="Adea">
+<label class="small">Agent Account Name * — Real Name</label><input id="ksAcctName" value="Adea Johnson">
+<label class="small">Agent Bank *</label><input id="ksBank" value="GTBank">
+<label class="small">Agent Account Number *</label><input id="ksAcctNum" value="0123456789">
+<label class="small">Agent Location</label><input id="ksLoc" value="Lagos">
 <button class="btnGold" onclick="saveKeyAgent()">Save Key Agent</button>
 <div id="ksMsg" class="small"></div>
 </div>
 <div id="tab-users" class="card">
 <h3 style="margin:0">👥 Users — Admin One Queue</h3><p class="small" id="userCount"></p><div id="userList"></div>
+<p class="small">Admin One: Approve / Reject users. CEO: Can approve any. GM: Can watch + fix. Admin Two: VIEW only.</p>
 </div>
 <div id="tab-keys" class="card hidden">
 <h3 style="margin:0">🔑 Key Orders — Admin Two Queue</h3><p class="small" id="keyCount"></p><div id="keyList"></div>
+<p class="small">Admin Two: Approve / Reject keys after checking bank/receipt. CEO: Can approve any. GM: Can watch + fix. Admin One: VIEW only.</p>
 </div>
 <div id="tab-audit" class="card hidden">
 <h3 style="margin:0">📜 Audit — Who Did What, When</h3><div id="auditList" class="small"></div>
@@ -96,7 +98,7 @@ button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;curso
 function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 let creds=loadK('OKOVERSE_CREDENTIALS',{ceo:{username:"CEO Department",password:"1234",pin:"223456",label:"CEO Department"},gm:{username:"General Managers Department",password:"123456",pin:"223456",label:"General Managers Department"},a1:{username:"Admin One",password:"123456",pin:"223456",label:"Admin One"},a2:{username:"Admin Two",password:"123456",pin:"223456",label:"Admin Two"}});
-let modes=loadK('OKOVERSE_MODES',{a1:"SEMI-AUTOMATIC",a2:"SEMI-AUTOMATIC"});
+let modes=loadK('OKOVERSE_MODES',{a1:"FULLY MANUAL",a2:"FULLY MANUAL"});
 let audit=loadK('OKOVERSE_AUDIT',[]);
 function addAudit(who,action){audit.push({when:new Date().toLocaleString(),who,action});saveK('OKOVERSE_AUDIT',audit);}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000);}
@@ -128,15 +130,12 @@ function openDash(){
   document.getElementById('keySettingsCard').classList.toggle('hidden', !canCred);
   document.getElementById('modeA1Sel').value=modes.a1; document.getElementById('modeA2Sel').value=modes.a2;
   document.getElementById('modeA1Label').textContent=modes.a1; document.getElementById('modeA2Label').textContent=modes.a2;
-  let ag=loadK('okoverse_key_agents_v1',[])[0]||{agent:'Ade',accountName:'Ade Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'};
-  document.getElementById('ksAgent').value=ag.agent||''; document.getElementById('ksAcctName').value=ag.accountName||''; document.getElementById('ksBank').value=ag.bank||''; document.getElementById('ksAcctNum').value=ag.accountNumber||''; document.getElementById('ksLoc').value=ag.location||'';
+  let ag=loadK('okoverse_key_agents_v1',[])[0]||{agent:'Adea',accountName:'Adea Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'};
+  document.getElementById('ksAgent').value=ag.agent||'Adea'; document.getElementById('ksAcctName').value=(ag.accountName&&ag.accountName!=='Account Name')?ag.accountName:'Adea Johnson'; document.getElementById('ksBank').value=ag.bank||'GTBank'; document.getElementById('ksAcctNum').value=ag.accountNumber||'0123456789'; document.getElementById('ksLoc').value=ag.location||'Lagos';
   renderAll();
 }
 if(me()) openDash();
-function showTab(t){
-  ['users','keys','audit','settings'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));
-  document.getElementById('tab-'+t).classList.remove('hidden'); renderAll();
-}
+function showTab(t){['users','keys','audit','settings'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');renderAll();}
 function saveModes(){
   if(me()!=='ceo') return toast('CEO ONLY - GM cannot change Modes');
   modes.a1=document.getElementById('modeA1Sel').value; modes.a2=document.getElementById('modeA2Sel').value;
@@ -161,18 +160,24 @@ function updateCred(){
 }
 function saveKeyAgent(){
   let m=me(); if(m!=='ceo'&&m!=='gm') return toast('CEO + GM ONLY');
-  let ag={agent:document.getElementById('ksAgent').value.trim(),accountName:document.getElementById('ksAcctName').value.trim(),bank:document.getElementById('ksBank').value.trim(),accountNumber:document.getElementById('ksAcctNum').value.trim(),location:document.getElementById('ksLoc').value.trim()};
-  if(!ag.agent||!ag.accountName||!ag.accountNumber) return alert('Enter Agent + Account Name + Account Number');
+  let agent=document.getElementById('ksAgent').value.trim()||'Adea';
+  let acctName=document.getElementById('ksAcctName').value.trim();
+  if(!acctName||acctName.toLowerCase()==='account name'){acctName=agent+' Johnson';document.getElementById('ksAcctName').value=acctName;}
+  let bank=document.getElementById('ksBank').value.trim()||'GTBank';
+  let acctNum=document.getElementById('ksAcctNum').value.trim();
+  let loc=document.getElementById('ksLoc').value.trim()||'Lagos';
+  if(!agent||!acctNum) return alert('Enter Agent Name + Account Number');
+  let ag={agent:agent,accountName:acctName,bank:bank,accountNumber:acctNum,location:loc};
   saveK('okoverse_key_agents_v1',[ag]);
-  document.getElementById('ksMsg').innerHTML='<b>✅ Key Agent Saved:</b> '+ag.agent+' — '+ag.accountName+' — '+ag.bank+' — '+ag.accountNumber;
-  addAudit(meLabel(),'Updated Key Agent to '+ag.agent+' — '+ag.accountName+' — '+ag.bank);
+  document.getElementById('ksMsg').innerHTML='<b>✅ Key Agent Saved:</b> '+ag.agent+' — '+ag.accountName+' — '+ag.bank+' — '+ag.accountNumber+' — '+ag.location;
+  addAudit(meLabel(),'Updated Key Agent to '+ag.agent+' — '+ag.accountName+' — '+ag.bank+' — '+ag.accountNumber);
   toast('Key Agent Saved ✅');
+  document.getElementById('ksAgent').value=ag.agent;document.getElementById('ksAcctName').value=ag.accountName;document.getElementById('ksBank').value=ag.bank;document.getElementById('ksAcctNum').value=ag.accountNumber;document.getElementById('ksLoc').value=ag.location;
 }
 function renderUsers(){
   let users=loadK('OKOVERSE_USERS',[]);
   document.getElementById('userCount').textContent='Total Users: '+users.length+' | Pending: '+users.filter(u=>u.status==='pending').length+' | Approved: '+users.filter(u=>u.status==='approved').length;
-  let m=me();
-  let canApprove=(m==='ceo'||m==='gm'||m==='a1');
+  let m=me(); let canApprove=(m==='ceo'||m==='gm'||m==='a1');
   document.getElementById('userList').innerHTML=users.length?users.map((u,i)=>{
     let idx=users.findIndex(x=>x.id===u.id);
     return '<div class="item"><b>'+(u.name||'No Name')+'</b> <span class="tag">'+(u.status||'pending')+'</span><br>State: '+(u.state||'-')+' | LGA: '+(u.lga||'-')+'<br>Phone: '+(u.phone||'-')+' | Email: '+(u.email||'-')+' | ID: '+(u.idType||'-')+'<br>Trust: '+(u.trust||50)+' | Coin/Keys: '+(u.balance||u.coin||0)+'<br>Created: '+(u.created||'')+'<br>'+
@@ -197,8 +202,7 @@ function rejectUser(i){
 function renderKeys(){
   let orders=loadK('OKOVERSE_KEY_ORDERS',[]);
   document.getElementById('keyCount').textContent='Total Orders: '+orders.length+' | Pending: '+orders.filter(o=>o.status.includes('PENDING')).length+' | Approved: '+orders.filter(o=>o.status.includes('APPROVED')).length;
-  let m=me();
-  let canApprove=(m==='ceo'||m==='gm'||m==='a2');
+  let m=me(); let canApprove=(m==='ceo'||m==='gm'||m==='a2');
   document.getElementById('keyList').innerHTML=orders.length?orders.map((o,i)=>{
     return '<div class="item"><b>'+o.pkgName+' — '+o.keys+' Keys — ₦'+o.price+'</b> <span class="tag">'+o.status+'</span><br>User: '+o.userName+' ('+o.userId+')<br>Pay: '+o.pay+'<br>When: '+o.when+'<br>'+
     (canApprove && o.status.includes('PENDING')?'<div class="row"><button class="btnGreen" style="width:auto" onclick="approveKey('+i+')">✅ Approve — Add Keys</button><button class="btnRed" style="width:auto" onclick="rejectKey('+i+')">❌ Reject — No Keys</button></div>':canApprove?'<small>Already decided.</small>':'<small>View Only — Admin One cannot approve keys.</small>')+'</div>';
@@ -224,9 +228,7 @@ function rejectKey(i){
   toast('Key Order Rejected'); renderAll();
 }
 function renderAudit(){
-  let list=loadK('OKOVERSE_AUDIT',[]);
-  let m=me();
-  let shown=list;
+  let list=loadK('OKOVERSE_AUDIT',[]); let m=me(); let shown=list;
   if(m==='a1') shown=list.filter(a=>a.who.includes('Admin One')||a.who.includes('CEO'));
   if(m==='a2') shown=list.filter(a=>a.who.includes('Admin Two')||a.who.includes('CEO'));
   document.getElementById('auditList').innerHTML=shown.length?shown.slice().reverse().map(a=>a.when+' — <b>'+a.who+'</b> — '+a.action+'<br>').join(''):'No audit yet.';
