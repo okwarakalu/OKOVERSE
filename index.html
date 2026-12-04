@@ -4,55 +4,88 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OKOVERSE - Sign Up / Login</title>
-<link rel="stylesheet" href="signup-test.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:30px}
+.top{text-align:center;padding:22px 12px 8px}.logo{width:56px;height:56px;border-radius:50%;background:#D4AF37;color:#0A1931;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}.top h1{margin:0;letter-spacing:2px}.top p{margin:4px 0;color:#D4AF37}
+.wrap{max-width:520px;margin:0 auto;padding:12px}.tabs{display:flex;gap:8px}.tab{flex:1;padding:12px;border:0;border-radius:12px 12px 0 0;font-weight:800;cursor:pointer;background:#13294B;color:#fff}.tab.active{background:#D4AF37;color:#0A1931}
+form{background:#13294B;padding:16px;border-radius:0 0 16px 16px;border:1px solid #FFFFFF1A}
+.row{display:flex;gap:8px}.row>div{flex:1}
+label{display:block;font-size:12px;margin:10px 0 4px;opacity:.85}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;color:#000;background:#fff}
+.upload{border:1px dashed #D4AF37;padding:12px;border-radius:10px;text-align:center;font-size:12px}
+.btn-gold{width:100%;padding:14px;border:0;border-radius:12px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin-top:14px}
+.hidden{display:none!important}.center{text-align:center}.small{text-align:center;font-size:12px;opacity:.75}
+#msg{padding:10px;border-radius:10px;font-size:13px;margin-bottom:8px;text-align:center}.err{background:#ef4444}.ok{background:#22c55e;color:#000}.hint{font-size:11px;opacity:.7;margin:2px 0 0}
+a{color:#D4AF37}
+</style>
 </head>
 <body>
-<div class="top">
-<div class="logo">O</div>
-<h1>OKOVERSE</h1>
-<p>Work. Hustle. Get Paid.</p>
-</div>
-
+<div class="top"><div class="logo">O</div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid.</p></div>
 <div class="wrap">
 <div class="tabs">
-<button class="tab active" id="tab-signup" type="button">Sign Up</button>
-<button class="tab" id="tab-login" type="button">Login</button>
+<button class="tab active" id="tab-signup" type="button" onclick="showForm('signup')">Sign Up</button>
+<button class="tab" id="tab-login" type="button" onclick="showForm('login')">Login</button>
 </div>
+<div id="msg" class="hidden"></div>
 
-<!-- SIGN UP FORM -->
 <form id="form-signup">
-<div class="row"><div><label>First Name</label><input required placeholder="First Name"></div>
-<div><label>Middle Name</label><input placeholder="Middle Name"></div></div>
-<label>Surname</label><input required placeholder="Surname">
-
+<div class="row"><div><label>First Name</label><input id="suFirst" required placeholder="First Name"></div>
+<div><label>Middle Name</label><input id="suMiddle" placeholder="Middle Name"></div></div>
+<label>Surname</label><input id="suSurname" required placeholder="Surname">
 <label>State of Origin</label>
 <select id="state" required><option value="">Select State</option></select>
-
 <label>Local Government Area</label>
 <select id="lga" required><option value="">Select LGA - select State first</option></select>
 <p class="hint">LGA list updates after State is selected.</p>
-
-<label>Email (optional)</label><input type="email" placeholder="Email (optional)">
-<label>Phone Number</label><input type="tel" required placeholder="Phone Number">
-<label>Gender</label><select required><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
-<label>Residential Address</label><input required placeholder="Residential Address">
-<label>Upload Valid ID</label><div class="upload">Voter Card / NIN / Intl Passport / State of Origin / LGA ID<br><input type="file"></div>
-<label>Selfie</label><div class="upload">Take / Upload Selfie<br><input type="file" accept="image/*"></div>
-<label>Create Password</label><input type="password" required placeholder="Create Password">
-<label>Confirm Password</label><input type="password" required placeholder="Confirm Password">
+<label>Email (optional)</label><input id="suEmail" type="email" placeholder="Email (optional)">
+<label>Phone Number</label><input id="suPhone" type="tel" required placeholder="Phone Number">
+<label>Gender</label><select id="suGender" required><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
+<label>Residential Address</label><input id="suAddress" required placeholder="Residential Address">
+<label>Upload Valid ID</label><div class="upload">Voter Card / NIN / Intl Passport / State of Origin / LGA ID<br><input id="suID" type="file"></div>
+<label>Selfie</label><div class="upload">Take / Upload Selfie<br><input id="suSelfie" type="file" accept="image/*"></div>
+<label>Create Password</label><input id="suPass" type="password" required placeholder="Create Password">
+<label>Confirm Password</label><input id="suPass2" type="password" required placeholder="Confirm Password">
 <button class="btn-gold" type="submit">Sign Up</button>
 </form>
 
-<!-- LOGIN FORM -->
 <form id="form-login" class="hidden">
-<label>Phone Number or Email</label><input required placeholder="Phone or Email">
-<label>Password</label><input type="password" required placeholder="Password">
+<label>Phone Number or Email</label><input id="liUser" required placeholder="Phone or Email">
+<label>Password</label><input id="liPass" type="password" required placeholder="Password">
 <button class="btn-gold" type="submit">Login</button>
-<p class="center"><a href="#">Forgotten Password?</a></p>
+<p class="center"><a href="#" onclick="alert('Contact Admin One to reset password.');return false;">Forgotten Password?</a></p>
 </form>
-
 <p class="small">By signing up you agree to OKOVERSE Terms.</p>
 </div>
-<script src="signup-test.js"></script>
+<script>
+function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function showMsg(t,ok){let m=document.getElementById('msg');m.textContent=t;m.className=ok?'ok':'err';m.classList.remove('hidden');}
+function showForm(w){document.getElementById('form-signup').classList.toggle('hidden',w!=='signup');document.getElementById('form-login').classList.toggle('hidden',w!=='login');document.getElementById('tab-signup').classList.toggle('active',w==='signup');document.getElementById('tab-login').classList.toggle('active',w==='login');}
+// States + LGAs - same system
+const STATES={Lagos:["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry","Ajah","Agege","Oshodi"],Abuja:["Garki","Wuse","Maitama","Asokoro","Gwagwalada","Kuje","Bwari","Kubwa","Lugbe","Nyanya"],Rivers:["Port Harcourt","Obio-Akpor","Eleme","Ikwerre","Oyigbo"],Kano:["Kano Municipal","Nasarawa","Fagge","Dala","Gwale"],Kaduna:["Kaduna North","Kaduna South","Chikun","Zaria","Sabon Gari"],Oyo:["Ibadan North","Ibadan South-West","Ogbomoso North","Oyo East"],Enugu:["Enugu North","Enugu South","Enugu East","Nsukka"],Anambra:["Awka South","Onitsha North","Onitsha South","Nnewi North"],Imo:["Owerri Municipal","Owerri North","Orlu","Okigwe"],Delta:["Warri South","Asaba","Ughelli North","Sapele"],Borno:["Maiduguri","Jere","Biu","Konduga"],Bauchi:["Bauchi","Misau","Azare","Dass"],Benue:["Makurdi","Gboko","Otukpo","Katsina-Ala"],Abia:["Umuahia North","Aba North","Aba South","Ohafia"],Adamawa:["Yola North","Yola South","Mubi North","Numan"],AkwaIbom:["Uyo","Eket","Ikot Ekpene","Oron"],Bayelsa:["Yenagoa","Brass","Ogbia","Sagbama"],Borno2:["Maiduguri"],CrossRiver:["Calabar Municipal","Calabar South","Ogoja","Ikom"],Ebonyi:["Abakaliki","Afikpo North","Onicha"],Edo:["Benin City","Ekpoma","Auchi","Uromi"],Ekiti:["Ado-Ekiti","Ikere","Ilawe","Oye"],Gombe:["Gombe","Kumo","Kaltungo"],Jigawa:["Dutse","Hadejia","Gumel"],Katsina:["Katsina","Daura","Funtua"],Kebbi:["Birnin Kebbi","Argungu","Yauri"],Kogi:["Lokoja","Okene","Idah"],Kwara:["Ilorin West","Ilorin East","Offa"],Nasarawa:["Lafia","Keffi","Akwanga"],Niger:["Minna","Bida","Suleja"],Ogun:["Abeokuta South","Ijebu-Ode","Sagamu","Ota"],Ondo:["Akure South","Ondo West","Owo"],Osun:["Osogbo","Ile-Ife","Ilesa"],Plateau:["Jos North","Jos South","Barkin Ladi"],Sokoto:["Sokoto North","Sokoto South","Wamakko"],Taraba:["Jalingo","Wukari","Bali"],Yobe:["Damaturu","Potiskum","Gashua"],Zamfara:["Gusau","Kaura Namoda","Talata Mafara"]};
+let st=document.getElementById('state');Object.keys(STATES).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;st.appendChild(o);});
+st.onchange=()=>{let l=document.getElementById('lga');l.innerHTML='<option value="">Select LGA</option>';(STATES[st.value]||[]).forEach(x=>{let o=document.createElement('option');o.value=x;o.textContent=x;l.appendChild(o);});};
+// SIGNUP - saves into SAME OKOVERSE_USERS used by Admin
+document.getElementById('form-signup').onsubmit=e=>{e.preventDefault();
+let p=document.getElementById('suPass').value, p2=document.getElementById('suPass2').value;
+if(p!==p2) return showMsg('Passwords do not match');
+let phone=document.getElementById('suPhone').value.trim();
+let users=loadK('OKOVERSE_USERS',[]);
+if(users.find(u=>u.phone===phone)) return showMsg('This phone is already registered. Please Login.');
+let user={id:Date.now(),first:document.getElementById('suFirst').value.trim(),middle:document.getElementById('suMiddle').value.trim(),surname:document.getElementById('suSurname').value.trim(),state:st.value,lga:document.getElementById('lga').value,email:document.getElementById('suEmail').value.trim(),phone,gender:document.getElementById('suGender').value,address:document.getElementById('suAddress').value.trim(),password:p,keys:0,status:'PENDING',created:new Date().toLocaleString()};
+users.push(user);saveK('OKOVERSE_USERS',users);
+let audit=loadK('OKOVERSE_AUDIT',[]);audit.push({when:new Date().toLocaleString(),who:user.first+' '+user.surname,action:'Signed Up - Awaiting Admin One Approval'});saveK('OKOVERSE_AUDIT',audit);
+showMsg('Sign Up Successful! Awaiting Admin One Approval. Then Login.',true);e.target.reset();showForm('login');};
+// LOGIN - checks SAME users + approval
+document.getElementById('form-login').onsubmit=e=>{e.preventDefault();
+let id=document.getElementById('liUser').value.trim().toLowerCase(), pw=document.getElementById('liPass').value;
+let users=loadK('OKOVERSE_USERS',[]);
+let u=users.find(x=>(x.phone.toLowerCase()===id||(x.email||'').toLowerCase()===id)&&x.password===pw);
+if(!u) return showMsg('Wrong Phone/Email or Password.');
+if(u.status!=='APPROVED') return showMsg('Account PENDING Admin One Approval. Please wait.');
+sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(u));
+showMsg('Login Successful! Welcome '+u.first,true);
+setTimeout(()=>{location.href='homepage-test.html';},800);};
+</script>
 </body>
 </html>
