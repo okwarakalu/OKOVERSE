@@ -45,7 +45,8 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;ma
 <div class="pkg" onclick="selectPkg(3,this)"><span class="tag">+Bonus</span><p>🔑</p><b>Silver Key</b><p>40 Keys • ₦5,000<br>Access Power ₦6,000</p></div>
 </div>
 <div class="pkg gold" style="margin-top:9px" onclick="selectPkg(4,this)"><span class="tag">Top Value</span><p>🔑</p><b>Gold Key</b><p>85 Keys • ₦10,000<br>Access Power ₦12,000</p></div>
-<div class="card"><b>Payment Method</b><div class="payRow" style="margin-top:8px"><button class="on" onclick="setPay('Flutterwave',this)">Flutterwave</button><button onclick="setPay('Paystack',this)">Paystack</button><button onclick="setPay('Key Agent',this)">Key Agent</button></div><p class="small" id="payNote">You will pay with Flutterwave. Keys are added after approval.</p><button class="bigBtn" onclick="buyNow()">Buy <span id="buyLabel">3 Keys — ₦500</span></button></div>
+<div class="card"><b>Payment Method</b><div class="payRow" style="margin-top:8px"><button class="on" onclick="setPay('Flutterwave',this)">Flutterwave</button><button onclick="setPay('Paystack',this)">Paystack</button><button onclick="setPay('Key Agent',this)">Key Agent</button></div><p class="small" id="payNote">You will pay with Flutterwave. Keys are added after Admin Two approval.</p><button class="bigBtn" onclick="buyNow()">Buy <span id="buyLabel">3 Keys — ₦500</span></button></div>
+<div class="card" id="pendingCard" style="border:1px solid #ffcc00"><b>⏳ Pending Key Orders — Admin Two Must Approve</b><p class="small">Your Keys are NOT added until Admin Two confirms payment. Do NOT pay an unapproved agent.</p><div id="pendingBox" class="small">No pending orders.</div><p class="small" id="modeNote">Mode Admin Two: SEMI-AUTOMATIC — Algorithm marks Ready, Admin Two clicks Approve.</p></div>
 <div class="card"><button class="agentHead" onclick="toggleAgents()">✅ Check Available Approved Key Agent <span id="agentArrow">∨</span></button><p class="small">Agents are approved by OKOVERSE. Never pay an unapproved agent.</p><div id="agentFolder" class="hidden"><div id="agentList"></div><p class="small">⚠️ Pay ONLY to this exact Account Name + Account Number. Never pay an unapproved agent.</p></div></div>
 <div class="card"><b>Send Keys — Share to Another Wallet ∨</b><input id="sendWallet" placeholder="Receiver Wallet ID e.g. OKO-987654"><input id="sendAmt" type="number" placeholder="How many Keys e.g. 5"><button class="bigBtn" onclick="sendKeysNow()">Send Keys</button></div>
 <div class="card"><b>History</b><div id="histBox" class="small">No Key transactions yet.</div></div>
@@ -54,8 +55,9 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;ma
 <div id="toast" class="toast hidden"></div>
 <script>
 const CEO_PRICES=[{name:'Starter',keys:3,price:500},{name:'Popular',keys:7,price:1000},{name:'Diamond',keys:17,price:2000},{name:'Silver Key',keys:40,price:5000,power:6000},{name:'Gold Key',keys:85,price:10000,power:12000}];
-const USERS_KEY='okoverse_users_v1',CURRENT_KEY='okoverse_current_v1';
+const USERS_KEY='OKOVERSE_USERS',CURRENT_KEY='okoverse_current_v1';
 const AGENTS_KEY='okoverse_key_agents_v1';
+const ORDERS_KEY='OKOVERSE_KEY_ORDERS';
 const DEFAULT_AGENTS=[
 {agent:'Ade',accountName:'Ade Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'},
 {agent:'Fatima',accountName:'Fatima Bello',bank:'Access Bank',accountNumber:'9876543210',location:'Abuja'},
@@ -64,21 +66,54 @@ const DEFAULT_AGENTS=[
 let sel=0,pay='Flutterwave',openAgent=-1;
 function getFrom(){let p=new URLSearchParams(location.search).get('from');if(p&&/^[a-z0-9\-]+\.html$/i.test(p))return p;return 'homepage-test.html';}
 function goBack(){window.location.href=getFrom();}
-function loadUsers(){try{let u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u;}catch(e){}return [{id:'OKO-123456',name:'Ada Okafor',balance:15,history:['Welcome — Wallet auto-assigned — 15 🔑']}];}
-function getMe(){let id=localStorage.getItem(CURRENT_KEY);let us=loadUsers();if(id){let u=us.find(x=>x.id===id);if(u)return u;}return us[0];}
+function loadUsers(){try{let u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u;}catch(e){}return [];}
+function getMe(){let id=localStorage.getItem(CURRENT_KEY);let us=loadUsers();if(id){let u=us.find(x=>x.id===id||x.id==id);if(u)return u;}return us[us.length-1]||{id:'NO-USER',name:'Please Sign Up First',balance:0,history:[]};}
 function saveUsers(us){localStorage.setItem(USERS_KEY,JSON.stringify(us));}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500);}
+function loadOrders(){try{return JSON.parse(localStorage.getItem(ORDERS_KEY)||'[]');}catch(e){return [];}}
+function saveOrders(o){localStorage.setItem(ORDERS_KEY,JSON.stringify(o));}
+function getModeA2(){try{let m=JSON.parse(localStorage.getItem('OKOVERSE_MODES')||'{}');return m.a2||'SEMI-AUTOMATIC';}catch(e){return 'SEMI-AUTOMATIC';}}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000);}
 function copyWallet(){navigator.clipboard.writeText(getMe().id);toast('Wallet ID Copied: '+getMe().id);}
-function loadAgents(){try{let a=JSON.parse(localStorage.getItem(AGENTS_KEY));if(Array.isArray(a)&&a.length)return a.map(x=>({agent:x.agent||x.name||x.agentName||'',accountName:x.accountName||x.account_name||x.account||'',bank:x.bank||x.bankName||x.bank_name||'',accountNumber:x.accountNumber||x.account_number||x.number||'',location:x.location||x.state||''}));}catch(e){}return DEFAULT_AGENTS;}
+function loadAgents(){try{let a=JSON.parse(localStorage.getItem(AGENTS_KEY));if(Array.isArray(a)&&a.length)return a.map(x=>({agent:x.agent||x.name||'',accountName:x.accountName||'',bank:x.bank||'',accountNumber:x.accountNumber||'',location:x.location||''}));}catch(e){}return DEFAULT_AGENTS;}
 function toggleAgents(){let f=document.getElementById('agentFolder');let open=f.classList.contains('hidden');f.classList.toggle('hidden');document.getElementById('agentArrow').textContent=open?'∧':'∨';if(open)renderAgents();}
 function renderAgents(){let list=loadAgents();document.getElementById('agentList').innerHTML=list.map((a,i)=>'<div><button class="agentRow" onclick="toggleAgentDetail('+i+')"><b>'+a.agent+'</b> • '+a.accountName+' • '+a.bank+' <span style="float:right">›</span><br><small>Tap to view account details</small></button>'+(openAgent===i?'<div class="agentDetail"><b>Agent:</b> '+a.agent+'<br><b>Account Name:</b> '+a.accountName+'<br><b>Bank:</b> '+a.bank+'<br><b>Account Number:</b> '+a.accountNumber+'<br><b>Location:</b> '+a.location+'<br>✅ Approved by OKOVERSE<br><small>Pay ONLY to this exact Account Name + Number.</small><button class="copyBtn" onclick="copyAgentDetail('+i+')">Copy Account Details</button></div>':'')+'</div>').join('');}
 function toggleAgentDetail(i){openAgent=(openAgent===i?-1:i);renderAgents();}
 function copyAgentDetail(i){let a=loadAgents()[i];navigator.clipboard.writeText('Agent: '+a.agent+' | Account Name: '+a.accountName+' | Bank: '+a.bank+' | Account Number: '+a.accountNumber+' | Location: '+a.location);toast('Account Details Copied ✓');}
-function render(){let u=getMe();document.getElementById('userName').textContent=u.name+' ('+u.id+')';document.getElementById('balTop').textContent=u.balance;document.getElementById('walletTop').textContent=u.id;document.getElementById('powerTop').textContent='₦'+(u.balance*300).toLocaleString();document.getElementById('tierLabel').textContent=u.balance>=50?'Gold Tier':u.balance>=15?'Silver Tier':'Starter Tier';document.getElementById('histBox').innerHTML=(u.history||[]).map(h=>h+'<br>').join('')||'No Key transactions yet.';document.getElementById('buyLabel').textContent=CEO_PRICES[sel].keys+' Keys — ₦'+CEO_PRICES[sel].price.toLocaleString();}
+function render(){
+  let u=getMe();
+  document.getElementById('userName').textContent=u.name+' ('+u.id+')';
+  document.getElementById('balTop').textContent=u.balance||u.coin||0;
+  document.getElementById('walletTop').textContent=u.id;
+  document.getElementById('powerTop').textContent='₦'+(((u.balance||0)*300)).toLocaleString();
+  document.getElementById('tierLabel').textContent=(u.balance||0)>=50?'Gold Tier':(u.balance||0)>=15?'Silver Tier':'Starter Tier';
+  document.getElementById('histBox').innerHTML=(u.history||[]).map(h=>h+'<br>').join('')||'No Key transactions yet.';
+  document.getElementById('buyLabel').textContent=CEO_PRICES[sel].keys+' Keys — ₦'+CEO_PRICES[sel].price.toLocaleString();
+  document.getElementById('modeNote').textContent='Mode Admin Two: '+getModeA2()+' — '+(getModeA2()==='AUTOMATIC'?'Algorithm auto-confirms if receipt present':getModeA2()==='SEMI-AUTOMATIC'?'Algorithm marks Ready, Admin Two clicks Approve':'Admin Two checks bank + receipt manually');
+  let orders=loadOrders().filter(o=>o.userId===u.id);
+  document.getElementById('pendingBox').innerHTML=orders.length?orders.map(o=>o.pkgName+' — '+o.keys+' Keys — ₦'+o.price+' via '+o.pay+' — Status: <b>'+o.status+'</b> — '+o.when+'<br>').join(''):'No pending orders.';
+}
 function selectPkg(i,el){sel=i;document.querySelectorAll('.pkg').forEach(p=>p.style.outline='none');if(el)el.style.outline='3px solid #fff';render();}
-function setPay(p,el){pay=p;document.querySelectorAll('.payRow button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('payNote').textContent='You will pay with '+p+'. Keys are added after approval.';if(p==='Key Agent'){let f=document.getElementById('agentFolder');if(f.classList.contains('hidden'))toggleAgents();}}
-function buyNow(){let u=getMe(),us=loadUsers(),pk=CEO_PRICES[sel];u.balance+=pk.keys;u.history=[`Bought ${pk.keys} Keys — ${pk.name} — ₦${pk.price.toLocaleString()} via ${pay} — +${pk.keys} Keys`,...(u.history||[])].slice(0,100);us=us.map(x=>x.id===u.id?u:x);saveUsers(us);render();toast(`Bought ${pk.keys} Keys ✓ — Balance ${u.balance}`);}
-function sendKeysNow(){let w=document.getElementById('sendWallet').value.trim().toUpperCase(),a=parseInt(document.getElementById('sendAmt').value);if(!w||!a)return toast('Enter Wallet + Amount');let me=getMe();if(a>me.balance)return toast('Not enough Keys — Buy Keys');if(w===me.id)return toast('Cannot send to your own wallet');let us=loadUsers();let recv=us.find(u=>u.id===w);me.balance-=a;me.history=[`Sent ${a} Keys to ${w} — -${a} Keys`,...(me.history||[])].slice(0,100);if(recv){recv.balance+=a;recv.history=[`Received ${a} Keys from ${me.id} — +${a} Keys`,...(recv.history||[])].slice(0,100);}else{us.push({id:w,name:w,balance:a,history:[`Received ${a} Keys from ${me.id} — +${a} Keys`]});}us=us.map(u=>u.id===me.id?me:u);saveUsers(us);localStorage.setItem(CURRENT_KEY,me.id);render();toast(`Sent ${a} Keys to ${w} ✓`);}
+function setPay(p,el){pay=p;document.querySelectorAll('.payRow button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('payNote').textContent='You will pay with '+p+'. Keys are added after Admin Two approval.';if(p==='Key Agent'){let f=document.getElementById('agentFolder');if(f.classList.contains('hidden'))toggleAgents();}}
+function buyNow(){
+  let u=getMe(); if(!u||u.id==='NO-USER') return toast('Please Sign Up First - No User Found');
+  let pk=CEO_PRICES[sel];
+  let orders=loadOrders();
+  let mode=getModeA2();
+  let order={ id:Date.now(), userId:u.id, userName:u.name, pkgName:pk.name, keys:pk.keys, price:pk.price, pay:pay, status:'PENDING - Waiting Admin Two', when:new Date().toLocaleString() };
+  if(mode==='AUTOMATIC' && pay!=='Key Agent'){
+    order.status='APPROVED - Auto (Gateway)';
+    u.balance=(u.balance||0)+pk.keys; u.coin=u.balance;
+    u.history=[`Bought ${pk.keys} Keys — ${pk.name} — ₦${pk.price} via ${pay} — AUTO APPROVED`,...(u.history||[])].slice(0,100);
+    let us=loadUsers().map(x=>x.id===u.id?u:x); saveUsers(us);
+    toast(`Bought ${pk.keys} Keys ✓ — AUTO APPROVED — Balance ${u.balance}`);
+  } else {
+    toast(`Order Sent to Admin Two ✓ — ${pk.keys} Keys PENDING — Pay to Agent, Admin Two will Approve`);
+    u.history=[`PENDING: ${pk.keys} Keys — ${pk.name} — ₦${pk.price} via ${pay} — Waiting Admin Two Approval`,...(u.history||[])].slice(0,100);
+    let us=loadUsers().map(x=>x.id===u.id?u:x); saveUsers(us);
+  }
+  orders.push(order); saveOrders(orders); render();
+}
+function sendKeysNow(){let w=document.getElementById('sendWallet').value.trim().toUpperCase(),a=parseInt(document.getElementById('sendAmt').value);if(!w||!a)return toast('Enter Wallet + Amount');let me=getMe();if(a>(me.balance||0))return toast('Not enough Keys — Buy Keys');if(w===me.id)return toast('Cannot send to your own wallet');let us=loadUsers();let recv=us.find(u=>u.id===w);me.balance=(me.balance||0)-a;me.coin=me.balance;me.history=[`Sent ${a} Keys to ${w} — -${a} Keys`,...(me.history||[])].slice(0,100);if(recv){recv.balance=(recv.balance||0)+a;recv.coin=recv.balance;recv.history=[`Received ${a} Keys from ${me.id} — +${a} Keys`,...(recv.history||[])].slice(0,100);}else{us.push({id:w,name:w,balance:a,coin:a,history:[`Received ${a} Keys from ${me.id} — +${a} Keys`]});}us=us.map(u=>u.id===me.id?me:u);saveUsers(us);localStorage.setItem(CURRENT_KEY,me.id);render();toast(`Sent ${a} Keys to ${w} ✓`);}
 render();
 </script>
 </body>
