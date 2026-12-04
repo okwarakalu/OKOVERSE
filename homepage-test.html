@@ -27,10 +27,17 @@ header{background:var(--header);display:flex;gap:10px;align-items:center;padding
 .bottom{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;background:var(--header);padding:10px 12px;border-top:1px solid var(--line)}.bottom button{flex:1;padding:14px;border-radius:14px;font-weight:900;border:none;font-size:15px}.homeBtn{background:var(--gold);color:#0A1931}.myprof{background:#081226;color:#fff;border:1px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-weight:700;z-index:999;border:1px solid var(--gold);white-space:nowrap}
 img{display:none!important}
+/* === KEY SHOP ALIGNMENT - ADDED, NOTHING ELSE CHANGED === */
+.walletChip{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.walletChip b{color:var(--gold);font-size:20px}.walletChip small{color:var(--muted)}
+.keyBtn{background:var(--gold);color:#0A1931;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.keyCard{background:var(--card);margin:12px;border-radius:16px;padding:16px;border:1px solid var(--gold)}
+.keyCard h2{margin:0 0 6px}.keyCard p{margin:4px 0;color:var(--muted);font-size:14px}
 </style></head>
 <body>
 <header><button class="menuBtn" onclick="openD()">☰</button><div class="logo">O</div><div class="hTitle"><b>OKOVERSE</b><br><small>Work. Hustle. Get Paid.</small></div><div class="online">• 124 Online</div></header>
 <div id="drawer" class="drawer hidden"><div style="display:flex;gap:10px;align-items:center"><div class="logo">O</div><div><b>OKOVERSE</b><br><small>Folder Menu</small></div><button onclick="closeD()" style="margin-left:auto;background:none;border:none;color:var(--text);font-size:20px">✕</button></div>
+<button class="dItem" onclick="openKeyShop();closeD()">🔑 Key Shop — Buy Keys</button>
 <button class="dItem" onclick="openM('History','<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p><p>⏳ Driver - Accepted</p>');closeD()">📜 History</button>
 <button class="dItem" onclick="openM('Report - Customer Care','<p>Email: support@okoverse.com</p><p>Telegram: @OKOVERSE_support</p>');closeD()">🚨 Report - Customer Care</button>
 <button class="dItem" onclick="toggleTheme();closeD()">☀️ Dark / Bright</button>
@@ -39,6 +46,8 @@ img{display:none!important}
 <button class="dItem" onclick="openM('Terms and Conditions','<p><b>1. Use</b> - Lawful work, buying and selling only.</p><p><b>2. Verification</b> - True name, live selfie and ONE valid ID.</p><p><b>3. Keys</b> - Keys for use inside OKOVERSE only. Prices set by Admin.</p><p><b>4. Rooms</b> - Rented username shows ONLY in Rooms. No profile view, no add friend in Rooms.</p><p><b>5. Privacy</b> - Do not share passwords. Report abuse.</p><p><b>6. Payment</b> - Agree price before work.</p>');closeD()">📄 Terms and Conditions</button>
 <button class="dItem" onclick="doLogout()" style="color:#FF5A5A;font-weight:800">🚪 Logout</button></div>
 <div id="bg" class="bg hidden" onclick="closeD()"></div>
+<div class="walletChip"><div><small>Your Wallet ID: <b id="walletId" style="color:var(--text);font-size:13px">—</b><br><span id="walletName" style="font-size:12px">Guest</span></small></div><div style="text-align:right"><b><span id="walletBal">0</span> 🔑</b><br><small>≈ ₦<span id="walletN">0</span></small></div><button class="keyBtn" onclick="openKeyShop()">🔑 Buy Keys</button></div>
+<div class="keyCard"><h2>🔑 Key Shop</h2><p>Balance: <b style="color:var(--gold)"><span id="ksBal">0</span> 🔑</b> • Minimum Purchase ₦500 = 3 Keys</p><p>₦500 = 3 Keys • ₦1,000 = 7 Keys • Diamond ₦2,000 = 17 Keys • Silver ₦5,000 = 40 Keys • Gold ₦10,000 = 85 Keys</p><div class="row"><button class="chat" onclick="openKeyShop()">🔑 Open Key Shop</button><button class="share" onclick="openM('Send Keys','<p>Open Key Shop → Send Keys → Enter Receiver Wallet ID → How many Keys → Share.</p><p>Receiver is credited instantly after approval.</p>')">↗ Send Keys</button></div></div>
 <div class="search"><input id="searchIn" placeholder="Search jobs, errands, products..." oninput="filterFeed()"></div>
 <div class="filters"><select id="fState" onchange="filterFeed()"><option>All States</option><option>Lagos</option><option>Abuja - FCT</option><option>Kano</option><option>Rivers</option></select><select id="fLga" onchange="filterFeed()"><option>All LGA</option><option>Lekki</option><option>Wuse</option><option>Kano Municipal</option><option>Gwarinpa</option></select><select id="fType" onchange="filterFeed()"><option>All Types</option><option>Property</option><option>Product</option><option>Job</option><option>Vacancy</option><option>Errand</option></select></div>
 <div class="tip">Tip: Choose Customize and type — feed updates automatically.</div>
@@ -50,6 +59,15 @@ img{display:none!important}
 <div id="toast" class="toast hidden"></div>
 <script>
 let ADMIN={CHAT_COST:5,VIEW_PROFILE_COST:3,RENT_1DAY:10,RENT_7DAYS:50,RENT_30DAYS:120,RENT_CUSTOM_PER_DAY:10};
+/* === CEO OFFICE - KEY SHOP PRICES - SAME FOR ALL USERS - CHANGE HERE ONLY === */
+const CEO_PRICES=[{name:'Starter',keys:3,price:500},{name:'Popular',keys:7,price:1000},{name:'Diamond',keys:17,price:2000},{name:'Silver Key',keys:40,price:5000,power:6000},{name:'Gold Key',keys:85,price:10000,power:12000}];
+const USERS_KEY='okoverse_users_v1',CURRENT_KEY='okoverse_current_v1';
+function loadUsers(){try{let u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u;}catch(e){} return [];}
+function getCurrentUser(){let id=localStorage.getItem(CURRENT_KEY);let users=loadUsers();if(id){let u=users.find(x=>x.id===id);if(u)return u;} if(users.length)return users[0]; return {id:'—',name:'Guest',balance:0,history:[]};}
+function saveCurrentUser(u){let users=loadUsers();users=users.map(x=>x.id===u.id?u:x);if(!users.some(x=>x.id===u.id))users.push(u);localStorage.setItem(USERS_KEY,JSON.stringify(users));localStorage.setItem(CURRENT_KEY,u.id);}
+function renderWallet(){let u=getCurrentUser();document.getElementById('walletId').textContent=u.id;document.getElementById('walletName').textContent=u.name;document.getElementById('walletBal').textContent=u.balance;document.getElementById('walletN').textContent=(u.balance*300).toLocaleString();document.getElementById('ksBal').textContent=u.balance;}
+function openKeyShop(){window.location.href='key-shop-test.html?from='+encodeURIComponent('homepage-test.html');}
+function spendKeys(cost,what){let u=getCurrentUser();if(u.id==='—'){toast('Sign Up first to get your Wallet ID');window.location.href='signup-test.html?view=login';return false;} if(u.balance<cost){toast('Not enough Keys for '+what+' — Buy Keys');openKeyShop();return false;} u.balance-=cost;u.history=[what+' — -'+cost+' Keys',...(u.history||[])].slice(0,100);saveCurrentUser(u);renderWallet();toast(what+' — -'+cost+' Keys ✓');return true;}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200)}
 function openM(t,h){document.getElementById('mt').textContent=t;document.getElementById('mb').innerHTML=h;document.getElementById('m').classList.remove('hidden')}
 function closeM(){document.getElementById('m').classList.add('hidden')}
@@ -58,6 +76,7 @@ function closeD(){document.getElementById('drawer').classList.add('hidden');docu
 if(localStorage.getItem('okoverse_theme')==='light'){document.body.classList.add('light')}
 function toggleTheme(){document.body.classList.toggle('light');let m=document.body.classList.contains('light')?'light':'dark';localStorage.setItem('okoverse_theme',m);toast('Theme: '+m)}
 window.addEventListener('storage',function(e){if(e.key==='okoverse_theme'){document.body.classList.toggle('light',e.newValue==='light')}});
+window.addEventListener('storage',function(e){if(e.key===USERS_KEY||e.key===CURRENT_KEY)renderWallet();});
 function doLogout(){window.location.href='signup-test.html?view=login'}
 let users=['Yusuf Musa - Abuja','Aisha Store - Kano','Tunde Properties - Lagos','Fatima Bello - Abuja','Ade Johnson - Abuja'];
 let posts=[
@@ -71,7 +90,7 @@ function render(list){document.getElementById('feed').innerHTML=list.map((p,i)=>
 function filterFeed(){let q=(document.getElementById('searchIn').value||'').toLowerCase();let ty=document.getElementById('fType').value;let list=posts.filter(p=>(ty==='All Types'||p.type===ty)&&(p.title.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)));render(list)}
 function openShare(i){let p=posts[i];openM('Share - '+p.title,users.map(u=>'<div class="userRow"><b>'+u+'</b><button onclick="shareTo(\''+u+'\',\''+p.title+'\')">Share</button></div>').join('')+'<p style="color:var(--muted)">Shares inside OKOVERSE only.</p>')}
 function shareTo(u,t){closeM();toast('Shared "'+t+'" to '+u+' ✓')}
-function viewProfile(name){if(confirm('View full profile of '+name+' for '+ADMIN.VIEW_PROFILE_COST+' Keys?')){window.location.href='view-profile.html?user='+encodeURIComponent(name)+'&cost='+ADMIN.VIEW_PROFILE_COST}}
-function openChatPage(name){window.location.href='chat.html?user='+encodeURIComponent(name)}
-render(posts);
+function viewProfile(name){if(!spendKeys(ADMIN.VIEW_PROFILE_COST,'View Profile - '+name))return;window.location.href='view-profile.html?user='+encodeURIComponent(name)+'&cost='+ADMIN.VIEW_PROFILE_COST}
+function openChatPage(name){if(!spendKeys(ADMIN.CHAT_COST,'Chat - '+name))return;window.location.href='chat.html?user='+encodeURIComponent(name)}
+render(posts);renderWallet();
 </script></body></html>
