@@ -1,180 +1,68 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE - Complete System For All Users</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKOVERSE - Key Shop</title>
 <style>
-*{box-sizing:border-box;font-family:Inter,system-ui,Arial}body{margin:0;background:#0B1F1A}
-.phone{max-width:430px;margin:0 auto;background:#F7F3E8;min-height:100vh;padding-bottom:20px;position:relative}
-.page{display:none}.page.show{display:block}
-.top{background:#0B2E1F;color:#fff;padding:18px;border-radius:0 0 28px 28px}
-.top b{font-size:24px;letter-spacing:1px}.top b span{color:#FFC107}.sub{color:#CDE8D6;font-size:13px}
-.back{border:0;background:#fff;color:#0B2E1F;padding:9px 14px;border-radius:999px;font-weight:800;cursor:pointer;margin:14px 18px 0}
-.card{background:#fff;border-radius:18px;padding:16px;margin:14px 18px 0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.row{display:flex;justify-content:space-between;align-items:center}
-.balance{font-size:28px;font-weight:800}.tier{background:#FFC107;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
-.wallet{font-size:13px;color:#555}.copy{background:#0B2E1F;color:#fff;border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
-.pill{text-align:center;background:#E8F0E9;border:1px solid #0B2E1F;border-radius:999px;padding:8px;margin:14px 18px 0;font-weight:700;font-size:13px}
-h2{margin:16px 18px 0;font-size:22px}h3{margin:0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 18px 0}
-.pkg{background:#fff;border:2px solid #E5DDC8;border-radius:18px;padding:16px 12px;cursor:pointer;text-align:center;position:relative}
-.pkg.sel{border-color:#FFC107;background:#FFF8DB;box-shadow:0 0 0 2px #FFC107}
-.pkg .k{font-size:28px}.pkg b{font-size:18px;display:block;margin-top:6px}.pkg small{color:#666}
-.tag{position:absolute;top:8px;right:8px;background:#FFC107;font-size:10px;font-weight:800;padding:3px 7px;border-radius:999px}
-.gold{grid-column:1/-1;background:#0B2E1F;color:#fff;border-color:#FFC107}.gold small{color:#CDE8D6}
-.pay{display:flex;gap:8px;padding:12px 18px 0}.pay button{flex:1;padding:11px;border:1.5px solid #0B2E1F;background:#fff;border-radius:999px;cursor:pointer;font-weight:700}
-.pay button.sel{background:#0B2E1F;color:#fff}
-.link{display:block;margin:16px 18px 0;color:#0B2E1F;font-weight:800;text-decoration:underline;cursor:pointer}
-.folder{display:none;background:#fff;margin:10px 18px 0;border-radius:16px;padding:14px;border:1px solid #E5DDC8}
-.folder.open{display:block}.agent{cursor:pointer;padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
-.agent small{color:#0A8A4A;font-weight:800}.details{display:none;font-size:13px;padding:8px 0;color:#333}.details.open{display:block}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #CCC;margin-top:10px;font-size:15px}
-.timer{color:#C08A00;font-weight:900;font-size:22px;text-align:center;margin-top:10px}
-.btn{width:100%;padding:14px;border:0;border-radius:999px;background:#0B2E1F;color:#fff;font-weight:800;cursor:pointer;margin-top:12px;font-size:15px}
-.btn.goldbtn{background:#FFC107;color:#000}.btn.outline{background:#fff;color:#0B2E1F;border:1.5px solid #0B2E1F}
-.actions{display:flex;gap:8px;padding:14px 18px 0}.actions button{flex:1;padding:13px;border-radius:999px;font-weight:800;cursor:pointer}
-.buy{background:#0B2E1F;color:#fff;border:0}.outline2{background:#fff;border:1.5px solid #0B2E1F}
-.hist{display:none;background:#fff;margin:12px 18px 0;border-radius:16px;padding:14px;font-size:13px}.hist.open{display:block}
-.foot{text-align:center;font-size:12px;color:#777;padding:14px}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-between;padding:12px 18px;border-top:1px solid #ddd}
-.bottom button{padding:10px 18px;border-radius:999px;border:1px solid #0B2E1F;background:#fff;font-weight:800;cursor:pointer}
-.bottom button.sel{background:#FFC107}
-#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#0B2E1F;color:#fff;padding:10px 16px;border-radius:999px;display:none;z-index:99}
-.hero{padding:28px 18px 10px;text-align:center}.hero h1{font-size:34px;margin:6px 0}.hero p{color:#555}
-.userline{font-size:13px;color:#CDE8D6;margin-top:6px}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px 0}.menu button{padding:18px;border-radius:16px;border:1.5px solid #0B2E1F;background:#fff;font-weight:800;cursor:pointer;font-size:15px}
-.menu button.main{background:#0B2E1F;color:#fff}
-</style></head>
-<body><div class="phone">
-
-<!-- ============ PAGE 1: LANDING PAGE ============ -->
-<div class="page show" id="page-landing">
-<div class="top"><b>🔑 <span>OKOVERSE</span></b><div class="sub">Work. Hustle. Get Paid.</div></div>
-<div class="hero"><h1>Welcome to<br>OKOVERSE</h1><p>Work. Hustle. Get Paid.<br>Same features for every user.<br>Billions of users. One system.</p></div>
-<div class="card"><h3>New here?</h3><p style="color:#555;font-size:14px">Sign up. System assigns your Unique Wallet ID automatically. No one edits it.</p>
-<input id="suName" placeholder="Your Full Name e.g. Ada Okafor">
-<input id="suPhone" placeholder="Phone / Email e.g. 8061234567">
-<button class="btn goldbtn" onclick="signUp()">Sign Up — Get My Wallet ID</button></div>
-<div class="card"><h3>Already have an account?</h3><input id="liWallet" placeholder="Enter Your Wallet ID e.g. OKO-123456"><button class="btn" onclick="logIn()">Log In With My Wallet ID</button>
-<button class="btn outline" onclick="showDemo()">Try Demo User</button></div>
-<div class="foot">All transactions secure • OKOVERSE • Terms • Support</div>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:30px}
+header{background:#081226;padding:13px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.logo{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,#F5D67A,#D4AF37);color:#0A1931;border:2px solid #fff;flex-shrink:0}
+header h1{margin:0;font-size:18px}header p{margin:0;font-size:11px;color:#D4AF37}
+.wrap{padding:12px;max-width:520px;margin:0 auto}
+.backBtn{background:#fff;color:#0A1931;border:none;padding:9px 14px;border-radius:20px;font-weight:800;cursor:pointer;margin:10px 0}
+.card{background:#13294B;padding:14px;border-radius:16px;border:1px solid #FFFFFF1A;margin:10px 0}
+.small{font-size:12px;opacity:.75}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pkg{background:#0A1931;border:1px solid #D4AF37AA;padding:14px;border-radius:12px;cursor:pointer;text-align:center}
+.pkg.gold{background:#D4AF37;color:#0A1931}
+.pkg b{font-size:16px}.pkg p{margin:5px 0;font-size:13px}
+.tag{display:inline-block;background:#D4AF37;color:#0A1931;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
+.bigBtn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer;background:#D4AF37;color:#0A1931;font-size:14px;margin-top:8px}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0;color:#000}
+.payRow{display:flex;gap:8px}.payRow button{flex:1;padding:11px;border-radius:20px;border:1px solid #D4AF37;background:transparent;color:#fff;cursor:pointer;font-weight:700}.payRow button.on{background:#D4AF37;color:#0A1931}
+.hidden{display:none!important}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:999;border:1px solid #D4AF37;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="logo">O</div><div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid. • 124 Online</p></div></header>
+<div class="wrap">
+<button class="backBtn" onclick="goBack()">← Back To Previous Portal</button>
+<h2 style="margin:6px 0 0">🔑 Key Shop</h2>
+<p class="small" style="margin:4px 0">Buy Keys — Same for every user. Logged in as <b id="userName">—</b></p>
+<div class="card"><p style="margin:0">Wallet Balance <span style="float:right;background:#D4AF37;color:#0A1931;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:800" id="tierLabel">Silver Tier</span></p><h1 style="margin:6px 0"><span id="balTop">0</span> 🔑 <span style="font-size:14px;float:right">≈ <span id="powerTop">₦0</span> Access Power</span></h1><p style="margin:0">Wallet: <b id="walletTop">—</b> <button onclick="copyWallet()" style="padding:4px 10px;border-radius:20px;border:none;background:#D4AF37;font-weight:800;cursor:pointer">Copy</button></p></div>
+<div style="text-align:center;border:1px solid #D4AF37AA;padding:10px;border-radius:20px;font-weight:700">Minimum Purchase ₦500 = 3 Keys</div>
+<div class="grid" style="margin-top:10px">
+<div class="pkg" onclick="selectPkg(0,this)"><span class="tag">Minimum</span><p>🔑</p><b>Starter</b><p>3 Keys • ₦500</p></div>
+<div class="pkg" onclick="selectPkg(1,this)"><span class="tag">Best Value</span><p>🔑</p><b>Popular</b><p>7 Keys • ₦1,000</p></div>
+<div class="pkg" onclick="selectPkg(2,this)"><span class="tag">+Bonus</span><p>🔑</p><b>Diamond</b><p>17 Keys • ₦2,000</p></div>
+<div class="pkg" onclick="selectPkg(3,this)"><span class="tag">+Bonus</span><p>🔑</p><b>Silver Key</b><p>40 Keys • ₦5,000<br>Access Power ₦6,000</p></div>
 </div>
-
-<!-- ============ PAGE 2: PERSONAL HOMEPAGE ============ -->
-<div class="page" id="page-home">
-<div class="top"><b>🔑 <span>OKOVERSE</span></b><div class="sub">My Personal Homepage</div><div class="userline">Welcome, <b id="homeName">—</b></div></div>
-<div class="card"><div class="row"><span>Wallet Balance</span><span class="tier" id="homeTier">Gold Tier</span></div>
-<div class="row" style="margin-top:8px"><div class="balance"><span id="homeBal">0</span> 🔑</div><span>≈ ₦<span id="homeBalN">0</span></span></div>
-<div class="row" style="margin-top:10px"><span class="wallet">Your Unique Wallet ID: <b id="homeWallet">—</b></span><button class="copy" onclick="copyW()">Copy</button></div>
-<div style="font-size:12px;color:#0A8A4A;margin-top:8px">✓ Assigned automatically by system at Sign Up. Same for every user.</div></div>
-<div class="menu"><button class="main" onclick="openKeyShop()">🔑 KEY SHOP<br><small>Buy Keys</small></button><button onclick="goPage('profile')">👤 MY PROFILE<br><small>View Profile</small></button><button onclick="goPage('tasks')">✅ TASKS<br><small>Earn Keys</small></button><button onclick="goPage('history')">📜 HISTORY<br><small>Transactions</small></button></div>
-<div class="card"><h3>Your Portal</h3><p style="color:#555;font-size:14px">This is YOUR personal homepage. Every user who signs up gets their own — same layout, same features, different Wallet ID, different balance.</p><button class="btn outline" onclick="logOut()">Log Out</button></div>
-<div class="foot">All transactions secure • OKOVERSE • Terms • Support</div>
+<div class="pkg gold" style="margin-top:9px" onclick="selectPkg(4,this)"><span class="tag">Top Value</span><p>🔑</p><b>Gold Key</b><p>85 Keys • ₦10,000<br>Access Power ₦12,000</p></div>
+<div class="card"><b>Payment Method</b><div class="payRow" style="margin-top:8px"><button class="on" onclick="setPay('Flutterwave',this)">Flutterwave</button><button onclick="setPay('Paystack',this)">Paystack</button><button onclick="setPay('Key Agent',this)">Key Agent</button></div><p class="small" id="payNote">You will pay with Flutterwave. Keys are added after approval.</p><button class="bigBtn" onclick="buyNow()">Buy <span id="buyLabel">3 Keys — ₦500</span></button></div>
+<div class="card"><b>Check Available Approved Key Agent ∨</b><p class="small">Agents are approved by OKOVERSE. Never pay an unapproved agent.</p><select id="agentSel"><option>Ade — Lagos — GTBank — 0123456789</option><option>Fatima — Abuja — Access — 9876543210</option><option>Chidi — Enugu — FirstBank — 09012345678</option></select><button class="bigBtn" onclick="toast('Agent details shown — Pay only after approval ✓')">Show Agent Details</button></div>
+<div class="card"><b>Send Keys — Share to Another Wallet ∨</b><input id="sendWallet" placeholder="Receiver Wallet ID e.g. OKO-987654"><input id="sendAmt" type="number" placeholder="How many Keys e.g. 5"><button class="bigBtn" onclick="sendKeysNow()">Send Keys</button></div>
+<div class="card"><b>History</b><div id="histBox" class="small">No Key transactions yet.</div></div>
+<p class="small" style="text-align:center">All transactions secure • OKOVERSE</p>
 </div>
-
-<!-- ============ PAGE 3: MY PROFILE ============ -->
-<div class="page" id="page-profile">
-<button class="back" onclick="goBack()">← Back</button>
-<div class="top"><b>🔑 <span>OKOVERSE</span></b><div class="sub">My Profile</div></div>
-<div class="card"><h3 id="profName">—</h3><p>Wallet ID: <b id="profWallet">—</b></p><p>Balance: <b><span id="profBal">0</span> 🔑</b></p><p>Tier: <b id="profTier">—</b></p><button class="btn" onclick="openKeyShop()">🔑 Open Key Shop</button></div>
-<div class="foot">All transactions secure • OKOVERSE</div>
-</div>
-
-<!-- ============ PAGE 4: TASKS ============ -->
-<div class="page" id="page-tasks">
-<button class="back" onclick="goBack()">← Back</button>
-<div class="top"><b>🔑 <span>OKOVERSE</span></b><div class="sub">Tasks</div></div>
-<div class="card"><h3>Earn Keys</h3><p style="color:#555">Complete tasks to earn Keys. Same tasks for every user.</p><button class="btn" onclick="earnTask()">Complete Daily Task — +1 🔑</button></div>
-<div class="card"><button class="btn goldbtn" onclick="openKeyShop()">🔑 Need More Keys? Open Key Shop</button></div>
-</div>
-
-<!-- ============ PAGE 5: HISTORY ============ -->
-<div class="page" id="page-history">
-<button class="back" onclick="goBack()">← Back</button>
-<div class="top"><b>🔑 <span>OKOVERSE</span></b><div class="sub">Transaction History</div></div>
-<div class="card" id="historyCard">No transactions yet.</div>
-<div class="card"><button class="btn goldbtn" onclick="openKeyShop()">🔑 Open Key Shop</button></div>
-</div>
-
-<!-- ============ PAGE 6: KEY SHOP ============ -->
-<div class="page" id="page-keyshop">
-<button class="back" onclick="goBack()">← Back — To Previous Portal</button>
-<div class="top"><b>🔑 <span>OKOVERSE</span></b><div class="sub">Key Shop • Buy Keys</div><div class="userline">Logged in as: <b id="ksName">—</b></div></div>
-<h2>Key Shop</h2><div style="margin:2px 18px;color:#666;font-size:13px">Buy Keys — Same for every user</div>
-<div class="card"><div class="row"><span>Wallet Balance</span><span class="tier" id="ksTier">Gold Tier</span></div>
-<div class="row" style="margin-top:8px"><div class="balance"><span id="ksBal">0</span> 🔑</div><span>≈ ₦<span id="ksBalN">0</span> Access Power</span></div>
-<div class="row" style="margin-top:10px"><span class="wallet">Wallet: <b id="ksWallet">—</b></span><button class="copy" onclick="copyW()">Copy</button></div></div>
-<div class="pill">Minimum Purchase ₦500 = 3 Keys</div>
-<div class="grid" id="pkgs"></div>
-<div class="pay"><button onclick="setPay(this,'Flutterwave')">Flutterwave</button><button onclick="setPay(this,'Paystack')">Paystack</button><button onclick="setPay(this,'Key Agent')">Key Agent</button></div>
-<a class="link" onclick="toggle('agentF')">Check Available Approved Key Agent ∨</a>
-<div class="folder" id="agentF"><div id="agents"></div><div class="timer" id="timer">05:00</div>
-<input id="amt" type="number" placeholder="Amount you paid e.g. 5000"><input id="wid" placeholder="Your Wallet ID"><button class="btn goldbtn" onclick="paid()">I Have Paid</button></div>
-<a class="link" onclick="toggle('shareF')">Send Keys — Share to Another Wallet ∨</a>
-<div class="folder" id="shareF"><input id="recv" placeholder="Enter Receiver Wallet ID e.g. OKO-987654"><input id="shareAmt" type="number" placeholder="How many 🔑 to share"><button class="btn" onclick="shareKeys()">Share Keys</button><small>When you pay, receiver wallet is credited instantly after approval.</small></div>
-<div class="actions"><button class="buy" onclick="buyNow()">Buy With <span id="buyPay">Flutterwave</span></button><button class="outline2" onclick="toggle('shareF')">Send Keys</button><button class="outline2" onclick="goPage('history')">History</button></div>
-<div class="hist" id="hist"></div>
-<div class="foot">All transactions secure • OKOVERSE • Terms • Support</div>
-</div>
-
-</div>
-<div class="bottom"><button class="sel" onclick="goPage('home')">🏠 HOMEPAGE</button><button onclick="goPage('profile')">👤 MY PROFILE</button></div>
-<div id="toast"></div>
-<script>
-/* ========== SYSTEM — ALGORITHM — AUTO WALLET ID FOR EVERY USER ========== */
-const USERS_KEY='okoverse_users_v1', CURRENT_KEY='okoverse_current_v1';
-const CEO_PRICES=[
- {id:'starter',name:'Starter',keys:3,price:500,tag:'Minimum',cls:''},
- {id:'popular',name:'Popular',keys:7,price:1000,tag:'Best Value',cls:''},
- {id:'diamond',name:'Diamond',keys:17,price:2000,tag:'+Bonus',cls:''},
- {id:'silver',name:'Silver Key',keys:40,price:5000,tag:'+Bonus',cls:'',power:6000},
- {id:'gold',name:'Gold Key',keys:85,price:10000,tag:'Top Value',cls:'gold',power:12000},
-];
-const AGENTS=[
- {name:'Aisha Bello',status:'Available Now',bank:'Opay',acct:'806 123 4567'},
- {name:'Tunde Properties',status:'Available Now',bank:'Opay',acct:'806 987 6543'},
- {name:'Fatima Bello',status:'Active',bank:'Opay',acct:'806 555 1212'}
-];
-let users=[], current=null, sel=CEO_PRICES[0], pay='Flutterwave', sec=300, timerOn=false;
-let navStack=['landing']; /* BACK = immediate previous portal */
-function loadUsers(){try{users=JSON.parse(localStorage.getItem(USERS_KEY))||[];}catch(e){users=[];} if(!users.length){users=[{id:'OKO-123456',name:'Ada Okafor',phone:'8061234567',balance:15,history:['Welcome — Wallet auto-assigned — 15 🔑']}];saveUsers();}}
-function saveUsers(){localStorage.setItem(USERS_KEY,JSON.stringify(users));}
-function saveCurrent(){if(current){users=users.map(u=>u.id===current.id?current:u);saveUsers();localStorage.setItem(CURRENT_KEY,current.id);}}
-/* AUTO-ASSIGN UNIQUE WALLET ID — SYSTEM ALGORITHM */
-function generateWalletId(){let id;do{id='OKO-'+Math.floor(100000+Math.random()*900000);}while(users.some(u=>u.id===id));return id;}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById('page-'+id).classList.add('show');window.scrollTo(0,0);}
-function goPage(id){if(navStack[navStack.length-1]!==id)navStack.push(id);showPage(id);renderAll();}
-function goBack(){if(navStack.length>1){navStack.pop();let prev=navStack[navStack.length-1];showPage(prev);renderAll();}else{showPage('landing');}}
-function openKeyShop(){goPage('keyshop');}
-function signUp(){let name=document.getElementById('suName').value.trim(),phone=document.getElementById('suPhone').value.trim();if(!name||!phone){toast('Enter Your Name and Phone / Email');return;} let walletId=generateWalletId(); current={id:walletId,name:name,phone:phone,balance:0,history:['Welcome '+name+' — Wallet auto-assigned: '+walletId+' — 0 🔑']};users.push(current);saveCurrent();toast('Welcome '+name+'! Your Wallet ID is '+walletId);goPage('home');}
-function logIn(){let w=document.getElementById('liWallet').value.trim().toUpperCase();let u=users.find(x=>x.id===w);if(!u){toast('Wallet ID not found. Sign Up first.');return;} current=u;saveCurrent();toast('Welcome back '+u.name);goPage('home');}
-function showDemo(){current=users[0];saveCurrent();goPage('home');}
-function logOut(){current=null;localStorage.removeItem(CURRENT_KEY);navStack=['landing'];showPage('landing');}
-function earnTask(){current.balance+=1;saveCurrent();addHist('Task Completed — +1 🔑');toast('+1 Key earned');}
-function tierOf(b){return b>=40?'Gold Tier':b>=10?'Silver Tier':'Starter Tier';}
-function renderAll(){if(!current)return; let n=current.name,id=current.id,b=current.balance;
- ['homeName','profName','ksName'].forEach(x=>{let e=document.getElementById(x);if(e)e.textContent=n+' ('+id+')';});
- ['homeWallet','profWallet','ksWallet'].forEach(x=>{let e=document.getElementById(x);if(e)e.textContent=id;});
- ['homeBal','profBal','ksBal'].forEach(x=>{let e=document.getElementById(x);if(e)e.textContent=b;});
- ['homeBalN','ksBalN'].forEach(x=>{let e=document.getElementById(x);if(e)e.textContent=(b*300).toLocaleString();});
- ['homeTier','profTier','ksTier'].forEach(x=>{let e=document.getElementById(x);if(e)e.textContent=tierOf(b);});
- document.getElementById('wid').value=id;
- document.getElementById('historyCard').innerHTML=(current.history||[]).map(x=>`<div style="padding:8px 0;border-bottom:1px solid #eee">${x}</div>`).join('')||'No transactions yet.';
- let h=document.getElementById('hist');h.innerHTML=(current.history||[]).map(x=>`<div style="padding:6px 0;border-bottom:1px solid #eee">${x}</div>`).join('');
-}
-function addHist(txt){current.history=[txt,...(current.history||[])].slice(0,100);saveCurrent();renderAll();document.getElementById('hist').classList.add('open');}
-const grid=document.getElementById('pkgs');
-CEO_PRICES.forEach((p,i)=>{let d=document.createElement('div');d.className='pkg '+p.cls+(i===0?' sel':'');d.innerHTML=`<span class="tag">${p.tag}</span><div class="k">🔑</div><b>${p.name}</b><small>${p.keys} Keys • ₦${p.price.toLocaleString()}</small>${p.power?`<br><small>Access Power ₦${p.power.toLocaleString()}</small>`:''}`;d.onclick=()=>{sel=p;document.querySelectorAll('.pkg').forEach(e=>e.classList.remove('sel'));d.classList.add('sel');};grid.appendChild(d);});
-document.getElementById('agents').innerHTML=AGENTS.map((a,i)=>`<div><div class="agent" onclick="openAgent(${i})"><b>🔑 ${a.name}</b><small>${a.status}</small></div><div class="details" id="ag${i}">Bank: ${a.bank}<br>Account: ${a.acct}<br>Account Name: ${a.name} — OKOVERSE Key Agent</div></div>`).join('');
-function openAgent(i){document.querySelectorAll('.details').forEach(e=>e.classList.remove('open'));document.getElementById('ag'+i).classList.add('open');startTimer();}
-function toggle(id){document.getElementById(id).classList.toggle('open');if(id==='agentF')startTimer();}
-function setPay(b,v){pay=v;document.querySelectorAll('.pay button').forEach(e=>e.classList.remove('sel'));b.classList.add('sel');document.getElementById('buyPay').textContent=v;}
-function startTimer(){if(timerOn)return;timerOn=true;let t=setInterval(()=>{sec--;let m=String(Math.floor(sec/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('timer').textContent=m+':'+s;if(sec<=0){clearInterval(t);document.getElementById('timer').textContent='EXPIRED';}},1000);}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
-function copyW(){if(!current)return;navigator.clipboard.writeText(current.id);toast('Wallet ID Copied: '+current.id);}
-function buyNow(){if(pay==='Key Agent'){toggle('agentF');toast('Check Available Approved Key Agent below');return;} current.balance+=sel.keys;addHist(`Purchased ${sel.keys} 🔑 — ${sel.name} — ₦${sel.price.toLocaleString()} — +${sel.keys} 🔑`);toast(`Success! +${sel.keys} Keys to ${current.id}`);}
-function paid(){let a=Number(document.getElementById('amt').value);if(!a||a<500){toast('Minimum is ₦500 = 3 Keys');return;} let found=CEO_PRICES.find(p=>p.price===a);let keys=found?found.keys:Math.floor(a/500)*3;current.balance+=keys;addHist(`Agent Payment ₦${a.toLocaleString()} — +${keys} Keys — ${pay}`);toast(`Agent verified! +${keys} Keys to ${current.id}`);}
-function shareKeys(){let r=document.getElementById('recv').value.trim().toUpperCase(),n=Number(document.getElementById('shareAmt').value);if(!r||!n||n>current.balance){toast('Enter Receiver ID and valid Keys');return;} if(r===current.id){toast('Cannot share to your own wallet');return;} let recv=users.find(u=>u.id===r);current.balance-=n;if(recv){recv.balance+=n;recv.history=[`Received ${n} 🔑 from ${current.id} — +${n} 🔑`,...(recv.history||[])].slice(0,100);}else{users.push({id:r,name:r,phone:'',balance:n,history:[`Received ${n} 🔑 from ${current.id} — +${n} 🔑`]});} saveUsers();addHist(`Shared ${n} 🔑 to ${r} — -${n} 🔑`);toast(`Shared ${n} Keys to ${r}`);}
-loadUsers();
-let saved=localStorage.getItem(CURRENT_KEY);if(saved){current=users.find(u=>u.id===saved);if(current){navStack=['home'];showPage('home');renderAll();}}
-document.querySelector('.pay button').classList.add('sel');
-</script></body></html>
+<div id="toast" class="toast hidden"></div><script>
+const CEO_PRICES=[{name:'Starter',keys:3,price:500},{name:'Popular',keys:7,price:1000},{name:'Diamond',keys:17,price:2000},{name:'Silver Key',keys:40,price:5000,power:6000},{name:'Gold Key',keys:85,price:10000,power:12000}];
+const USERS_KEY='okoverse_users_v1',CURRENT_KEY='okoverse_current_v1';
+let sel=0,pay='Flutterwave';
+function getFrom(){let p=new URLSearchParams(location.search).get('from');if(p&&/^[a-z0-9\-]+\.html$/i.test(p))return p;return 'homepage-test.html';}
+function goBack(){window.location.href=getFrom();}
+function loadUsers(){try{let u=JSON.parse(localStorage.getItem(USERS_KEY));if(Array.isArray(u)&&u.length)return u;}catch(e){}return [{id:'OKO-123456',name:'Ada Okafor',balance:15,history:['Welcome — Wallet auto-assigned — 15 🔑']}];}
+function getMe(){let id=localStorage.getItem(CURRENT_KEY);let us=loadUsers();if(id){let u=us.find(x=>x.id===id);if(u)return u;}return us[0];}
+function saveUsers(us){localStorage.setItem(USERS_KEY,JSON.stringify(us));}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500);}
+function copyWallet(){navigator.clipboard.writeText(getMe().id);toast('Wallet ID Copied: '+getMe().id);}
+function render(){let u=getMe();document.getElementById('userName').textContent=u.name+' ('+u.id+')';document.getElementById('balTop').textContent=u.balance;document.getElementById('walletTop').textContent=u.id;document.getElementById('powerTop').textContent='₦'+(u.balance*300).toLocaleString();document.getElementById('tierLabel').textContent=u.balance>=50?'Gold Tier':u.balance>=15?'Silver Tier':'Starter Tier';document.getElementById('histBox').innerHTML=(u.history||[]).map(h=>h+'<br>').join('')||'No Key transactions yet.';document.getElementById('buyLabel').textContent=CEO_PRICES[sel].keys+' Keys — ₦'+CEO_PRICES[sel].price.toLocaleString();}
+function selectPkg(i,el){sel=i;document.querySelectorAll('.pkg').forEach(p=>p.style.outline='none');if(el)el.style.outline='3px solid #fff';render();}
+function setPay(p,el){pay=p;document.querySelectorAll('.payRow button').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('payNote').textContent='You will pay with '+p+'. Keys are added after approval.';}
+function buyNow(){let u=getMe(),us=loadUsers(),pk=CEO_PRICES[sel];u.balance+=pk.keys;u.history=[`Bought ${pk.keys} Keys — ${pk.name} — ₦${pk.price.toLocaleString()} via ${pay} — +${pk.keys} Keys`,...(u.history||[])].slice(0,100);us=us.map(x=>x.id===u.id?u:x);saveUsers(us);render();toast(`Bought ${pk.keys} Keys ✓ — Balance ${u.balance}`);}
+function sendKeysNow(){let w=document.getElementById('sendWallet').value.trim().toUpperCase(),a=parseInt(document.getElementById('sendAmt').value);if(!w||!a)return toast('Enter Wallet + Amount');let me=getMe();if(a>me.balance)return toast('Not enough Keys — Buy Keys');if(w===me.id)return toast('Cannot send to your own wallet');let us=loadUsers();let recv=us.find(u=>u.id===w);me.balance-=a;me.history=[`Sent ${a} Keys to ${w} — -${a} Keys`,...(me.history||[])].slice(0,100);if(recv){recv.balance+=a;recv.history=[`Received ${a} Keys from ${me.id} — +${a} Keys`,...(recv.history||[])].slice(0,100);}else{us.push({id:w,name:w,balance:a,history:[`Received ${a} Keys from ${me.id} — +${a} Keys`]});}us=us.map(u=>u.id===me.id?me:u);saveUsers(us);localStorage.setItem(CURRENT_KEY,me.id);render();toast(`Sent ${a} Keys to ${w} ✓`);}
+render();
+</script>
+</body>
+</html>
