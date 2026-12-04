@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKOVERSE - Task Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:40px}
+header{background:#081226;padding:14px;text-align:center;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:20px}header p{margin:0;font-size:11px;color:#D4AF37}
+.wrap{padding:12px;max-width:560px;margin:0 auto}
+.card{background:#13294B;padding:14px;border-radius:16px;border:1px solid #FFFFFF1A;margin:10px 0}
+.small{font-size:12px;opacity:.75}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
+textarea{min-height:70px}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin:6px 0}
+.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnDark{background:#0f172a;color:#fff;border:1px solid #D4AF37}.btnRed{background:#ef4444;color:#fff}
+.row{display:flex;gap:8px}.row button{flex:1}
+.hidden{display:none!important}
+.item{background:#0A1931;border:1px solid #D4AF37AA;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
+.tag{display:inline-block;background:#D4AF37;color:#0A1931;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:999;border:1px solid #D4AF37;white-space:nowrap}
+.ok{color:#22c55e;font-weight:800}.err{color:#ff6b6b;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>OKOVERSE</h1><p>Task Center • Keys Deducted FIRST • No Free Tasks</p></header>
+<div class="wrap">
+<div class="card">
+<h2 style="margin:0">👤 Your Wallet</h2>
+<div id="walletBox" class="small">Loading...</div>
+<div class="row"><button class="btnDark" onclick="refreshAll()">Refresh 🔄</button><button class="btnGold" onclick="location.href='key-shop-test.html'">Buy Keys 🔑</button></div>
+<button class="btnDark" onclick="location.href='homepage-test.html'">Back To Homepage 🏠</button>
+</div>
+<div class="card" style="border:1px solid #22c55e">
+<h3 style="margin:0">💰 Live Task Prices — Set By CEO + GM (Admin)</h3>
+<p class="small">These prices come from Admin. If CEO changes price, this page changes instantly.</p>
+<div id="priceBox" class="small">Loading prices...</div>
+</div>
+<div class="card">
+<h3 style="margin:0">➕ Create A Task — Keys Deducted FIRST</h3>
+<p class="small">Choose task type → Fill details → Tap Create → Algorithm checks: Approved? Enough Keys? Trust OK? → Deducts Keys FIRST → Sends to Admin One for approval (FULLY MANUAL). If Admin rejects, Keys are REFUNDED.</p>
+<label class="small">Task Type *</label>
+<select id="taskType" onchange="updateTaskForm()">
+<option value="vacancy">💼 Post Vacancy / Job</option>
+<option value="sendErrand">🏃 Send Errand</option>
+<option value="viral">🔥 Create Viral Post</option>
+<option value="property">🏠 Post Property</option>
+<option value="private">✉️ Send Private Task</option>
+</select>
+<div id="taskCostInfo" class="small"></div>
+<label class="small">Title *</label>
+<input id="taskTitle" placeholder="e.g. Driver Needed in Ikeja / Buy me rice in Mile 12">
+<label class="small">Details *</label>
+<textarea id="taskDetails" placeholder="Describe task clearly: What, Where, When, How much pay?"></textarea>
+<label class="small">Location / LGA</label>
+<input id="taskLocation" placeholder="e.g. Ikeja, Lagos">
+<label class="small">Worker Pay In Keys (For Errand / Vacancy / Private Only — Locked In Escrow)</label>
+<input id="taskPay" type="number" value="0" placeholder="e.g. 10 = Worker gets 10 Keys when done">
+<button class="btnGold" onclick="createTask()">Create Task — Deduct Keys FIRST</button>
+<div id="createMsg" class="small"></div>
+</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKOVERSE - Task Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:40px}
+header{background:#081226;padding:14px;text-align:center;position:sticky;top:0;z-index:10}header h1{margin:0;font-size:20px}header p{margin:0;font-size:11px;color:#D4AF37}
+.wrap{padding:12px;max-width:560px;margin:0 auto}
+.card{background:#13294B;padding:14px;border-radius:16px;border:1px solid #FFFFFF1A;margin:10px 0}
+.small{font-size:12px;opacity:.75}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
+textarea{min-height:70px}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin:6px 0}
+.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnDark{background:#0f172a;color:#fff;border:1px solid #D4AF37}.btnRed{background:#ef4444;color:#fff}
+.row{display:flex;gap:8px}.row button{flex:1}
+.hidden{display:none!important}
+.item{background:#0A1931;border:1px solid #D4AF37AA;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
+.tag{display:inline-block;background:#D4AF37;color:#0A1931;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:999;border:1px solid #D4AF37;white-space:nowrap}
+.ok{color:#22c55e;font-weight:800}.err{color:#ff6b6b;font-weight:800}
+</style>
+</head>
+<body>
+<header><h1>OKOVERSE</h1><p>Task Center • Keys Deducted FIRST • No Free Tasks</p></header>
+<div class="wrap">
+<div class="card">
+<h2 style="margin:0">👤 Your Wallet</h2>
+<div id="walletBox" class="small">Loading...</div>
+<div class="row"><button class="btnDark" onclick="refreshAll()">Refresh 🔄</button><button class="btnGold" onclick="location.href='key-shop-test.html'">Buy Keys 🔑</button></div>
+<button class="btnDark" onclick="location.href='homepage-test.html'">Back To Homepage 🏠</button>
+</div>
+<div class="card" style="border:1px solid #22c55e">
+<h3 style="margin:0">💰 Live Task Prices — Set By CEO + GM (Admin)</h3>
+<p class="small">These prices come from Admin. If CEO changes price, this page changes instantly.</p>
+<div id="priceBox" class="small">Loading prices...</div>
+</div>
+<div class="card">
+<h3 style="margin:0">➕ Create A Task — Keys Deducted FIRST</h3>
+<p class="small">Choose task type → Fill details → Tap Create → Algorithm checks: Approved? Enough Keys? Trust OK? → Deducts Keys FIRST → Sends to Admin One for approval (FULLY MANUAL). If Admin rejects, Keys are REFUNDED.</p>
+<label class="small">Task Type *</label>
+<select id="taskType" onchange="updateTaskForm()">
+<option value="vacancy">💼 Post Vacancy / Job</option>
+<option value="sendErrand">🏃 Send Errand</option>
+<option value="viral">🔥 Create Viral Post</option>
+<option value="property">🏠 Post Property</option>
+<option value="private">✉️ Send Private Task</option>
+</select>
+<div id="taskCostInfo" class="small"></div>
+<label class="small">Title *</label>
+<input id="taskTitle" placeholder="e.g. Driver Needed in Ikeja / Buy me rice in Mile 12">
+<label class="small">Details *</label>
+<textarea id="taskDetails" placeholder="Describe task clearly: What, Where, When, How much pay?"></textarea>
+<label class="small">Location / LGA</label>
+<input id="taskLocation" placeholder="e.g. Ikeja, Lagos">
+<label class="small">Worker Pay In Keys (For Errand / Vacancy / Private Only — Locked In Escrow)</label>
+<input id="taskPay" type="number" value="0" placeholder="e.g. 10 = Worker gets 10 Keys when done">
+<button class="btnGold" onclick="createTask()">Create Task — Deduct Keys FIRST</button>
+<div id="createMsg" class="small"></div>
+</div>
+<div class="card">
+<h3 style="margin:0">📋 All Tasks — Live Marketplace</h3>
+<p class="small">ACTIVE = Approved by Admin One, you can Apply / Accept. PENDING = Waiting Admin One, cannot accept yet.</p>
+<div class="row"><button class="btnDark" onclick="filterTasks('ALL')">All</button><button class="btnDark" onclick="filterTasks('vacancy')">Jobs</button><button class="btnDark" onclick="filterTasks('sendErrand')">Errands</button></div>
+<div class="row"><button class="btnDark" onclick="filterTasks('viral')">Viral</button><button class="btnDark" onclick="filterTasks('property')">Property</button><button class="btnDark" onclick="filterTasks('private')">Private</button></div>
+<div id="taskList">Loading tasks...</div>
+</div>
+<div class="card">
+<h3 style="margin:0">📜 My Tasks + My History</h3>
+<div id="myTasksBox" class="small">No tasks yet.</div>
+</div>
+<div class="card">
+<h3 style="margin:0">⚠️ Dispute — If Cheated</h3>
+<p class="small">Open dispute costs <span id="disputeCostLabel"></span> Keys. Refunded if you win. Stops fake disputes.</p>
+<label class="small">Task ID To Dispute</label><input id="disputeTaskId" placeholder="e.g. TASK123456">
+<label class="small">Reason</label><input id="disputeReason" placeholder="What happened?">
+<button class="btnRed" onclick="openDispute()">Open Dispute — Deduct Keys FIRST</button>
+<div id="disputeMsg" class="small"></div>
+</div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script>
+function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000);}
+let DEFAULT_PRICES={vacancy:5,apply:1,sendErrand:3,acceptErrand:1,viral:4,property:6,boost:2,private:2,badge:3,dispute:1,fee:10};
+function getPrices(){return loadK('OKOVERSE_TASK_PRICES',DEFAULT_PRICES);}
+function getCurrentUser(){
+  let cur=loadK('OKOVERSE_CURRENT_USER',null);
+  if(!cur) return null;
+  let users=loadK('OKOVERSE_USERS',[]);
+  return users.find(u=>u.id===cur.id)||cur;
+}
+function saveUser(u){
+  let users=loadK('OKOVERSE_USERS',[]);
+  let idx=users.findIndex(x=>x.id===u.id);
+  if(idx>=0) users[idx]=u; else users.push(u);
+  saveK('OKOVERSE_USERS',users); saveK('OKOVERSE_CURRENT_USER',u);
+}
+// CORE ALGORITHM: Deduct Keys FIRST — Returns true if success, false if blocked
+function spendKeys(user, amount, reason){
+  if(!user) return {ok:false,msg:'Signup / Login first'};
+  if(user.status!=='approved') return {ok:false,msg:'⏳ Your account is '+user.status.toUpperCase()+'. Admin One must Approve you first (FULLY MANUAL).'};
+  let bal=user.balance||user.coin||0;
+  if(bal<amount) return {ok:false,msg:'❌ Not Enough Keys. You have '+bal+' Keys, need '+amount+' Keys. Buy Keys in Key Shop.'};
+  user.balance=bal-amount; user.coin=user.balance;
+  user.history=[`Spent ${amount} Keys — ${reason} — Balance now ${user.balance}`,...(user.history||[])].slice(0,100);
+  saveUser(user);
+  return {ok:true,msg:'Deducted '+amount+' Keys'};
+}
+function updateTaskForm(){
+  let p=getPrices();
+  let type=document.getElementById('taskType').value;
+  let cost={vacancy:p.vacancy,sendErrand:p.sendErrand,viral:p.viral,property:p.property,private:p.private}[type]||0;
+  let names={vacancy:'Post Vacancy / Job',sendErrand:'Send Errand',viral:'Create Viral Post',property:'Post Property',private:'Send Private Task'};
+  document.getElementById('taskCostInfo').innerHTML='You selected: <b>'+names[type]+'</b><br>Cost to create: <b>'+cost+' Keys</b> — Deducted FIRST before task goes to Admin.<br>'+(type==='sendErrand'||type==='vacancy'||type==='private'?'Plus Worker Pay (Escrow) you enter below — Locked until worker completes.':'No Escrow for this type.');
+  document.getElementById('disputeCostLabel').textContent=p.dispute+' Keys';
+}
+function createTask(){
+  let u=getCurrentUser();
+  if(!u) return document.getElementById('createMsg').innerHTML='<span class="err">Signup / Login first. Go to Signup page.</span>';
+  if(u.status!=='approved') return document.getElementById('createMsg').innerHTML='<span class="err">⏳ PENDING — Admin One must Approve you first.</span>';
+  if((u.trust||50)<40) return document.getElementById('createMsg').innerHTML='<span class="err">🔴 Trust Too Low ('+u.trust+'). Trust must be 40+ to create tasks. Complete tasks honestly to raise Trust.</span>';
+  let p=getPrices();
+  let type=document.getElementById('taskType').value;
+  let costMap={vacancy:p.vacancy,sendErrand:p.sendErrand,viral:p.viral,property:p.property,private:p.private};
+  let cost=costMap[type]||0;
+  let title=document.getElementById('taskTitle').value.trim();
+  let details=document.getElementById('taskDetails').value.trim();
+  let loc=document.getElementById('taskLocation').value.trim()||u.lga+', '+u.state;
+  let pay=parseInt(document.getElementById('taskPay').value)||0;
+  if(!title||!details) return document.getElementById('createMsg').innerHTML='<span class="err">Enter Title + Details</span>';
+  // STEP 1: Deduct COST FIRST
+  let r1=spendKeys(u,cost,'Create Task: '+type+' — '+title);
+  if(!r1.ok) return document.getElementById('createMsg').innerHTML='<span class="err">'+r1.msg+'</span>';
+  // STEP 2: Lock WORKER PAY in Escrow (if any) — Deduct again
+  let u2=getCurrentUser();
+  if(pay>0){
+    let r2=spendKeys(u2,pay,'Escrow Lock for Task: '+title+' — Worker will get '+pay+' Keys when completed');
+    if(!r2.ok){
+      // Refund cost if escrow fails
+      let uu=getCurrentUser(); uu.balance=(uu.balance||0)+cost; uu.coin=uu.balance; saveUser(uu);
+      return document.getElementById('createMsg').innerHTML='<span class="err">Escrow failed: '+r2.msg+' Cost of '+cost+' Keys refunded.</span>';
+    }
+  }
+  let task={id:'TASK'+Date.now().toString().slice(-6),type:type,typeLabel:{vacancy:'💼 Vacancy',sendErrand:'🏃 Errand',viral:'🔥 Viral',property:'🏠 Property',private:'✉️ Private'}[type],title:title,details:details,location:loc,ownerId:u.id,ownerName:u.name,ownerPhone:u.phone,costPaid:cost,escrow:pay,fee:pay?Math.round(pay*p.fee/100):0,status:'PENDING - Waiting Admin One Approval',acceptedBy:null,acceptedName:null,when:new Date().toLocaleString(),boosted:false,badged:false};
+  let tasks=loadK('OKOVERSE_TASKS',[]); tasks.push(task); saveK('OKOVERSE_TASKS',tasks);
+  document.getElementById('createMsg').innerHTML='<span class="ok">✅ Task Created! ID: '+task.id+'<br>Deducted: '+cost+' Keys (Cost) + '+pay+' Keys (Escrow Locked)<br>Status: PENDING — Admin One must Approve (FULLY MANUAL). If Admin rejects, ALL Keys refunded.</span>';
+  toast('Task Created ✅ — Keys Deducted FIRST'); refreshAll();
+}
+let currentFilter='ALL';
+function filterTasks(f){currentFilter=f; renderTasks();}
+function renderTasks(){
+  let tasks=loadK('OKOVERSE_TASKS',[]);
+  let u=getCurrentUser();
+  let shown=currentFilter==='ALL'?tasks:tasks.filter(t=>t.type===currentFilter);
+  document.getElementById('taskList').innerHTML=shown.length?shown.slice().reverse().map(t=>{
+    let isMine=u&&t.ownerId===u.id;
+    let canAct=t.status==='ACTIVE'&&!isMine;
+    let btns='';
+    if(canAct){
+      if(t.type==='vacancy') btns+='<button class="btnGold" onclick="applyJob(\''+t.id+'\')">Apply For This Job — Costs '+getPrices().apply+' Key</button>';
+      if(t.type==='sendErrand') btns+='<button class="btnGold" onclick="acceptErrand(\''+t.id+'\')">Accept Errand — Costs '+getPrices().acceptErrand+' Key — Earn '+t.escrow+' Keys</button>';
+      if(t.type==='property') btns+='<button class="btnDark" onclick="toast(\'Contact owner: '+t.ownerPhone+'\')">Contact Owner</button>';
+      if(t.type==='viral') btns+='<button class="btnDark" onclick="toast(\'Viral Post — Shared!\')">Share Viral Post 🔥</button>';
+    }
+    if(isMine&&t.status==='ACTIVE') btns+='<button class="btnGreen" onclick="completeTask(\''+t.id+'\')">Mark As Completed — Release Escrow To Worker</button>';
+    if(t.status==='ACTIVE') btns+='<div class="row"><button class="btnDark" onclick="boostTask(\''+t.id+'\')">Boost 24h — '+getPrices().boost+' Keys</button><button class="btnDark" onclick="badgeTask(\''+t.id+'\')">Verify Badge — '+getPrices().badge+' Keys</button></div>';
+    return '<div class="item"><b>'+t.typeLabel+' — '+t.title+'</b> <span class="tag">'+t.status+'</span><br>By: '+t.ownerName+' | Location: '+t.location+'<br>Details: '+t.details+'<br>Cost Paid: '+t.costPaid+' Keys | Escrow: '+t.escrow+' Keys | Worker Pay: '+t.escrow+' Keys<br>Accepted By: '+(t.acceptedName||'Nobody yet')+'<br>ID: '+t.id+' | When: '+t.when+'<br>'+(t.boosted?'⭐ BOOSTED | ':'')+(t.badged?'✅ VERIFIED BADGE | ':'')+btns+'</div>';
+  }).join(''):'<p class="small">No tasks yet. Create the first task above.</p>';
+  // My tasks
+  let mine=u?tasks.filter(t=>t.ownerId===u.id):[];
+  let accepted=u?tasks.filter(t=>t.acceptedBy===u.id):[];
+  document.getElementById('myTasksBox').innerHTML=(mine.length||accepted.length)?'My Posted Tasks:<br>'+mine.map(t=>t.title+' — '+t.status+' — Cost '+t.costPaid+' Keys — Escrow '+t.escrow+' Keys<br>').join('')+'<br>Tasks I Accepted:<br>'+accepted.map(t=>t.title+' — '+t.status+' — Will Earn '+t.escrow+' Keys<br>').join(''):'No tasks yet.';
+}
+function applyJob(taskId){
+  let u=getCurrentUser(); if(!u) return toast('Login first');
+  let p=getPrices();
+  let r=spendKeys(u,p.apply,'Apply For Job: '+taskId);
+  if(!r.ok) return toast(r.msg);
+  let tasks=loadK('OKOVERSE_TASKS',[]); let t=tasks.find(x=>x.id===taskId);
+  if(t){ t.applicants=t.applicants||[]; t.applicants.push({name:u.name,phone:u.phone,when:new Date().toLocaleString()}); saveK('OKOVERSE_TASKS',tasks); }
+  toast('Applied ✅ — '+p.apply+' Key Deducted'); refreshAll();
+}
+function acceptErrand(taskId){
+  let u=getCurrentUser(); if(!u) return toast('Login first');
+  if((u.trust||50)<40) return toast('🔴 Trust Too Low to accept errands. Need 40+.');
+  let p=getPrices();
+  let tasks=loadK('OKOVERSE_TASKS',[]); let t=tasks.find(x=>x.id===taskId);
+  if(!t) return toast('Task not found');
+  if(t.acceptedBy) return toast('Already accepted by '+t.acceptedName);
+  if(t.ownerId===u.id) return toast('You cannot accept your own errand');
+  let r=spendKeys(u,p.acceptErrand,'Accept Errand: '+t.title);
+  if(!r.ok) return toast(r.msg);
+  t.acceptedBy=u.id; t.acceptedName=u.name; t.status='IN PROGRESS - '+u.name+' is running errand'; saveK('OKOVERSE_TASKS',tasks);
+  toast('Errand Accepted ✅ — Earn '+t.escrow+' Keys when done'); refreshAll();
+}
+function completeTask(taskId){
+  let u=getCurrentUser();
+  let tasks=loadK('OKOVERSE_TASKS',[]); let t=tasks.find(x=>x.id===taskId);
+  if(!t) return toast('Task not found');
+  if(t.ownerId!==u.id) return toast('Only task owner can mark completed');
+  t.status='COMPLETED';
+  saveK('OKOVERSE_TASKS',tasks);
+  // Release Escrow to worker if any
+  if(t.acceptedBy&&t.escrow>0){
+    let users=loadK('OKOVERSE_USERS',[]); let w=users.find(x=>x.id===t.acceptedBy);
+    if(w){ let fee=Math.round(t.escrow*getPrices().fee/100); let net=t.escrow-fee; w.balance=(w.balance||0)+net; w.coin=w.balance; w.trust=Math.min(100,(w.trust||50)+5); w.history=[`Earned ${net} Keys — Completed Errand: ${t.title} — Fee ${fee} Keys to OKOVERSE`,...(w.history||[])].slice(0,100); saveK('OKOVERSE_USERS',users); toast('✅ Completed — '+net+' Keys released to '+w.name+' (Fee '+fee+' to OKOVERSE)'); }
+  } else {
+    toast('Task Completed ✅');
+  }
+  // Owner Trust +2
+  let users2=loadK('OKOVERSE_USERS',[]); let o=users2.find(x=>x.id===t.ownerId); if(o){o.trust=Math.min(100,(o.trust||50)+2); saveK('OKOVERSE_USERS',users2);}
+  refreshAll();
+}
+function boostTask(taskId){
+  let u=getCurrentUser(); if(!u) return toast('Login first');
+  let p=getPrices();
+  let r=spendKeys(u,p.boost,'Boost Task: '+taskId);
+  if(!r.ok) return toast(r.msg);
+  let tasks=loadK('OKOVERSE_TASKS',[]); let t=tasks.find(x=>x.id===taskId); if(t){t.boosted=true; saveK('OKOVERSE_TASKS',tasks);}
+  toast('Boosted ⭐ — '+p.boost+' Keys Deducted'); refreshAll();
+}
+function badgeTask(taskId){
+  let u=getCurrentUser(); if(!u) return toast('Login first');
+  let p=getPrices();
+  let r=spendKeys(u,p.badge,'Verify Badge for Task: '+taskId);
+  if(!r.ok) return toast(r.msg);
+  let tasks=loadK('OKOVERSE_TASKS',[]); let t=tasks.find(x=>x.id===taskId); if(t){t.badged=true; saveK('OKOVERSE_TASKS',tasks);}
+  toast('Verified Badge ✅ — '+p.badge+' Keys Deducted'); refreshAll();
+}
+function openDispute(){
+  let u=getCurrentUser(); if(!u) return toast('Login first');
+  let p=getPrices();
+  let tid=document.getElementById('disputeTaskId').value.trim();
+  let reason=document.getElementById('disputeReason').value.trim();
+  if(!tid||!reason) return document.getElementById('disputeMsg').innerHTML='<span class="err">Enter Task ID + Reason</span>';
+  let r=spendKeys(u,p.dispute,'Open Dispute for Task: '+tid+' — '+reason);
+  if(!r.ok) return document.getElementById('disputeMsg').innerHTML='<span class="err">'+r.msg+'</span>';
+  let tasks=loadK('OKOVERSE_TASKS',[]); let t=tasks.find(x=>x.id===tid);
+  if(t){ t.status='DISPUTED - '+reason; t.disputeBy=u.name; saveK('OKOVERSE_TASKS',tasks); }
+  document.getElementById('disputeMsg').innerHTML='<span class="ok">✅ Dispute Opened. '+p.dispute+' Key Deducted. Admin will review. Refunded if you win.</span>';
+  toast('Dispute Opened'); refreshAll();
+}
+function refreshAll(){
+  let u=getCurrentUser();
+  let p=getPrices();
+  document.getElementById('priceBox').innerHTML='Post Vacancy: <b>'+p.vacancy+' Keys</b> | Apply Job: <b>'+p.apply+' Key</b><br>Send Errand: <b>'+p.sendErrand+' Keys</b> | Accept Errand: <b>'+p.acceptErrand+' Key</b><br>Viral Post: <b>'+p.viral+' Keys</b> | Post Property: <b>'+p.property+' Keys</b><br>Boost: <b>'+p.boost+' Keys</b> | Private Task: <b>'+p.private+' Keys</b><br>Badge: <b>'+p.badge+' Keys</b> | Dispute: <b>'+p.dispute+' Key</b> | Fee: <b>'+p.fee+'%</b>';
+  if(!u){document.getElementById('walletBox').innerHTML='Not logged in. Go to Signup / Login first.';}
+  else document.getElementById('walletBox').innerHTML='Name: <b>'+u.name+'</b> | ID: '+u.id+'<br>Status: <b>'+u.status.toUpperCase()+'</b> | Trust: '+u.trust+'<br>Keys Balance: <b style="font-size:18px;color:#D4AF37">'+(u.balance||0)+' Keys</b><br>State: '+u.state+' | LGA: '+u.lga;
+  updateTaskForm(); renderTasks();
+}
+refreshAll();
+</script>
+</body>
+</html>
