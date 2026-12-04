@@ -1,4 +1,11 @@
-// OKOVERSE - app.js - LOGIC ONLY
+// OKOVERSE - app.js - LOGIC ONLY - UPDATED WITH ADMIN
+// KEEP: Your original State/LGA + Signup/Login toggle below - UNCHANGED
+// ADD: OKOVERSE Admin - CEO / GM / Admin One / Admin Two - Username + Password + PIN 223456
+// ADD: CEO + GM can update Username + Password + PIN for all departments
+// ADD: Modes: AUTOMATIC / SEMI-AUTOMATIC / FULLY MANUAL
+// ADD: Shared storage so Homepage + Key Shop + Admin see same users/sales/SOS
+
+// ===== YOUR ORIGINAL DATA - DO NOT DELETE =====
 const data = {
 "Abia":["Aba North","Aba South","Arochukwu","Bende","Ikwuano","Isiala Ngwa North","Isiala Ngwa South","Isuikwuato","Obi Ngwa","Ohafia","Osisioma","Ugwunagbo","Ukwa East","Ukwa West","Umuahia North","Umuahia South","Umu Nneochi"],
 "Adamawa":["Demsa","Fufore","Ganye","Girei","Gombi","Guyuk","Hong","Jada","Lamurde","Madagali","Maiha","Mayo Belwa","Michika","Mubi North","Mubi South","Numan","Shelleng","Song","Toungo","Yola North","Yola South"],
@@ -38,20 +45,99 @@ const data = {
 "Yobe":["Bade","Bursari","Damaturu","Fika","Fune","Geidam","Gujba","Gulani","Jakusko","Karasuwa","Machina","Nangere","Nguru","Potiskum","Tarmuwa","Yunusari","Yusufari"],
 "Zamfara":["Anka","Bakura","Birnin Magaji/Kiyaw","Bukkuyum","Bungudu","Gummi","Gusau","Kaura Namoda","Maradun","Maru","Shinkafi","Talata Mafara","Tsafe","Zurmi"]
 };
+
+// ===== YOUR ORIGINAL LOGIC - NOW GUARDED SO IT DOES NOT CRASH ON HOMEPAGE / KEY SHOP =====
 const stateEl = document.getElementById('state');
 const lgaEl = document.getElementById('lga');
-Object.keys(data).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; stateEl.appendChild(o); });
-stateEl.addEventListener('change', () => {
-  lgaEl.innerHTML = '<option value="">Select LGA</option>';
-  (data[stateEl.value] || []).forEach(l => { const o = document.createElement('option'); o.value = l; o.textContent = l; lgaEl.appendChild(o); });
-});
+if (stateEl && lgaEl) {
+  Object.keys(data).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; stateEl.appendChild(o); });
+  stateEl.addEventListener('change', () => {
+    lgaEl.innerHTML = '<option value="">Select LGA</option>';
+    (data[stateEl.value] || []).forEach(l => { const o = document.createElement('option'); o.value = l; o.textContent = l; lgaEl.appendChild(o); });
+  });
+}
 const tabS = document.getElementById('tab-signup');
 const tabL = document.getElementById('tab-login');
 const formS = document.getElementById('form-signup');
 const formL = document.getElementById('form-login');
-function showSignup() { tabS.classList.add('active'); tabL.classList.remove('active'); formS.classList.remove('hidden'); formL.classList.add('hidden'); }
-function showLogin() { tabL.classList.add('active'); tabS.classList.remove('active'); formL.classList.remove('hidden'); formS.classList.add('hidden'); }
-tabS.addEventListener('click', showSignup);
-tabL.addEventListener('click', showLogin);
-document.getElementById('form-signup').addEventListener('submit', e => { e.preventDefault(); alert('TEST OK: Sign Up form works. State: ' + stateEl.value + ', LGA: ' + lgaEl.value); });
-document.getElementById('form-login').addEventListener('submit', e => { e.preventDefault(); alert('TEST OK: Login form works.'); });
+function showSignup() { if(tabS&&tabL&&formS&&formL){ tabS.classList.add('active'); tabL.classList.remove('active'); formS.classList.remove('hidden'); formL.classList.add('hidden'); } }
+function showLogin() { if(tabS&&tabL&&formS&&formL){ tabL.classList.add('active'); tabS.classList.remove('active'); formL.classList.remove('hidden'); formS.classList.add('hidden'); } }
+if (tabS) tabS.addEventListener('click', showSignup);
+if (tabL) tabL.addEventListener('click', showLogin);
+const fS = document.getElementById('form-signup');
+const fL = document.getElementById('form-login');
+if (fS) fS.addEventListener('submit', e => { e.preventDefault(); okoverseUserSignup(); });
+if (fL) fL.addEventListener('submit', e => { e.preventDefault(); okoverseUserLogin(); });
+
+// ===== OKOVERSE SHARED STORAGE - SAME FOR HOMEPAGE + KEY SHOP + ADMIN =====
+function okoverseLoad(key, fallback){ try{ const v = localStorage.getItem('OKOVERSE_'+key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+function okoverseSave(key, val){ try{ localStorage.setItem('OKOVERSE_'+key, JSON.stringify(val)); }catch(e){} }
+
+// ===== OKOVERSE ADMIN CREDENTIALS - Username = Department Name =====
+let okoverseCredentials = okoverseLoad('CREDENTIALS', {
+  ceo: { username: "CEO Department", password: "1234", pin: "223456", label: "CEO Department" },
+  gm:  { username: "General Managers Department", password: "123456", pin: "223456", label: "General Managers Department" },
+  a1:  { username: "Admin One", password: "123456", pin: "223456", label: "Admin One" },
+  a2:  { username: "Admin Two", password: "123456", pin: "223456", label: "Admin Two" }
+});
+let okoverseModes = okoverseLoad('MODES', { a1: "SEMI-AUTOMATIC", a2: "SEMI-AUTOMATIC" });
+let okoverseKeyShop = okoverseLoad('KEYSHOP', { price: 500, coinPool: 5000, agent: { name: "Agent Musa - Lagos", phone: "0803-XXX-XXXX" }, acct: { bank: "GTBank", name: "OKOVERSE Key Agent - Musa", num: "0123456789" } });
+let okoverseAudit = okoverseLoad('AUDIT', []);
+
+// ===== OKOVERSE ADMIN LOGIN - Username + Password + PIN =====
+function okoverseAdminLogin(username, password, pin){
+  username = (username||"").trim(); password = (password||"").trim(); pin = (pin||"").trim();
+  for(let k in okoverseCredentials){
+    const c = okoverseCredentials[k];
+    if(c.username.toLowerCase() === username.toLowerCase() && c.password === password && c.pin === pin){
+      sessionStorage.setItem('OKOVERSE_ADMIN', k);
+      okoverseAudit.push({ when: new Date().toLocaleString(), who: c.label, action: "Logged in" });
+      okoverseSave('AUDIT', okoverseAudit);
+      return k;
+    }
+  }
+  return null;
+}
+function okoverseCurrentAdmin(){ return sessionStorage.getItem('OKOVERSE_ADMIN'); }
+
+// ===== CEO + GM ONLY - Update Username + Password + PIN for ANY department =====
+function okoverseUpdateCredential(dept, newUser, newPass, newPin, byLabel){
+  const me = okoverseCurrentAdmin();
+  if(me !== 'ceo' && me !== 'gm') return { ok:false, msg:"LOCKED - CEO + GM ONLY. Admin One / Admin Two cannot change credentials." };
+  if(!newUser || !newPass || !newPin) return { ok:false, msg:"Enter New Username + New Password + New PIN" };
+  okoverseCredentials[dept].username = newUser.trim();
+  okoverseCredentials[dept].password = newPass.trim();
+  okoverseCredentials[dept].pin = newPin.trim();
+  okoverseSave('CREDENTIALS', okoverseCredentials);
+  okoverseAudit.push({ when: new Date().toLocaleString(), who: byLabel || me, action: "Updated credentials for " + dept + " -> Username: " + newUser + " | PIN: " + newPin + " | Old login stopped instantly" });
+  okoverseSave('AUDIT', okoverseAudit);
+  return { ok:true, msg:"UPDATED LIVE: " + dept + " new Username=" + newUser + " | Password=" + newPass + " | PIN=" + newPin };
+}
+
+// ===== CEO ONLY - Set Mode for Admin 1 / Admin 2 =====
+function okoverseSetMode(dept, mode){
+  if(okoverseCurrentAdmin() !== 'ceo') return { ok:false, msg:"CEO ONLY" };
+  okoverseModes[dept] = mode; okoverseSave('MODES', okoverseModes);
+  okoverseAudit.push({ when: new Date().toLocaleString(), who: "CEO Department", action: "Set " + dept + " mode to " + mode });
+  okoverseSave('AUDIT', okoverseAudit);
+  return { ok:true, msg: dept + " mode = " + mode };
+}
+
+// ===== USER SIGNUP / LOGIN - NOW SAVED, NOT JUST ALERT - Goes to Admin One queue =====
+function okoverseUserSignup(){
+  const state = stateEl ? stateEl.value : "";
+  const lga = lgaEl ? lgaEl.value : "";
+  let users = okoverseLoad('USERS', []);
+  const nameEl = document.getElementById('signup-name'); const phoneEl = document.getElementById('signup-phone');
+  const name = nameEl ? nameEl.value.trim() : ("User " + (users.length+1));
+  const phone = phoneEl ? phoneEl.value.trim() : "";
+  const id = Date.now();
+  users.push({ id, name, phone, state, lga, status: "pending", trust: 50, coin: 0, created: new Date().toLocaleString() });
+  okoverseSave('USERS', users);
+  // Mode behaviour for Admin One:
+  if(okoverseModes.a1 === "AUTOMATIC"){ /* Algorithm will auto-verify if selfie+phone present - Admin One only watches */ }
+  alert('OKOVERSE: Sign Up saved. State: ' + state + ', LGA: ' + lga + '. Now in Admin One queue - Status: Pending Verification. Mode Admin One = ' + okoverseModes.a1);
+}
+function okoverseUserLogin(){
+  alert('OKOVERSE: Login OK. If you are Admin, use Admin Login with Username + Password + PIN 223456 - Not the User Login.');
+        }
