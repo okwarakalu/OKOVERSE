@@ -26,6 +26,7 @@ body.light .dash button{background:#0A1931;color:#fff}
 <body>
 <header><button class="menuBtn" onclick="openD()">☰</button><div class="logo">O</div><div class="hTitle"><b>OKOVERSE</b><br><small>My Profile</small></div></header>
 <div id="drawer" class="drawer hidden"><div style="display:flex;gap:10px;align-items:center"><div class="logo">O</div><div><b>OKOVERSE</b><br><small>Folder Menu</small></div><button onclick="closeD()" style="margin-left:auto;background:none;border:none;color:var(--text);font-size:20px">✕</button></div>
+<button class="dItem" onclick="openKeyShop();closeD()">🔑 Key Shop — Buy Keys</button>
 <button class="dItem" onclick="openM('History','<p>✅ Plumber - ₦25,000</p><p>✅ Pick Up - ₦3,500</p>');closeD()">📜 History</button>
 <button class="dItem" onclick="openM('Report - Customer Care','<p>Email: support@okoverse.com</p><p>Telegram: @OKOVERSE_support</p>');closeD()">🚨 Report - Customer Care</button>
 <button class="dItem" onclick="toggleTheme();closeD()">☀️ Dark / Bright</button>
@@ -44,7 +45,7 @@ body.light .dash button{background:#0A1931;color:#fff}
 <button onclick="openM('Post Vacancy','<input placeholder=\'Vacancy Title\'><button class=act>Post Vacancy</button>')">💼 Post Vacancy</button>
 <button onclick="openM('Post Product','<input placeholder=\'Product Name\'><button class=act>Post Product</button>')">🛍️ Post Product</button>
 <button onclick="openM('Sell Property','<input placeholder=\'Property Title\'><button class=act>Sell Property</button>')">🏠 Sell Property</button>
-<button onclick="toast('Key Shop - ignored for now')">🗝️ Key Shop</button>
+<button onclick="openKeyShop()">🗝️ Key Shop</button>
 <button onclick="openKeyBag()">🎒 My Key Bag</button>
 <button onclick="openM('Share Keys','<input placeholder=\'Wallet ID e.g. OKO-123456\'><input placeholder=5><button class=act>Send Keys</button>')">✉️ Share Keys</button>
 <button onclick="openM('Watch Me','<p>People watching you will appear here.</p>')">👁️ Watch Me</button>
@@ -61,6 +62,7 @@ body.light .dash button{background:#0A1931;color:#fff}
 let ADMIN={CHAT_COST:5,VIEW_PROFILE_COST:3,RENT_1DAY:10,RENT_7DAYS:50,RENT_30DAYS:120,RENT_CUSTOM_PER_DAY:10};
 let MY_KEYS=15;let MY_NAME='Yusuf Musa';let MY_FIRST='Yusuf';let MY_MIDDLE='Musa';let MY_GENDER='Male';let MY_RENTED='';
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500)}
+function openKeyShop(){window.location.href='key-shop-test.html?from='+encodeURIComponent('profile-v7.html');}
 function openM(t,h){document.getElementById('mt').textContent=t;document.getElementById('mb').innerHTML=h;document.getElementById('m').classList.remove('hidden')}
 function closeM(){document.getElementById('m').classList.add('hidden')}
 function openD(){document.getElementById('drawer').classList.remove('hidden');document.getElementById('bg').classList.remove('hidden')}
