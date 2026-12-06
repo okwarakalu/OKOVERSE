@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE — Create Account — Preview Test</title>
+<style>
+:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--yellow:#FACC15;--border:#1E293B;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.35), transparent)}
+body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.15), transparent)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);background-image:var(--glow);background-repeat:no-repeat}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--green)}
+.mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px}
+.badge{display:inline-block;background:var(--green);color:#000;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px}
+label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px;color:var(--muted)}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:14px 0 8px;cursor:pointer}
+.btn-green{background:var(--green);color:#000}.btn-dark{background:#0F172A;color:#fff;border:1px solid var(--border)}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.test{background:var(--yellow);color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
+.msg{padding:12px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none;margin-top:10px}
+.msg.ok{background:#DCFCE7;color:#166534;display:block}.msg.err{background:#FEE2E2;color:#991B1B;display:block}
+</style></head><body>
+<div class="test">⚠️ PREVIEW TEST — TASK 2 — NOT MAIN index.html</div>
+<div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
+<div class="wrap">
+<div class="card"><span class="badge">✓ STEP 1 — CREATE ACCOUNT</span><h1 style="font-size:24px;margin:12px 0">Verify Me — Join OKOVERSE</h1><p style="color:var(--muted);font-size:14px;margin:0">One account for Jobs, Property & Keys. Your data is saved in OKOVERSE_USERS backend.</p>
+<label>Full Name *</label><input id="fName" placeholder="e.g. Adaeze Okafor" autocomplete="name">
+<label>Phone Number *</label><input id="fPhone" placeholder="e.g. 0803 123 4567" inputmode="tel">
+<label>Email (optional)</label><input id="fEmail" placeholder="e.g. you@email.com" inputmode="email">
+<label>I Am *</label><select id="fRole"><option value="Job Seeker">Job Seeker</option><option value="Employer">Employer</option><option value="Property Owner">Property Owner</option><option value="Buyer / Renter">Buyer / Renter</option></select>
+<label>Password *</label><input id="fPass" type="password" placeholder="Create password (min 4 chars)">
+<label>Confirm Password *</label><input id="fPass2" type="password" placeholder="Repeat password">
+<div id="msg" class="msg"></div>
+<button class="btn btn-green" onclick="doSignup()">CREATE ACCOUNT — VERIFY ME</button>
+<button class="btn btn-dark" onclick="go('preview-login.html')">Already have account? LOGIN</button>
+<button class="btn btn-dark" onclick="go('preview-home.html')">← Back to Homepage</button>
+<div class="small">Users in backend: <b id="countUsers">0</b> • Backend: <span id="backendStatus">Checking...</span></div>
+<div class="small">OKOVERSE © 2026 • Trust First • Task 2 — Signup</div>
+</div></div><script>
+function initBackend(){
+  const keys=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT'];
+  keys.forEach(k=>{ if(!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([])); });
+  if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
+  document.getElementById('countUsers').innerText = JSON.parse(localStorage.getItem('OKOVERSE_USERS')).length;
+  document.getElementById('backendStatus').innerText = 'CONNECTED ✓';
+  let m = localStorage.getItem('OKOVERSE_MODE');
+  if(m==='light'){ document.body.classList.add('light'); document.getElementById('modeBtn').innerText='🌙 Dark'; }
+  logAudit('SYSTEM','Preview Signup opened');
+}
+function toggleMode(){
+  let isLight = document.body.classList.toggle('light');
+  localStorage.setItem('OKOVERSE_MODE', isLight?'light':'dark');
+  document.getElementById('modeBtn').innerText = isLight?'🌙 Dark':'☀️ Bright';
+}
+function showMsg(text,ok){ let el=document.getElementById('msg'); el.innerText=text; el.className='msg '+(ok?'ok':'err'); }
+function doSignup(){
+  let name=document.getElementById('fName').value.trim();
+  let phone=document.getElementById('fPhone').value.trim();
+  let email=document.getElementById('fEmail').value.trim();
+  let role=document.getElementById('fRole').value;
+  let p1=document.getElementById('fPass').value;
+  let p2=document.getElementById('fPass2').value;
+  if(!name){ showMsg('❌ Please enter your Full Name',false); return; }
+  if(!phone){ showMsg('❌ Please enter your Phone Number',false); return; }
+  if(p1.length<4){ showMsg('❌ Password must be at least 4 characters',false); return; }
+  if(p1!==p2){ showMsg('❌ Passwords do not match',false); return; }
+  let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+  if(users.find(u=>u.phone===phone)){ showMsg('❌ This phone already has an account. Tap LOGIN.',false); return; }
+  let user={id:'U'+Date.now(), name, phone, email, role, password:p1, verified:false, created:new Date().toLocaleString()};
+  users.push(user); localStorage.setItem('OKOVERSE_USERS', JSON.stringify(users));
+  document.getElementById('countUsers').innerText=users.length;
+  logAudit('SIGNUP','New user: '+name+' ('+role+') - '+phone);
+  showMsg('✅ ACCOUNT CREATED! '+name+' — Users now: '+users.length+'. Tap LOGIN to continue.',true);
+  document.getElementById('fPass').value=''; document.getElementById('fPass2').value='';
+}
+function go(page){ logAudit('NAV','Clicked → '+page); if(page==='preview-login.html'){ alert('TEST TASK 2: LOGIN page is Task 3, not built yet. Your account IS saved in backend.'); } else { location.href=page; } }
+function logAudit(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
+initBackend();
+</script></body></html>
