@@ -6,17 +6,16 @@
 body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);padding-bottom:90px}
 .top{position:sticky;top:0;background:var(--bg);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-.logo{font-weight:900;font-size:28px;letter-spacing:.5px}.logo span{color:var(--green)}
+.logo{font-weight:900;font-size:28px}.logo span{color:var(--green)}
 .mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
 .wrap{max-width:520px;margin:auto;padding:0 16px}
 .search{width:100%;padding:14px 14px 14px 44px;border-radius:999px;border:1px solid #2A3A5E;background:#1A2542;color:var(--text);font-size:15px;outline:none}
 .searchWrap{position:relative;margin:6px 0 14px}.searchWrap span{position:absolute;left:16px;top:13px;font-size:20px}
 .live{color:var(--blue);font-size:14px;font-weight:700}
-.card{background:var(--card2);border:1px solid #22304F;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start;position:relative}
-.card .icon{font-size:32px}
-.card b{font-size:16px}.card small{color:var(--muted);font-size:13px;line-height:1.4}
+.card{background:var(--card2);border:1px solid #22304F;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+.card .icon{font-size:32px}.card b{font-size:16px}.card small{color:var(--muted);font-size:13px}
 .badge{margin-left:auto;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:#38BDF8;color:#000;white-space:nowrap}
-.badge.ver{background:#38BDF8}.badge.pend{background:#475569;color:#fff}.badge.live{background:#7F1D1D;color:#FCA5A5}.badge.await{background:#fff;color:#000;margin-top:6px}
+.badge.ver{background:#38BDF8}.badge.pend{background:#475569;color:#fff}.badge.live{background:#7F1D1D;color:#FCA5A5}.badge.await{background:#fff;color:#000}
 .section{margin:22px 0 6px}.section h2{margin:0;font-size:22px}.section p{margin:4px 0;color:var(--muted);font-size:14px}
 .chioma{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:12px;align-items:center}
 .chioma img{width:56px;height:56px;border-radius:50%;object-fit:cover}
@@ -27,20 +26,23 @@ body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#6474
 .tabbar button{background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}.tabbar button.on{color:var(--blue)}
 .folder{font-size:26px;cursor:pointer}
 .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100}
-.drawerBox{background:var(--card);width:85%;max-width:340px;height:100%;padding:16px}
-.drawerBox .btn{width:100%;text-align:left;padding:13px;margin:6px 0}
+.drawerBox{background:#fff;width:85%;max-width:340px;height:100%;padding:16px;color:#0F172A;overflow:auto}
+.drawerBox .btn{width:100%;text-align:left;padding:13px;margin:6px 0;background:#fff;border:1px solid #E2E8F0;color:#0F172A}
 .ziro{background:var(--card);border-radius:16px;padding:12px;margin:10px 0}
 .small{font-size:12px;color:var(--muted);text-align:center}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 18px;border-radius:99px;z-index:200;display:none;font-size:14px;font-weight:700;max-width:90%;text-align:center}
 </style></head><body>
-<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2>📁 Menu</h2><p style="color:var(--muted);font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 8px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="go('search.html')">🔍 Search</button><button class="btn" onclick="go('preview-final.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
-<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="folder" onclick="openFolder()">☰📁</div><div class="logo">OKO<span>VERSE</span></div></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
+<div class="toast" id="toast"></div>
+<!-- MENU — SINGLE LIST, NO DUPLICATES -->
+<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2 style="margin:0">📁 Menu</h2><p style="color:#64748B;font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 4px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="doSearch()">🔍 Search</button><button class="btn" onclick="closeFolder();go('preview-final.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B;border-color:#FECACA" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
+<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="folder" onclick="openFolder()">☰📁</div><div class="logo">OKO<span>VERSE</span></div></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Dark</button></div>
 <div class="wrap">
-<div class="searchWrap"><span>🔍</span><input class="search" id="homeSearch" placeholder="Search jobs, properties, errands, keys, SOS..." onkeydown="if(event.key==='Enter') goSearch()"></div>
+<div class="searchWrap"><span>🔍</span><input class="search" id="homeSearch" placeholder="Search jobs, properties, errands, keys, SOS..." oninput="filterFeed()" onkeydown="if(event.key==='Enter') filterFeed()"></div>
 <div class="live">🟢 Live • Updating task posts</div>
 <div class="section" style="display:flex;justify-content:space-between;align-items:center"><h2>Task Posts</h2><span class="live" onclick="renderLive()" style="cursor:pointer">Live ↻</span></div>
 <div id="liveFeed"></div>
 <div class="section"><h2>CHIOMA</h2><p>Recommended for you</p></div>
-<div class="chioma"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200" onerror="this.style.display='none'"><div style="flex:1"><b>CHIOMA</b><br><small>Errand • Deliver documents to Ikeja Courthouse<br>₦3,500 • Available now • 15min away</small></div><button class="btn" onclick="go('search.html')">Send Request</button></div>
+<div class="chioma"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200" onerror="this.style.display='none'"><div style="flex:1"><b>CHIOMA</b><br><small>Errand • Deliver documents to Ikeja Courthouse<br>₦3,500 • Available now • 15min away</small></div><button class="btn" onclick="showToast('Request sent to CHIOMA ✅')">Send Request</button></div>
 <div class="section"><h2>ZIRO — Picked For You</h2><p>Personalized suggestions</p></div>
 <div class="ziro"><span style="font-size:22px">⭐</span> <b>ZIRO recommends: Night Security Guard</b><br><small style="color:var(--muted)">Victoria Island • ₦180k/month • Matches your profile</small></div>
 <div class="section"><h2>Merit Wall</h2><p>Top contributors this week</p></div>
@@ -49,14 +51,19 @@ body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#6474
 </div>
 <div class="tabbar"><button class="on" onclick="go('preview-final.html')">🏠<br>Home</button><button onclick="go('profile.html')">👤<br>Profile</button></div><script>
 function init(){
-  const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND'];
+  // FIX NaN: NEVER init KEYBAL as [] — it must be a number string
+  const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND','OKOVERSE_PRODUCTS','OKOVERSE_SKILLS','OKOVERSE_CV'];
   ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')});
+  // FIX: If KEYBAL is [] or NaN, reset to 11
+  let bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');
+  if(isNaN(bal)) { bal=11; localStorage.setItem('OKOVERSE_KEYBAL','11'); }
   if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
-  if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').innerText='🌙 Dark'}
+  if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');}
   let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
   if(s){ document.getElementById('drawerUser').innerText=s.name+' • '+s.phone; }
-  renderLive(); renderMerit(); log('SYSTEM','Home opened - Final Retained Design');
-  setInterval(renderLive, 5000); setInterval(renderMerit, 10000);
+  else { let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]'); if(users.length){ let u=users[users.length-1]; document.getElementById('drawerUser').innerText=(u.fullName||'Uchenna Kalu')+' • '+(u.contact||'0814594929'); } }
+  renderLive(); renderMerit(); log('SYSTEM','Home opened');
+  setInterval(renderLive, 5000);
 }
 function renderLive(){
   let all=[];
@@ -73,6 +80,14 @@ function renderLive(){
   all=all.reverse().slice(0,10);
   el.innerHTML=all.map(a=>'<div class="card"><div class="icon">'+a.icon+'</div><div style="flex:1"><b>'+a.cat+'</b><br><b>'+a.title+'</b><br><small>'+a.info+'</small></div><div style="text-align:right"><span class="badge '+a.cls+'">'+a.badge+'</span>'+(a.extra?'<br><span class="badge await">'+a.extra+'</span>':'')+'</div></div>').join('');
 }
+function filterFeed(){
+  let q=(document.getElementById('homeSearch').value||'').toLowerCase();
+  if(!q){ renderLive(); return; }
+  let cards=document.querySelectorAll('#liveFeed .card');
+  cards.forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none'; });
+}
+// FIX SEARCH: No more search.html 404 — Search stays on Home, filters Task Posts
+function doSearch(){ closeFolder(); document.getElementById('homeSearch').focus(); document.getElementById('homeSearch').scrollIntoView({behavior:'smooth'}); showToast('Type to search Task Posts 🔍'); }
 function renderMerit(){
   let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
   let el=document.getElementById('meritList');
@@ -82,13 +97,14 @@ function renderMerit(){
 function openFolder(){ document.getElementById('drawer').style.display='block'; log('NAV','Folder opened'); }
 function closeFolder(){ document.getElementById('drawer').style.display='none'; }
 function toggleContact(){ let b=document.getElementById('contactBox'); b.style.display=b.style.display==='none'?'block':'none'; }
-function contactEmail(){ document.getElementById('contactInfo').innerText='📧 Email: support@okoverse.com'; window.location.href='mailto:support@okoverse.com'; log('CONTACT','Email clicked'); }
-function contactGoogle(){ document.getElementById('contactInfo').innerText='💬 Google Chat: OKOVERSE Support'; window.open('https://chat.google.com','_blank'); log('CONTACT','Google Chat clicked'); }
-function contactTelegram(){ document.getElementById('contactInfo').innerText='✈️ Telegram: @OKOVERSE'; window.open('https://t.me/OKOVERSE','_blank'); log('CONTACT','Telegram clicked'); }
+// FIX CONTACT: Do NOT use window.location / window.open — it causes black screen. Just show + copy, stay in app.
+function contactEmail(){ document.getElementById('contactInfo').innerText='📧 Email: support@okoverse.com — Copied! Paste in your mail app.'; try{navigator.clipboard.writeText('support@okoverse.com');}catch(e){} showToast('Email copied: support@okoverse.com 📧'); log('CONTACT','Email copied'); }
+function contactGoogle(){ document.getElementById('contactInfo').innerText='💬 Google Chat: OKOVERSE Support — Search OKOVERSE in Google Chat.'; showToast('Google Chat: Search OKOVERSE 💬'); log('CONTACT','Google Chat'); }
+function contactTelegram(){ document.getElementById('contactInfo').innerText='✈️ Telegram: @OKOVERSE — Copied! Paste in Telegram.'; try{navigator.clipboard.writeText('@OKOVERSE');}catch(e){} showToast('Telegram copied: @OKOVERSE ✈️'); log('CONTACT','Telegram copied'); }
 function doLogout(){ if(confirm('Log out of OKOVERSE?')){ localStorage.removeItem('OKOVERSE_SESSION'); log('LOGOUT','User logged out'); location.href='preview-login.html'; } }
-function goSearch(){ let q=document.getElementById('homeSearch').value; localStorage.setItem('OKOVERSE_SEARCH_Q', q); location.href='search.html'; }
-function toggleMode(){ let l=document.body.classList.toggle('light'); localStorage.setItem('OKOVERSE_MODE',l?'light':'dark'); document.getElementById('modeBtn').innerText=l?'🌙 Dark':'☀️ Bright'; }
+function toggleMode(){ let l=document.body.classList.toggle('light'); localStorage.setItem('OKOVERSE_MODE',l?'light':'dark'); }
 function go(p){ log('NAV','Home → '+p); location.href=p; }
-function log(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
+function showToast(msg){ let t=document.getElementById('toast'); t.innerText=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+function log(who,what){ try{ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }catch(e){} }
 init();
 </script></body></html>
