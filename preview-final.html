@@ -1,92 +1,91 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE — All In One — Final Merge Test</title>
+<title>OKOVERSE — Home</title>
 <style>
-:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--yellow:#FACC15;--red:#EF4444;--border:#1E293B}
+:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--blue:#38BDF8;--border:#1E293B}
 body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text)}
-.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
-.logo{font-weight:900;font-size:22px}.logo span{color:var(--green)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);padding-bottom:90px}
+.top{position:sticky;top:0;background:var(--bg);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.logo{font-weight:900;font-size:26px;letter-spacing:.5px}.logo span{color:var(--green)}
 .mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
-.wrap{max-width:560px;margin:auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:12px}
-.badge{display:inline-block;background:var(--green);color:#000;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;margin-right:6px}
-.badge-red{background:var(--red);color:#fff}
-label{font-size:13px;font-weight:700;display:block;margin:10px 0 6px;color:var(--muted)}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:15px;outline:none}
-.btn{width:100%;padding:12px;border:0;border-radius:12px;font-weight:800;font-size:15px;margin:8px 0;cursor:pointer}
-.btn-green{background:var(--green);color:#000}.btn-red{background:var(--red);color:#fff}.btn-dark{background:#0F172A;color:#fff;border:1px solid var(--border)}
-.item{border:1px solid var(--border);background:var(--card2);border-radius:14px;padding:12px;margin:8px 0}
-.item b{font-size:15px}.item p{margin:5px 0;color:var(--muted);font-size:13px}
-.msg{padding:10px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none;margin-top:8px}
-.msg.ok{background:#DCFCE7;color:#166534;display:block}
-.test{background:var(--yellow);color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.tab{white-space:nowrap;padding:10px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}.tab.active{background:var(--green);color:#000}
-.sec{display:none}.sec.active{display:block}
+.wrap{max-width:520px;margin:auto;padding:0 16px}
+.search{width:100%;padding:14px 14px 14px 44px;border-radius:999px;border:1px solid #2A3A5E;background:#1A2542;color:var(--text);font-size:15px;outline:none}
+.searchWrap{position:relative;margin:6px 0 14px}.searchWrap span{position:absolute;left:16px;top:13px;font-size:20px}
+.live{color:var(--blue);font-size:14px;font-weight:700}
+.card{background:var(--card2);border:1px solid #22304F;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+.card .icon{font-size:32px}
+.card b{font-size:16px}.card small{color:var(--muted);font-size:13px}
+.badge{margin-left:auto;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:#38BDF8;color:#000;white-space:nowrap}
+.badge.ver{background:#38BDF8}.badge.pend{background:#475569;color:#fff}.badge.live{background:#7F1D1D;color:#FCA5A5}
+.section{margin:22px 0 6px}.section h2{margin:0;font-size:22px}.section p{margin:4px 0;color:var(--muted);font-size:14px}
+.chioma{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:12px;align-items:center}
+.chioma img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;cursor:pointer;white-space:nowrap}
+.merit{display:flex;gap:10px;overflow-x:auto}.merit div{min-width:150px;background:var(--card);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.merit img{width:36px;height:36px;border-radius:50%}
 .small{font-size:12px;color:var(--muted);text-align:center}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:#111A2E;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0 18px;z-index:20;border-radius:24px 24px 0 0}
+.tabbar button{background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}.tabbar button.on{color:var(--blue)}
+.folder{font-size:26px;cursor:pointer}
+.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100}
+.drawerBox{background:var(--card);width:85%;max-width:340px;height:100%;padding:16px}
+.drawerBox .btn{width:100%;text-align:left;padding:13px;margin:6px 0}
 </style></head><body>
-<div class="test">⚠️ FINAL MERGE TEST — TASK 10 — NOT MAIN index.html YET</div>
-<div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
+<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2>📁 Menu</h2><p style="color:var(--muted);font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 8px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="go('search.html')">🔍 Search</button><button class="btn" onclick="go('preview-final.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
+<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="folder" onclick="openFolder()">☰📁</div><div class="logo">OKO<span>VERSE</span></div></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
 <div class="wrap">
-<div class="card"><h1 style="font-size:22px;margin:0">Welcome, <span id="userName">Guest</span> 👋</h1><p style="color:var(--muted);font-size:13px">One page — all tasks — same backend.</p>
-<div style="margin-top:10px"><span class="badge">💼 Jobs <span id="cJobs">0</span></span><span class="badge">🏠 Property <span id="cProp">0</span></span><span class="badge">🛵 Errand <span id="cErr">0</span></span><span class="badge">🔑 Keys <span id="cKeys">0</span></span><span class="badge badge-red">🚨 SOS <span id="cSos">0</span></span></div></div>
-<div class="tabs"><button class="tab active" onclick="show('jobs',this)">💼 POST JOB</button><button class="tab" onclick="show('prop',this)">🏠 SELL PROPERTY</button><button class="tab" onclick="show('err',this)">🛵 SEND ERRAND</button><button class="tab" onclick="show('keys',this)">🔑 KEY SHOP</button><button class="tab" onclick="show('sos',this)">🚨 SOS</button></div>
-<div id="sec-jobs" class="sec active"><div class="card"><h2 style="margin:0;font-size:17px">💼 Post a Job</h2>
-<label>Job Title *</label><input id="jTitle" placeholder="e.g. Driver needed in Abuja">
-<label>Location *</label><input id="jLoc" placeholder="e.g. Abuja, Wuse 2">
-<label>Pay (₦) *</label><input id="jPay" placeholder="e.g. 80000" inputmode="numeric">
-<label>Type *</label><select id="jType"><option>Full-time</option><option>Part-time</option><option>Daily</option><option>Contract</option></select>
-<label>Your Phone *</label><input id="jPhone" placeholder="0803 123 4567" inputmode="tel">
-<button class="btn btn-green" onclick="postJob()">POST JOB</button><div id="msgJob" class="msg"></div></div>
-<div class="card"><h3 style="margin:0">Jobs List</h3><input id="qJob" placeholder="Search jobs..." oninput="renderAll()" style="margin-top:10px"><div id="listJob"></div></div></div>
-<div id="sec-prop" class="sec"><div class="card"><h2 style="margin:0;font-size:17px">🏠 Post Property</h2>
-<label>Title *</label><input id="pTitle" placeholder="e.g. 2 Bedroom Flat in Wuse 2">
-<label>Location *</label><input id="pLoc" placeholder="e.g. Abuja, Wuse 2">
-<label>Price (₦) *</label><input id="pPrice" placeholder="e.g. 1500000" inputmode="numeric">
-<label>Type *</label><select id="pType"><option>Rent — Yearly</option><option>Rent — Monthly</option><option>Sale</option><option>Short-let</option></select>
-<label>Bedrooms *</label><select id="pBed"><option>1 Bedroom</option><option>2 Bedroom</option><option>3 Bedroom</option><option>4+ Bedroom</option><option>Self-Contain</option><option>Shop / Office</option><option>Land</option></select>
-<label>Your Phone *</label><input id="pPhone" placeholder="0803 123 4567" inputmode="tel">
-<button class="btn btn-green" onclick="postProp()">POST PROPERTY</button><div id="msgProp" class="msg"></div></div>
-<div class="card"><h3 style="margin:0">Property List</h3><input id="qProp" placeholder="Search property..." oninput="renderAll()" style="margin-top:10px"><div id="listProp"></div></div></div><div id="sec-err" class="sec"><div class="card"><h2 style="margin:0;font-size:17px">🛵 Send Errand</h2>
-<label>What should be done? *</label><textarea id="eWhat" rows="2" placeholder="e.g. Buy food from market"></textarea>
-<label>Pickup From *</label><input id="ePickup" placeholder="e.g. Wuse Market">
-<label>Deliver To *</label><input id="eDeliver" placeholder="e.g. Wuse 2, House 12">
-<label>Price You Will Pay (₦) *</label><input id="ePrice" placeholder="e.g. 5000" inputmode="numeric">
-<label>Urgency *</label><select id="eUrgent"><option>Normal — Today</option><option>Urgent — Now</option><option>Tomorrow</option></select>
-<label>Your Phone *</label><input id="ePhone" placeholder="0803 123 4567" inputmode="tel">
-<button class="btn btn-green" onclick="postErr()">SEND ERRAND</button><div id="msgErr" class="msg"></div></div>
-<div class="card"><h3 style="margin:0">Errands List</h3><input id="qErr" placeholder="Search errands..." oninput="renderAll()" style="margin-top:10px"><div id="listErr"></div></div></div>
-<div id="sec-keys" class="sec"><div class="card"><h2 style="margin:0;font-size:17px">🔑 Post a Key</h2>
-<label>Key Name *</label><input id="kTitle" placeholder="e.g. House Key — Wuse 2">
-<label>Key Details *</label><input id="kCode" placeholder="e.g. Gate + Door key">
-<label>Location *</label><input id="kLoc" placeholder="e.g. Abuja, Wuse 2">
-<label>Price (₦) *</label><input id="kPrice" placeholder="e.g. 5000" inputmode="numeric">
-<label>Type *</label><select id="kType"><option>House Key</option><option>Office Key</option><option>Shop Key</option><option>Gate Key</option><option>Other Key</option></select>
-<label>Your Phone *</label><input id="kPhone" placeholder="0803 123 4567" inputmode="tel">
-<button class="btn btn-green" onclick="postKey()">POST KEY</button><div id="msgKey" class="msg"></div></div>
-<div class="card"><h3 style="margin:0">Keys List</h3><input id="qKey" placeholder="Search keys..." oninput="renderAll()" style="margin-top:10px"><div id="listKey"></div></div></div>
-<div id="sec-sos" class="sec"><div class="card"><h2 style="margin:0;font-size:17px">🚨 Send SOS</h2>
-<label>Your Name *</label><input id="sName" placeholder="e.g. Okwara Kalu">
-<label>Emergency Type *</label><select id="sType"><option>Need Help Now</option><option>Medical Emergency</option><option>Security / Danger</option><option>Stranded / Lost</option><option>Other Emergency</option></select>
-<label>Your Location *</label><input id="sLoc" placeholder="e.g. Wuse 2, Abuja">
-<label>Your Phone *</label><input id="sPhone" placeholder="0803 123 4567" inputmode="tel">
-<label>What Happened? *</label><textarea id="sMsg" rows="2" placeholder="e.g. I need help..."></textarea>
-<button class="btn btn-red" onclick="postSOS()">🚨 SEND SOS</button><div id="msgSos" class="msg"></div></div>
-<div class="card"><h3 style="margin:0">SOS Alerts</h3><div id="listSos"></div></div></div>
-<div class="small">OKOVERSE © 2026 • Trust First • Task 10 — Final Merge Test</div>
+<div class="searchWrap"><span>🔍</span><input class="search" id="homeSearch" placeholder="Search jobs, properties, errands, keys, SOS..." onkeydown="if(event.key==='Enter') goSearch()"></div>
+<div class="live">🟢 Live • Updating task posts</div>
+<div class="section" style="display:flex;justify-content:space-between;align-items:center"><h2>Task Posts</h2><span class="live" onclick="renderLive()" style="cursor:pointer">Live ↻</span></div>
+<div id="liveFeed"></div>
+<div class="section"><h2>CHIOMA</h2><p>Recommended for you</p></div>
+<div class="chioma"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200" onerror="this.style.display='none'"><div style="flex:1"><b>CHIOMA</b><br><small>Errand • Deliver documents to Ikeja Courthouse<br>₦3,500 • Available now • 15min away</small></div><button class="btn" onclick="go('search.html')">Send Request</button></div>
+<div class="section"><h2>Merit Wall</h2><p>Top contributors this week</p></div>
+<div class="merit" id="meritList"></div>
+<div class="small" style="margin-top:16px">OKOVERSE © 2026 • Trust First</div>
 </div>
-<script>
-function init(){ const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND']; ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')}); if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark'); if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').innerText='🌙 Dark'} let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null'); if(s){ if(s.name){document.getElementById('userName').innerText=s.name; document.getElementById('sName').value=s.name} if(s.phone){['jPhone','pPhone','ePhone','kPhone','sPhone'].forEach(id=>document.getElementById(id).value=s.phone)} } renderAll(); log('SYSTEM','Final merge page opened'); }
+<div class="tabbar"><button class="on" onclick="go('preview-final.html')">🏠<br>Home</button><button onclick="go('profile.html')">👤<br>Profile</button></div><script>
+function init(){
+  const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND'];
+  ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')});
+  if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
+  if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').innerText='🌙 Dark'}
+  let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
+  if(s){ document.getElementById('drawerUser').innerText=s.name+' • '+s.phone; }
+  renderLive(); renderMerit(); log('SYSTEM','Home opened - Live');
+  setInterval(renderLive, 5000); setInterval(renderMerit, 10000);
+}
+function renderLive(){
+  let all=[];
+  let jobs=JSON.parse(localStorage.getItem('OKOVERSE_JOBS')||'[]'); jobs.forEach(j=>all.push({cat:'Jobs', icon:'💼', title:j.title||'Job', info:(j.state||'Lagos')+' • '+(j.price||'₦250k/month')+' • '+(j.created||'2m ago'), badge:'2 new', cls:''}));
+  let props=JSON.parse(localStorage.getItem('OKOVERSE_PROPERTY')||'[]'); props.forEach(p=>all.push({cat:'Property', icon:'🏠', title:p.title||'Property', info:(p.state||'Surulere')+' • '+(p.price||'₦1.2m/year')+' • Available now', badge:'Verified', cls:'ver'}));
+  let errs=JSON.parse(localStorage.getItem('OKOVERSE_ERRAND')||'[]'); errs.forEach(e=>all.push({cat:'Errand', icon:'📦', title:e.title||'Errand', info:(e.state||'Ikeja')+' • '+(e.price||'₦2,000 fee')+' • 8m ago', badge:'Pending', cls:'pend'}));
+  let keys=JSON.parse(localStorage.getItem('OKOVERSE_KEYS')||'[]'); keys.forEach(k=>all.push({cat:'Keys', icon:'🔑', title:k.title||'Keys', info:(k.state||'Lekki')+' • Request access • 12m ago', badge:'Pending', cls:'pend'}));
+  let sos=JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]'); sos.forEach(s=>all.push({cat:'SOS', icon:'🛡️', title:s.title||'SOS Alert', info:(s.state||'Yaba')+' • Responding now • 1m ago', badge:'● Live', cls:'live'}));
+  let el=document.getElementById('liveFeed');
+  if(!all.length){
+    el.innerHTML='<div class="card"><div class="icon">💼</div><div><b>Jobs</b><br><b>Frontend Developer</b><br><small>Lagos (Remote) • ₦250k/month • 5 applicants • 2m ago</small></div><span class="badge">2 new</span></div><div class="card"><div class="icon">🏠</div><div><b>Property</b><br><b>2-bedroom Flat</b><br><small>Surulere • ₦1.2m/year • Available now • 4m ago</small></div><span class="badge ver">Verified</span></div><div class="card"><div class="icon">📦</div><div><b>Errand</b><br><b>Pickup groceries from Shoprite • Ikeja</b><br><small>₦2,000 fee • 8m ago</small></div><span class="badge pend">Pending</span></div><div class="card"><div class="icon">🔑</div><div><b>Keys</b><br><b>Spare office keys</b><br><small>Lekki • Request access • 12m ago</small></div><span class="badge pend">Pending</span></div><div class="card"><div class="icon">🛡️</div><div><b>SOS</b><br><b>Emergency: Roadside assistance needed</b><br><small>Yaba • Responding now • 1m ago</small></div><span class="badge live">● Live</span></div>';
+    return;
+  }
+  all=all.reverse().slice(0,10);
+  el.innerHTML=all.map(a=>'<div class="card"><div class="icon">'+a.icon+'</div><div><b>'+a.cat+'</b><br><b>'+a.title+'</b><br><small>'+a.info+'</small></div><span class="badge '+a.cls+'">'+a.badge+'</span></div>').join('');
+}
+function renderMerit(){
+  let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+  let el=document.getElementById('meritList');
+  if(!users.length){ el.innerHTML='<div><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100"><div><b>Tolu</b><br><small>120 pts • Jobs</small></div></div><div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Amina</b><br><small>98 pts • Errands</small></div></div><div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"><div><b>David</b><br><small>76 pts • SOS</small></div></div>'; return; }
+  el.innerHTML=users.slice(0,5).map(u=>'<div><div style="font-size:28px">'+(u.gender==='Female'?'👩🏾':'👨🏾')+'</div><div><b>'+u.fullName.split(' ')[0]+'</b><br><small>'+(u.state||'')+' • Verified</small></div></div>').join('');
+}
+function openFolder(){ document.getElementById('drawer').style.display='block'; log('NAV','Folder opened'); }
+function closeFolder(){ document.getElementById('drawer').style.display='none'; }
+function toggleContact(){ let b=document.getElementById('contactBox'); b.style.display=b.style.display==='none'?'block':'none'; }
+function contactEmail(){ document.getElementById('contactInfo').innerText='📧 Email: support@okoverse.com'; window.location.href='mailto:support@okoverse.com'; log('CONTACT','Email clicked'); }
+function contactGoogle(){ document.getElementById('contactInfo').innerText='💬 Google Chat: OKOVERSE Support'; window.open('https://chat.google.com','_blank'); log('CONTACT','Google Chat clicked'); }
+function contactTelegram(){ document.getElementById('contactInfo').innerText='✈️ Telegram: @OKOVERSE'; window.open('https://t.me/OKOVERSE','_blank'); log('CONTACT','Telegram clicked'); }
+function doLogout(){ if(confirm('Log out of OKOVERSE?')){ localStorage.removeItem('OKOVERSE_SESSION'); log('LOGOUT','User logged out'); location.href='preview-login.html'; } }
+function goSearch(){ let q=document.getElementById('homeSearch').value; localStorage.setItem('OKOVERSE_SEARCH_Q', q); location.href='search.html'; }
 function toggleMode(){ let l=document.body.classList.toggle('light'); localStorage.setItem('OKOVERSE_MODE',l?'light':'dark'); document.getElementById('modeBtn').innerText=l?'🌙 Dark':'☀️ Bright'; }
-function show(sec,btn){ document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active')); document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active')); document.getElementById('sec-'+sec).classList.add('active'); btn.classList.add('active'); }
-function get(k){ return JSON.parse(localStorage.getItem(k)||'[]'); } function set(k,v){ localStorage.setItem(k,JSON.stringify(v)); }
-function log(w,m){ let a=get('OKOVERSE_AUDIT'); a.push({who:w,what:m,time:new Date().toLocaleString()}); set('OKOVERSE_AUDIT',a); }
-function msg(id,t){ let e=document.getElementById(id); e.innerText=t; e.className='msg ok'; }
-function postJob(){ let t=document.getElementById('jTitle').value.trim(), l=document.getElementById('jLoc').value.trim(), p=document.getElementById('jPay').value.trim(), ty=document.getElementById('jType').value, ph=document.getElementById('jPhone').value.trim(); if(!t||!l||!p||!ph) return; let a=get('OKOVERSE_JOBS'); let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'{}'); a.unshift({id:'J'+Date.now(),title:t,loc:l,pay:p,type:ty,phone:ph,by:s.name||'Guest',created:new Date().toLocaleString()}); set('OKOVERSE_JOBS',a); log('JOB','Job posted: '+t); msg('msgJob','✅ JOB POSTED!'); document.getElementById('jTitle').value=''; document.getElementById('jLoc').value=''; document.getElementById('jPay').value=''; renderAll(); }
-function postProp(){ let t=document.getElementById('pTitle').value.trim(), l=document.getElementById('pLoc').value.trim(), p=document.getElementById('pPrice').value.trim(), ty=document.getElementById('pType').value, b=document.getElementById('pBed').value, ph=document.getElementById('pPhone').value.trim(); if(!t||!l||!p||!ph) return; let a=get('OKOVERSE_PROPERTY'); let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'{}'); a.unshift({id:'P'+Date.now(),title:t,loc:l,price:p,type:ty,bed:b,phone:ph,by:s.name||'Guest',created:new Date().toLocaleString()}); set('OKOVERSE_PROPERTY',a); log('PROPERTY','Property posted: '+t); msg('msgProp','✅ PROPERTY POSTED!'); document.getElementById('pTitle').value=''; document.getElementById('pLoc').value=''; document.getElementById('pPrice').value=''; renderAll(); }
-function postErr(){ let w=document.getElementById('eWhat').value.trim(), pu=document.getElementById('ePickup').value.trim(), de=document.getElementById('eDeliver').value.trim(), pr=document.getElementById('ePrice').value.trim(), u=document.getElementById('eUrgent').value, ph=document.getElementById('ePhone').value.trim(); if(!w||!pu||!de||!pr||!ph) return; let a=get('OKOVERSE_ERRAND'); let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'{}'); a.unshift({id:'E'+Date.now(),what:w,pickup:pu,deliver:de,price:pr,urgent:u,phone:ph,by:s.name||'Guest',created:new Date().toLocaleString()}); set('OKOVERSE_ERRAND',a); log('ERRAND','Errand sent: '+w); msg('msgErr','✅ ERRAND SENT!'); document.getElementById('eWhat').value=''; document.getElementById('ePickup').value=''; document.getElementById('eDeliver').value=''; document.getElementById('ePrice').value=''; renderAll(); }
-function postKey(){ let t=document.getElementById('kTitle').value.trim(), c=document.getElementById('kCode').value.trim(), l=document.getElementById('kLoc').value.trim(), p=document.getElementById('kPrice').value.trim(), ty=document.getElementById('kType').value, ph=document.getElementById('kPhone').value.trim(); if(!t||!c||!l||!p||!ph) return; let a=get('OKOVERSE_KEYS'); let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'{}'); a.unshift({id:'K'+Date.now(),title:t,code:c,loc:l,price:p,type:ty,phone:ph,by:s.name||'Guest',created:new Date().toLocaleString()}); set('OKOVERSE_KEYS',a); log('KEY','Key posted: '+t); msg('msgKey','✅ KEY POSTED!'); document.getElementById('kTitle').value=''; document.getElementById('kCode').value=''; document.getElementById('kLoc').value=''; document.getElementById('kPrice').value=''; renderAll(); }
-function postSOS(){ let n=document.getElementById('sName').value.trim(), ty=document.getElementById('sType').value, l=document.getElementById('sLoc').value.trim(), ph=document.getElementById('sPhone').value.trim(), m=document.getElementById('sMsg').value.trim(); if(!n||!l||!ph||!m) return; let a=get('OKOVERSE_SOS'); a.unshift({id:'S'+Date.now(),name:n,type:ty,loc:l,phone:ph,msg:m,created:new Date().toLocaleString()}); set('OKOVERSE_SOS',a); log('SOS','SOS sent: '+ty); msg('msgSos','✅ SOS SENT!'); document.getElementById('sMsg').value=''; document.getElementById('sLoc').value=''; renderAll(); }
-function renderAll(){ let J=get('OKOVERSE_JOBS'), P=get('OKOVERSE_PROPERTY'), E=get('OKOVERSE_ERRAND'), K=get('OKOVERSE_KEYS'), S=get('OKOVERSE_SOS'); document.getElementById('cJobs').innerText=J.length; document.getElementById('cProp').innerText=P.length; document.getElementById('cErr').innerText=E.length; document.getElementById('cKeys').innerText=K.length; document.getElementById('cSos').innerText=S.length; let qj=(document.getElementById('qJob').value||'').toLowerCase(); document.getElementById('listJob').innerHTML=J.filter(x=>(x.title+' '+x.loc).toLowerCase().includes(qj)).map(x=>`<div class="item"><b>${x.title}</b><p>📍 ${x.loc} • ${x.type} • 💰 ₦${x.pay}</p><p>By ${x.by} • 📞 ${x.phone}</p></div>`).join('')||'<p class="small">No jobs yet.</p>'; let qp=(document.getElementById('qProp').value||'').toLowerCase(); document.getElementById('listProp').innerHTML=P.filter(x=>(x.title+' '+x.loc).toLowerCase().includes(qp)).map(x=>`<div class="item"><b>${x.title}</b><p>📍 ${x.loc} • ${x.bed} • ${x.type} • 💰 ₦${x.price}</p><p>By ${x.by} • 📞 ${x.phone}</p></div>`).join('')||'<p class="small">No property yet.</p>'; let qe=(document.getElementById('qErr').value||'').toLowerCase(); document.getElementById('listErr').innerHTML=E.filter(x=>(x.what+' '+x.pickup+' '+x.deliver).toLowerCase().includes(qe)).map(x=>`<div class="item"><b>${x.what}</b><p>📍 ${x.pickup} → ${x.deliver} • 💰 ₦${x.price} • ${x.urgent}</p><p>By ${x.by} • 📞 ${x.phone}</p></div>`).join('')||'<p class="small">No errands yet.</p>'; let qk=(document.getElementById('qKey').value||'').toLowerCase(); document.getElementById('listKey').innerHTML=K.filter(x=>(x.title+' '+x.loc).toLowerCase().includes(qk)).map(x=>`<div class="item"><b>${x.title}</b><p>🔑 ${x.code} • ${x.type} • 📍 ${x.loc} • 💰 ₦${x.price}</p><p>By ${x.by} • 📞 ${x.phone}</p></div>`).join('')||'<p class="small">No keys yet.</p>'; document.getElementById('listSos').innerHTML=S.map(x=>`<div class="item"><b>🚨 ${x.type}</b><p>${x.msg}</p><p>📍 ${x.loc} • By ${x.name} • 📞 ${x.phone}</p></div>`).join('')||'<p class="small">No SOS alerts.</p>'; }
+function go(p){ log('NAV','Home → '+p); location.href=p; }
+function log(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
 init();
 </script></body></html>
