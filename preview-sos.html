@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE — SOS — Preview Test</title>
+<style>
+:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--red:#EF4444;--yellow:#FACC15;--border:#1E293B;--glow:radial-gradient(600px 200px at 50% -50px, rgba(239,68,68,.25), transparent)}
+body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--glow:radial-gradient(600px 200px at 50% -50px, rgba(239,68,68,.12), transparent)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);background-image:var(--glow);background-repeat:no-repeat}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--green)}
+.mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:12px}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px}
+label{font-size:13px;font-weight:700;display:block;margin:10px 0 6px;color:var(--muted)}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--red)}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:15px;margin:8px 0;cursor:pointer}
+.btn-red{background:var(--red);color:#fff}.btn-dark{background:#0F172A;color:#fff;border:1px solid var(--border)}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.test{background:var(--yellow);color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
+.sos{border:1px solid var(--red);background:var(--card2);border-radius:14px;padding:14px;margin:10px 0}
+.sos b{font-size:16px}.sos p{margin:6px 0;color:var(--muted);font-size:13px}
+.msg{padding:10px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none;margin-top:8px}
+.msg.ok{background:#DCFCE7;color:#166534;display:block}.msg.err{background:#FEE2E2;color:#991B1B;display:block}
+</style></head><body>
+<div class="test">⚠️ PREVIEW TEST — TASK 9 — NOT MAIN index.html</div>
+<div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
+<div class="wrap">
+<div class="card"><span class="badge">🚨 SOS — <span id="sosCount">0</span> ALERTS</span><h1 style="font-size:22px;margin:10px 0">Emergency Help</h1>
+<p style="color:var(--muted);font-size:13px;margin:0">Use only for real emergency. Your alert will be saved and shown to helpers.</p></div>
+<div class="card"><h2 style="font-size:17px;margin:0">+ Send SOS Alert</h2>
+<label>Your Name *</label><input id="sName" placeholder="e.g. Okwara Kalu">
+<label>Emergency Type *</label><select id="sType"><option>Need Help Now</option><option>Medical Emergency</option><option>Security / Danger</option><option>Stranded / Lost</option><option>Other Emergency</option></select>
+<label>Your Location *</label><input id="sLoc" placeholder="e.g. Wuse 2, Abuja — Street / Landmark">
+<label>Your Phone *</label><input id="sPhone" placeholder="e.g. 0803 123 4567" inputmode="tel">
+<label>What Happened? *</label><textarea id="sMsg" rows="2" placeholder="e.g. I need help, I am stuck..."></textarea>
+<div id="msg" class="msg"></div>
+<button class="btn btn-red" onclick="postSOS()">🚨 SEND SOS — SAVE TO BACKEND</button>
+<button class="btn btn-dark" onclick="go('preview-dashboard.html')">← Back to Dashboard</button>
+</div>
+<div class="card"><h2 style="font-size:17px;margin:0">SOS Alerts List</h2><div id="sosList"></div></div>
+<div class="small">OKOVERSE © 2026 • Trust First • Task 9 — SOS</div>
+</div><script>
+function initBackend(){
+  const keys=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND'];
+  keys.forEach(k=>{ if(!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([])); });
+  if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
+  let m=localStorage.getItem('OKOVERSE_MODE');
+  if(m==='light'){ document.body.classList.add('light'); document.getElementById('modeBtn').innerText='🌙 Dark'; }
+  let sess=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
+  if(sess){ if(sess.name) document.getElementById('sName').value=sess.name; if(sess.phone) document.getElementById('sPhone').value=sess.phone; }
+  renderSOS();
+  logAudit('SYSTEM','SOS page opened');
+}
+function toggleMode(){
+  let isLight=document.body.classList.toggle('light');
+  localStorage.setItem('OKOVERSE_MODE', isLight?'light':'dark');
+  document.getElementById('modeBtn').innerText=isLight?'🌙 Dark':'☀️ Bright';
+}
+function showMsg(t,ok){ let el=document.getElementById('msg'); el.innerText=t; el.className='msg '+(ok?'ok':'err'); }
+function postSOS(){
+  let name=document.getElementById('sName').value.trim();
+  let type=document.getElementById('sType').value;
+  let loc=document.getElementById('sLoc').value.trim();
+  let phone=document.getElementById('sPhone').value.trim();
+  let msg=document.getElementById('sMsg').value.trim();
+  if(!name){ showMsg('❌ Enter Your Name',false); return; }
+  if(!loc){ showMsg('❌ Enter Your Location',false); return; }
+  if(!phone){ showMsg('❌ Enter Your Phone',false); return; }
+  if(!msg){ showMsg('❌ Say What Happened',false); return; }
+  let all=JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]');
+  all.unshift({id:'S'+Date.now(), name, type, loc, phone, msg, created:new Date().toLocaleString()});
+  localStorage.setItem('OKOVERSE_SOS', JSON.stringify(all));
+  logAudit('SOS','SOS sent: '+type+' - '+loc+' by '+name);
+  showMsg('✅ SOS SENT! Helpers can see it now. Alerts: '+all.length,true);
+  document.getElementById('sMsg').value=''; document.getElementById('sLoc').value='';
+  renderSOS();
+}
+function renderSOS(){
+  let all=JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]');
+  document.getElementById('sosCount').innerText=all.length;
+  let box=document.getElementById('sosList');
+  if(all.length===0){ box.innerHTML='<p style="color:var(--muted);font-size:13px">No SOS alerts. Stay safe.</p>'; return; }
+  box.innerHTML=all.map(s=>`<div class="sos"><b>🚨 ${s.type}</b><p>${s.msg}</p><p>📍 ${s.loc}</p><p>By: ${s.name} • 📞 ${s.phone} • ${s.created}</p></div>`).join('');
+}
+function go(p){ logAudit('NAV','SOS → '+p); location.href=p; }
+function logAudit(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
+initBackend();
+</script></body></html>
