@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE — Dashboard — Preview Test</title>
+<style>
+:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--yellow:#FACC15;--red:#EF4444;--border:#1E293B;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.35), transparent)}
+body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.15), transparent)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);background-image:var(--glow);background-repeat:no-repeat}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--green)}
+.mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
+.wrap{max-width:520px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px}
+.badge{display:inline-block;background:var(--green);color:#000;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:8px 0;cursor:pointer}
+.btn-green{background:var(--green);color:#000}.btn-dark{background:#0F172A;color:#fff;border:1px solid var(--border)}
+.btn-red{background:var(--red);color:#fff}
+.stat{display:flex;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;font-size:13px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.test{background:var(--yellow);color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.grid .btn{margin:0}
+</style></head><body>
+<div class="test">⚠️ PREVIEW TEST — TASK 4 — NOT MAIN index.html</div>
+<div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
+<div class="wrap">
+<div class="card"><span class="badge">✓ LOGGED IN — DASHBOARD</span><h1 style="font-size:24px;margin:12px 0">Welcome, <span id="uName">User</span> 👋</h1><p style="color:var(--muted);font-size:14px;margin:0">Your verified home. Choose what you want to do.</p>
+<div class="stat"><span>Phone</span><b id="uPhone">-</b></div>
+<div class="stat"><span>Gender</span><b id="uGender">-</b></div>
+<div class="stat"><span>Verified</span><b id="uVerified">PENDING</b></div>
+<div class="stat"><span>Login Time</span><b id="uTime">-</b></div>
+<div class="grid">
+<button class="btn btn-green" onclick="go('preview-jobs.html')">💼 Browse Jobs</button>
+<button class="btn btn-dark" onclick="go('preview-property.html')">🏠 Browse Property</button>
+<button class="btn btn-dark" onclick="go('preview-keyshop.html')">🔑 Key Shop</button>
+<button class="btn btn-dark" onclick="go('preview-profile.html')">👤 My Profile</button>
+</div>
+<button class="btn btn-red" onclick="sendSOS()">🚨 SOS — NEED HELP NOW</button>
+<button class="btn btn-dark" onclick="doLogout()">LOGOUT</button>
+<div class="small">Jobs Live: <b id="countJobs">0</b> • Property: <b id="countProp">0</b> • Keys Sold: <b id="countKeys">0</b></div>
+<div class="small">OKOVERSE © 2026 • Trust First • Task 4 — Dashboard</div>
+</div></div><script>
+function initBackend(){
+  const keys=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT'];
+  keys.forEach(k=>{ if(!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([])); });
+  if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
+  let m = localStorage.getItem('OKOVERSE_MODE');
+  if(m==='light'){ document.body.classList.add('light'); document.getElementById('modeBtn').innerText='🌙 Dark'; }
+  let sess = JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
+  if(!sess){ alert('Please LOGIN first'); location.href='preview-login.html'; return; }
+  let users = JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+  let user = users.find(u=>u.id===sess.userId) || sess;
+  document.getElementById('uName').innerText = user.name || 'User';
+  document.getElementById('uPhone').innerText = user.phone || '-';
+  document.getElementById('uGender').innerText = user.gender || '-';
+  document.getElementById('uVerified').innerText = user.verified ? 'VERIFIED ✓' : 'PENDING — Admin will verify';
+  document.getElementById('uTime').innerText = sess.loginTime || '-';
+  document.getElementById('countJobs').innerText = JSON.parse(localStorage.getItem('OKOVERSE_JOBS')).length;
+  document.getElementById('countProp').innerText = JSON.parse(localStorage.getItem('OKOVERSE_PROPERTY')).length;
+  document.getElementById('countKeys').innerText = JSON.parse(localStorage.getItem('OKOVERSE_KEYS')).length;
+  logAudit('SYSTEM','Dashboard opened by '+user.name);
+}
+function toggleMode(){
+  let isLight = document.body.classList.toggle('light');
+  localStorage.setItem('OKOVERSE_MODE', isLight?'light':'dark');
+  document.getElementById('modeBtn').innerText = isLight?'🌙 Dark':'☀️ Bright';
+}
+function go(page){ logAudit('NAV','Dashboard → '+page); location.href=page; }
+function sendSOS(){
+  let sess = JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'{}');
+  let sos = JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]');
+  sos.push({time:new Date().toLocaleString(), from:sess.name||'User', phone:sess.phone||'', status:'NEW'});
+  localStorage.setItem('OKOVERSE_SOS', JSON.stringify(sos));
+  logAudit('SOS','SOS from Dashboard by '+(sess.name||'User'));
+  alert('🚨 SOS SENT — Admin Two + GM + CEO alerted.');
+}
+function doLogout(){
+  let sess = JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'{}');
+  logAudit('LOGOUT','User logged out: '+(sess.name||''));
+  localStorage.removeItem('OKOVERSE_SESSION');
+  location.href='preview-home.html';
+}
+function logAudit(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
+initBackend();
+</script></body></html>
