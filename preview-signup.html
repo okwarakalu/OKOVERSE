@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE — Create Account — Preview Test</title>
+<title>OKOVERSE — Sign Up</title>
 <style>
 :root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--yellow:#FACC15;--border:#1E293B;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.35), transparent)}
 body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.15), transparent)}
@@ -9,80 +9,101 @@ body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#6474
 .logo{font-weight:900;font-size:22px}.logo span{color:var(--green)}
 .mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
 .wrap{max-width:520px;margin:auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px}
-.badge{display:inline-block;background:var(--green);color:#000;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px}
-label{font-size:13px;font-weight:700;display:block;margin:14px 0 6px;color:var(--muted)}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:15px;outline:none}
-input:focus{border-color:var(--green)}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:14px 0 8px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:16px;margin-bottom:12px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px;color:var(--muted)}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--text);font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--green)}
+.row3{display:flex;gap:8px}.row3 select{flex:1}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:15px;margin:8px 0;cursor:pointer}
 .btn-green{background:var(--green);color:#000}.btn-dark{background:#0F172A;color:#fff;border:1px solid var(--border)}
-.small{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
 .test{background:var(--yellow);color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
-.msg{padding:12px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none;margin-top:10px}
+.msg{padding:10px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none;margin-top:8px}
 .msg.ok{background:#DCFCE7;color:#166534;display:block}.msg.err{background:#FEE2E2;color:#991B1B;display:block}
-.genderRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.genderBtn{padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--card2);color:var(--text);font-weight:800;font-size:16px;cursor:pointer;text-align:center}
-.genderBtn.active{border-color:var(--green);background:#DCFCE7;color:#166534}
+#selfiePreview{width:100px;height:100px;border-radius:50%;object-fit:cover;border:2px solid var(--green);display:none;margin:10px auto}
 </style></head><body>
-<div class="test">⚠️ PREVIEW TEST — TASK 2 — NOT MAIN index.html</div>
+<div class="test">⚠️ PREVIEW TEST — SIGN UP UPDATED — SAME DESIGN</div>
 <div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
 <div class="wrap">
-<div class="card"><span class="badge">✓ STEP 1 — CREATE ACCOUNT</span><h1 style="font-size:24px;margin:12px 0">Verify Me — Join OKOVERSE</h1><p style="color:var(--muted);font-size:14px;margin:0">One account for Jobs, Property & Keys. Your data is saved in OKOVERSE_USERS backend.</p>
-<label>Full Name *</label><input id="fName" placeholder="e.g. Adaeze Okafor" autocomplete="name">
-<label>Phone Number *</label><input id="fPhone" placeholder="e.g. 0803 123 4567" inputmode="tel">
-<label>Email (optional)</label><input id="fEmail" placeholder="e.g. you@email.com" inputmode="email">
-<label>Gender *</label><div class="genderRow"><div class="genderBtn" id="gMale" onclick="pickGender('Male')">♂️ Male</div><div class="genderBtn" id="gFemale" onclick="pickGender('Female')">♀️ Female</div></div>
-<label>Password *</label><input id="fPass" type="password" placeholder="Create password (min 4 chars)">
-<label>Confirm Password *</label><input id="fPass2" type="password" placeholder="Repeat password">
+<div class="card"><h1 style="font-size:22px;margin:0">Create Account</h1><p style="color:var(--muted);font-size:13px;margin:6px 0 0">Fill all fields to join OKOVERSE.</p>
+<label>1. First Name *</label><input id="firstName" placeholder="e.g. Uchenna">
+<label>Middle Name</label><input id="middleName" placeholder="e.g. Chidi">
+<label>Surname *</label><input id="surname" placeholder="e.g. Kalu">
+<label>Gender *</label><select id="gender"><option value="">-- Select Gender --</option><option>Male</option><option>Female</option></select>
+<label>2. State * — Tap to open drawer</label><select id="state"><option value="">-- Select State --</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option><option>FCT - Abuja</option></select>
+<label>3. Local Government * — Type it</label><input id="lga" placeholder="e.g. Umuahia North, Ikeja, Abuja Municipal">
+<label>4. Date of Birth * — Select Year, Month, Date</label><div class="row3"><select id="dobYear"><option value="">Year</option></select><select id="dobMonth"><option value="">Month</option><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><select id="dobDay"><option value="">Date</option></select></div>
+<label>5. Contact * — Phone Number</label><input id="contact" placeholder="e.g. 0814 594 9429" inputmode="tel">
+<label>6. Valid ID Type *</label><select id="idType"><option value="">-- Select Valid ID --</option><option>NIN</option><option>VOTER CARD</option><option>DRIVING LICENCE</option><option>INTERNATIONAL PASSPORT</option></select>
+<label>ID Number *</label><input id="idNumber" placeholder="e.g. Enter your NIN / Voter Card / Licence / Passport number">
+<label>7. Live Selfie * — Take or Upload</label><input type="file" id="selfie" accept="image/*" capture="user" onchange="previewSelfie(this)"><img id="selfiePreview">
+<label>Username * — For Login</label><input id="username" placeholder="e.g. uchenna_kalu">
+<label>Password * — For Login</label><input id="password" type="password" placeholder="Create password">
 <div id="msg" class="msg"></div>
-<button class="btn btn-green" onclick="doSignup()">CREATE ACCOUNT — VERIFY ME</button>
-<button class="btn btn-dark" onclick="go('preview-login.html')">Already have account? LOGIN</button>
-<div class="small">Users in backend: <b id="countUsers">0</b> • Backend: <span id="backendStatus">Checking...</span></div>
-<div class="small">OKOVERSE © 2026 • Trust First • Task 2 — Signup</div>
-</div></div><script>
-let selectedGender='';
-function pickGender(g){
-  selectedGender=g;
-  document.getElementById('gMale').className='genderBtn'+(g==='Male'?' active':'');
-  document.getElementById('gFemale').className='genderBtn'+(g==='Female'?' active':'');
-}
-function initBackend(){
-  const keys=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT'];
-  keys.forEach(k=>{ if(!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([])); });
+<button class="btn btn-green" onclick="doSignup()">CREATE ACCOUNT — SAVE TO BACKEND</button>
+<button class="btn btn-dark" onclick="go('preview-login.html')">Already have account? Login →</button>
+</div>
+<div class="small">OKOVERSE © 2026 • Trust First • Sign Up Updated</div>
+</div><script>
+let selfieData='';
+function init(){
+  const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND'];
+  ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')});
   if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
-  document.getElementById('countUsers').innerText = JSON.parse(localStorage.getItem('OKOVERSE_USERS')).length;
-  document.getElementById('backendStatus').innerText = 'CONNECTED ✓';
-  let m = localStorage.getItem('OKOVERSE_MODE');
-  if(m==='light'){ document.body.classList.add('light'); document.getElementById('modeBtn').innerText='🌙 Dark'; }
-  logAudit('SYSTEM','Preview Signup opened');
+  if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');document.getElementById('modeBtn').innerText='🌙 Dark'}
+  let y=document.getElementById('dobYear'); for(let yr=2008; yr>=1950; yr--){ let o=document.createElement('option'); o.value=yr; o.text=yr; y.appendChild(o); }
+  document.getElementById('dobMonth').addEventListener('change', fillDays);
+  document.getElementById('dobYear').addEventListener('change', fillDays);
+  log('SYSTEM','Sign Up page opened');
 }
-function toggleMode(){
-  let isLight = document.body.classList.toggle('light');
-  localStorage.setItem('OKOVERSE_MODE', isLight?'light':'dark');
-  document.getElementById('modeBtn').innerText = isLight?'🌙 Dark':'☀️ Bright';
+function fillDays(){
+  let m=document.getElementById('dobMonth').value, yr=document.getElementById('dobYear').value;
+  let d=document.getElementById('dobDay'); d.innerHTML='<option value="">Date</option>';
+  if(!m) return; let max=new Date(yr||2000, parseInt(m), 0).getDate();
+  for(let i=1;i<=max;i++){ let o=document.createElement('option'); o.value=String(i).padStart(2,'0'); o.text=i; d.appendChild(o); }
 }
-function showMsg(text,ok){ let el=document.getElementById('msg'); el.innerText=text; el.className='msg '+(ok?'ok':'err'); }
+function toggleMode(){ let l=document.body.classList.toggle('light'); localStorage.setItem('OKOVERSE_MODE',l?'light':'dark'); document.getElementById('modeBtn').innerText=l?'🌙 Dark':'☀️ Bright'; }
+function previewSelfie(input){
+  if(!input.files||!input.files[0]) return;
+  let r=new FileReader(); r.onload=function(e){ selfieData=e.target.result; let img=document.getElementById('selfiePreview'); img.src=selfieData; img.style.display='block'; }; r.readAsDataURL(input.files[0]);
+}
+function showMsg(t,ok){ let el=document.getElementById('msg'); el.innerText=t; el.className='msg '+(ok?'ok':'err'); }
 function doSignup(){
-  let name=document.getElementById('fName').value.trim();
-  let phone=document.getElementById('fPhone').value.trim();
-  let email=document.getElementById('fEmail').value.trim();
-  let p1=document.getElementById('fPass').value;
-  let p2=document.getElementById('fPass2').value;
-  if(!name){ showMsg('❌ Please enter your Full Name',false); return; }
-  if(!phone){ showMsg('❌ Please enter your Phone Number',false); return; }
-  if(!selectedGender){ showMsg('❌ Please select Gender — Male or Female',false); return; }
-  if(p1.length<4){ showMsg('❌ Password must be at least 4 characters',false); return; }
-  if(p1!==p2){ showMsg('❌ Passwords do not match',false); return; }
+  let first=document.getElementById('firstName').value.trim();
+  let middle=document.getElementById('middleName').value.trim();
+  let surname=document.getElementById('surname').value.trim();
+  let gender=document.getElementById('gender').value;
+  let state=document.getElementById('state').value;
+  let lga=document.getElementById('lga').value.trim();
+  let y=document.getElementById('dobYear').value, m=document.getElementById('dobMonth').value, d=document.getElementById('dobDay').value;
+  let contact=document.getElementById('contact').value.trim();
+  let idType=document.getElementById('idType').value;
+  let idNum=document.getElementById('idNumber').value.trim();
+  let user=document.getElementById('username').value.trim().toLowerCase();
+  let pass=document.getElementById('password').value;
+  if(!first){ showMsg('❌ Enter First Name',false); return; }
+  if(!surname){ showMsg('❌ Enter Surname',false); return; }
+  if(!gender){ showMsg('❌ Select Gender',false); return; }
+  if(!state){ showMsg('❌ Select State',false); return; }
+  if(!lga){ showMsg('❌ Enter Local Government',false); return; }
+  if(!y||!m||!d){ showMsg('❌ Select Full Date of Birth',false); return; }
+  if(!contact){ showMsg('❌ Enter Contact',false); return; }
+  if(!idType){ showMsg('❌ Select Valid ID Type',false); return; }
+  if(!idNum){ showMsg('❌ Enter ID Number',false); return; }
+  if(!selfieData){ showMsg('❌ Take Live Selfie',false); return; }
+  if(!user){ showMsg('❌ Enter Username',false); return; }
+  if(!pass){ showMsg('❌ Enter Password',false); return; }
   let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-  if(users.find(u=>u.phone===phone)){ showMsg('❌ This phone already has an account. Tap LOGIN.',false); return; }
-  let user={id:'U'+Date.now(), name, phone, email, gender:selectedGender, password:p1, verified:false, created:new Date().toLocaleString()};
-  users.push(user); localStorage.setItem('OKOVERSE_USERS', JSON.stringify(users));
-  document.getElementById('countUsers').innerText=users.length;
-  logAudit('SIGNUP','New user: '+name+' ('+selectedGender+') - '+phone);
-  showMsg('✅ ACCOUNT CREATED! '+name+' — '+selectedGender+' — Users now: '+users.length+'. Tap LOGIN to continue.',true);
-  document.getElementById('fPass').value=''; document.getElementById('fPass2').value='';
+  if(users.find(u=>u.username===user)){ showMsg('❌ Username already taken, choose another',false); return; }
+  let fullName=(first+' '+(middle?middle+' ':'')+surname).trim();
+  let newUser={id:'U'+Date.now(), firstName:first, middleName:middle, surname, gender, fullName, name:fullName, state, lga, dob:y+'-'+m+'-'+d, dobYear:y, dobMonth:m, dobDay:d, contact, phone:contact, idType, idNumber:idNum, selfie:selfieData, username:user, password:pass, created:new Date().toLocaleString()};
+  users.push(newUser); localStorage.setItem('OKOVERSE_USERS', JSON.stringify(users));
+  localStorage.setItem('OKOVERSE_SESSION', JSON.stringify({name:fullName, phone:contact, username:user}));
+  log('SIGNUP','New user: '+fullName+' - '+gender+' - '+state+' / '+lga);
+  showMsg('✅ ACCOUNT CREATED! Welcome '+fullName,true);
+  setTimeout(()=>{ location.href='preview-final.html'; }, 1200);
 }
-function go(page){ logAudit('NAV','Clicked → '+page); location.href=page; }
-function logAudit(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
-initBackend();
+function go(p){ log('NAV','Sign Up → '+p); location.href=p; }
+function log(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
+init();
 </script></body></html>
