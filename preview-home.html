@@ -13,24 +13,32 @@ body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#6474
 .badge{display:inline-block;background:var(--green);color:#000;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;margin:8px 0;cursor:pointer}
 .btn-green{background:var(--green);color:#000}.btn-dark{background:#0F172A;color:#fff;border:1px solid var(--border)}
+.btn-red{background:var(--red);color:#fff}
 .stat{display:flex;justify-content:space-between;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;font-size:13px}
 .small{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
 .test{background:var(--yellow);color:#000;text-align:center;padding:8px;font-weight:800;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;font-size:12px;font-weight:700}
+.nav span{cursor:pointer;text-align:center}.nav b{display:block;font-size:18px}
+.pad{height:60px}
 </style></head><body>
 <div class="test">⚠️ PREVIEW TEST — TASK 1 — NOT MAIN index.html</div>
 <div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
 <div class="wrap">
 <div class="card"><span class="badge">✓ VERIFIED TRUST SYSTEM</span><h1 style="font-size:28px;line-height:1.2;margin:12px 0">One Verified Identity.<br>Jobs. Property. Keys.</h1><p style="color:var(--muted);font-size:14px">A stranger in Lagos can trust a stranger in Kano in 2 minutes — because OKOVERSE verified them first.</p>
 <button class="btn btn-green" onclick="go('preview-signup.html')">CREATE ACCOUNT — VERIFY ME</button>
-<button class="btn btn-dark" onclick="go('preview-login.html')">LOGIN → HOMEPAGE</button>
+<button class="btn btn-dark" onclick="go('preview-login.html')">LOGIN</button>
 <div class="stat"><span>Verified Users</span><b id="countUsers">0</b></div>
 <div class="stat"><span>Jobs Live</span><b id="countJobs">0</b></div>
 <div class="stat"><span>Keys Sold</span><b id="countKeys">0</b></div>
 <div class="stat"><span>System</span><b>ACTIVE • Algorithm ON</b></div>
 </div>
+<button class="btn btn-red" onclick="sendSOS()">🚨 SOS — NEED HELP NOW</button>
 <div class="small">Mode: <span id="modeLabel">Dark</span> • Backend: <span id="backendStatus">Checking...</span></div>
+<div class="small"><a href="#" onclick="go('preview-admin.html')" style="color:var(--muted)">Admin Login — CEO / GM / Admin One / Admin Two</a></div>
 <div class="small">OKOVERSE © 2026 • Trust First • Task 1 — Homepage</div>
-</div><script>
+<div class="pad"></div>
+</div>
+<div class="nav"><span onclick="go('preview-home.html')"><b>🏠</b>Home</span><span onclick="go('preview-jobs.html')"><b>💼</b>Jobs</span><span onclick="go('preview-property.html')"><b>🏠</b>Property</span><span onclick="go('preview-keyshop.html')"><b>🔑</b>Keys</span><span onclick="go('preview-admin.html')"><b>⚙️</b>Admin</span></div><script>
 function initBackend(){
   const keys=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT'];
   keys.forEach(k=>{ if(!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify([])); });
@@ -57,6 +65,13 @@ function toggleMode(){
   logAudit('SYSTEM','Mode switched to '+(isLight?'Bright':'Dark'));
 }
 function go(page){ logAudit('NAV','Clicked → '+page); alert('TEST TASK 1: Going to '+page+' — That page is Task 2+ , not built yet.'); }
+function sendSOS(){
+  let sos = JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]');
+  sos.push({time:new Date().toLocaleString(), from:'Guest', status:'NEW'});
+  localStorage.setItem('OKOVERSE_SOS', JSON.stringify(sos));
+  logAudit('SOS','SOS pressed from Homepage');
+  alert('🚨 SOS SENT — Admin Two + GM + CEO alerted. Backend OKOVERSE_SOS now has '+sos.length+' record(s).');
+}
 function logAudit(who,what){
   let a = JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');
   a.push({who, what, time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a));
