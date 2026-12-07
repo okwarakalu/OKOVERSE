@@ -13,20 +13,33 @@ h2{font-size:18px;margin:18px 0 8px}
 .card{background:#1A2542;border:1px solid #22304F;border-radius:14px;padding:14px;margin:8px 0}
 .card b{font-size:15px}.card small{color:#9CA3AF;font-size:12px;display:block;margin:3px 0}
 .btn{padding:9px 14px;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 4px 0 0}
-.btn-green{background:#22C55E;color:#000}.btn-red{background:#EF4444;color:#fff}.btn-gray{background:#475569;color:#fff}
+.btn-green{background:#22C55E;color:#000}.btn-red{background:#EF4444;color:#fff}.btn-gray{background:#475569;color:#fff}.btn-gold{background:#FFC107;color:#000;width:100%;padding:14px;margin-top:10px}
 .badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:#FACC15;color:#000;margin-left:6px}
 .badge.ok{background:#22C55E}.badge.no{background:#EF4444;color:#fff}
 .empty{background:#111A2E;border:1px dashed #334155;border-radius:14px;padding:16px;text-align:center;color:#9CA3AF;font-size:13px}
 .nav{display:flex;gap:8px;margin-top:12px}.nav button{flex:1}
+label{display:block;font-size:12px;margin:10px 0 4px;opacity:.85}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;color:#000;background:#fff}
 </style></head><body>
-<div class="top"><b>OKO<span>VERSE</span> — ADMIN ONE</b><br><small>Approve Users • Approve Tasks • Audit</small></div>
+<div class="top"><b>OKO<span>VERSE</span> — ADMIN ONE</b><br><small>Approve Users • Approve Tasks • Audit • Contacts</small></div>
 <div class="wrap">
 <div class="stats">
 <div class="stat"><b id="cUsers">0</b><small>Total Users</small></div>
 <div class="stat"><b id="cPending">0</b><small>Pending Users</small></div>
 <div class="stat"><b id="cTasks">0</b><small>Pending Tasks</small></div>
 </div>
-<div class="nav"><button class="btn btn-gray" onclick="location.href='index.html'">🏠 Home</button><button class="btn btn-gray" onclick="location.href='oko-home.html'">🏪 Live Market</button><button class="btn btn-gray" onclick="location.href='oko-office.html'">👤 My Office</button></div>
+<div class="nav"><button class="btn btn-gray" onclick="location.href='oko-home.html'">🏪 Home (New)</button><button class="btn btn-gray" onclick="location.href='oko-home.html'">🏪 Live Market</button><button class="btn btn-gray" onclick="location.href='oko-office.html'">👤 My Office</button></div>
+
+<h2>📞 Contact Settings — Edit Anytime</h2>
+<div class="card">
+<label>Support Email</label><input id="cEmail" placeholder="e.g. support@okoverse.com">
+<label>Telegram Username (without @)</label><input id="cTelegram" placeholder="e.g. okoverse">
+<label>Google Chat / Gmail</label><input id="cChat" placeholder="e.g. okoverse@gmail.com">
+<label>WhatsApp Number (optional)</label><input id="cWhats" placeholder="e.g. 2348012345678">
+<button class="btn btn-gold" onclick="saveContacts()">💾 SAVE CONTACTS</button>
+<small id="cSaved" style="color:#22C55E"></small>
+<small>Saved contacts appear instantly in My Office → Menu → Contact Us. No code edit needed.</small>
+</div>
 
 <h2>⏳ Pending Users — Awaiting Approval</h2>
 <div id="pendingUsers"></div>
@@ -44,43 +57,44 @@ h2{font-size:18px;margin:18px 0 8px}
 function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function esc(s){return String(s||'').replace(/</g,'&lt;');}
+function loadContacts(){ return loadK('OKOVERSE_CONTACTS',{email:'',telegram:'',chat:'',whatsapp:''}); }
+function saveContacts(){
+  var c={email:document.getElementById('cEmail').value.trim(),telegram:document.getElementById('cTelegram').value.trim().replace(/^@/,''),
+  chat:document.getElementById('cChat').value.trim(),whatsapp:document.getElementById('cWhats').value.trim().replace(/[^0-9]/g,'')};
+  saveK('OKOVERSE_CONTACTS',c);
+  document.getElementById('cSaved').textContent='✅ Contacts Saved! Users will see them in My Office now.';
+  logAudit('ADMIN','Updated Contact Settings'); render();
+}
 function render(){
+  var ct=loadContacts();
+  document.getElementById('cEmail').value=ct.email||''; document.getElementById('cTelegram').value=ct.telegram||'';
+  document.getElementById('cChat').value=ct.chat||''; document.getElementById('cWhats').value=ct.whatsapp||'';
   let users=loadK('OKOVERSE_USERS',[]);
   document.getElementById('cUsers').textContent=users.length;
   let pend=users.filter(u=>u.status!=='APPROVED');
   let appr=users.filter(u=>u.status==='APPROVED');
   document.getElementById('cPending').textContent=pend.length;
-
   let pu=document.getElementById('pendingUsers');
-  if(!pend.length) pu.innerHTML='<div class="empty">No pending users. New signups will appear here.</div>';
-  else pu.innerHTML=pend.map((u,i)=>{
-    let idx=users.indexOf(u);
-    let nm=u.fullName||u.name||((u.first||'')+' '+(u.surname||''));
+  if(!pend.length) pu.innerHTML='<div class="empty">No pending users.</div>';
+  else pu.innerHTML=pend.map((u)=>{
+    let idx=users.indexOf(u); let nm=u.fullName||u.name||((u.first||'')+' '+(u.surname||''));
     return '<div class="card"><b>'+esc(nm)+'</b><span class="badge">PENDING</span><small>📞 '+esc(u.phone||u.contact||'')+' • '+(u.email||'No email')+'</small><small>📍 '+(u.state||'')+' • '+(u.lga||'')+' • '+(u.gender||'')+' • '+(u.address||'')+'</small><small>🕒 '+(u.created||'')+'</small><button class="btn btn-green" onclick="approveUser('+idx+')">✅ APPROVE</button><button class="btn btn-red" onclick="rejectUser('+idx+')">❌ REJECT</button></div>';
   }).join('');
-
   let au=document.getElementById('approvedUsers');
   if(!appr.length) au.innerHTML='<div class="empty">No approved users yet.</div>';
-  else au.innerHTML=appr.map((u,i)=>{
-    let idx=users.indexOf(u);
-    let nm=u.fullName||u.name||((u.first||'')+' '+(u.surname||''));
+  else au.innerHTML=appr.map((u)=>{
+    let idx=users.indexOf(u); let nm=u.fullName||u.name||((u.first||'')+' '+(u.surname||''));
     return '<div class="card"><b>'+esc(nm)+'</b><span class="badge ok">APPROVED</span><small>📞 '+esc(u.phone||u.contact||'')+' • '+(u.state||'')+' • '+(u.lga||'')+'</small><button class="btn btn-gray" onclick="unapproveUser('+idx+')">↩ Back to Pending</button></div>';
   }).join('');
-
-  // Tasks from all OKOVERSE_* keys
   let allTasks=[];
   ['OKOVERSE_JOBS','OKOVERSE_ERRAND','OKOVERSE_PROPERTY','OKOVERSE_PRODUCTS','OKOVERSE_KEYS','OKOVERSE_SOS'].forEach(k=>{
-    let arr=loadK(k,[]);
-    arr.forEach(t=>allTasks.push({key:k, t:t}));
+    let arr=loadK(k,[]); arr.forEach(t=>allTasks.push({key:k,t:t}));
   });
   let pTasks=allTasks.filter(x=>x.t.status==='PENDING_ADMIN'||x.t.status==='PENDING');
   document.getElementById('cTasks').textContent=pTasks.length;
   let pt=document.getElementById('pendingTasks');
-  if(!pTasks.length) pt.innerHTML='<div class="empty">No pending tasks. Tasks posted in My Office will appear here.</div>';
-  else pt.innerHTML=pTasks.map((x)=>{
-    return '<div class="card"><b>'+esc(x.t.title||'Task')+'</b><span class="badge">'+esc(x.t.type||x.key)+'</span><small>Status: '+esc(x.t.status)+' • Fee: '+(x.t.keysFee||'')+' Keys • ID: '+esc(x.t.id)+'</small><small>'+esc(x.t.created||'')+'</small><button class="btn btn-green" onclick="approveTask(\''+x.key+'\',\''+x.t.id+'\')">✅ APPROVE TO MARKET</button><button class="btn btn-red" onclick="rejectTask(\''+x.key+'\',\''+x.t.id+'\')">❌ REJECT</button></div>';
-  }).join('');
-
+  if(!pTasks.length) pt.innerHTML='<div class="empty">No pending tasks.</div>';
+  else pt.innerHTML=pTasks.map((x)=>'<div class="card"><b>'+esc(x.t.title||'Task')+'</b><span class="badge">'+esc(x.t.type||x.key)+'</span><small>Status: '+esc(x.t.status)+' • Fee: '+(x.t.keysFee||'')+' Keys • ID: '+esc(x.t.id)+'</small><small>'+esc(x.t.created||'')+'</small><button class="btn btn-green" onclick="approveTask(\''+x.key+'\',\''+x.t.id+'\')">✅ APPROVE TO MARKET</button><button class="btn btn-red" onclick="rejectTask(\''+x.key+'\',\''+x.t.id+'\')">❌ REJECT</button></div>').join('');
   let audit=loadK('OKOVERSE_AUDIT',[]);
   let al=document.getElementById('auditLog');
   if(!audit.length) al.innerHTML='<div class="empty">No audit yet.</div>';
