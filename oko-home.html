@@ -1,123 +1,100 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live Market - OKOVERSE</title>
-<style>*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:80px}
-.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center}.header b{font-size:22px}.header span{color:#FFC107}
-.search{margin:12px}.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-bottom:8px;font-size:15px;background:#fff}
-.search label{display:block;font-size:12px;color:#666;margin:6px 0 4px;font-weight:700}
-.tabs{display:flex;gap:8px;padding:0 12px}.tabs button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;background:#ddd}.tabs button.on{background:#0A3D2A;color:#fff}
-.card{background:#fff;margin:12px;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card h3{margin:0} .card small{color:#666} .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.btn{background:#0A3D2A;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:800}.btn.gold{background:#FFC107;color:#0A3D2A}
-.badge{color:#2E7D32;font-weight:700;font-size:13px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}.nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666}.nav .active{color:#0A3D2A}
-.nav .active span{color:#FFC107}
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:90px}
+.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+.header b{font-size:20px;letter-spacing:1px} .header b span{color:#FFC107} .header small{color:#FFC107}
+.wrap{max-width:640px;margin:auto;padding:12px}
+.searchBtns{display:flex;gap:8px;margin:10px 0}
+.sBtn{flex:1;background:#fff;border:1px solid #ddd;border-radius:12px;padding:11px 6px;font-weight:800;font-size:13px;cursor:pointer}
+.sBtn.active{background:#0A3D2A;color:#fff}
+.searchBox{display:none;background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px;margin-bottom:10px}
+.searchBox input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.searchBox small{color:#666}
+.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card b{font-size:16px} .card small{color:#666;font-size:12px;display:block;margin-top:2px}
+.price{font-weight:900} .avail{color:#2E7D32;font-weight:700;font-size:12px}
+.unlock{background:#FFC107;border:none;padding:10px 12px;border-radius:10px;font-weight:900;font-size:12px;white-space:nowrap;cursor:pointer}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}
+.nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666} .nav .active{color:#0A3D2A} .nav .active span{color:#FFC107}
+.empty{background:#fff;border:1px dashed #ddd;border-radius:14px;padding:16px;text-align:center;color:#666;font-size:13px}
 </style></head><body>
-<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIVE MARKET • Work. Hustle. Get Paid. • <span id="myKeys">11 Keys</span></small></div>
-
-<div class="search">
-<label>SEARCH WORKER / JOB</label>
-<input id="q" placeholder="Type worker name or job... e.g. Ada, Plumber, Need Driver" oninput="render()">
-<label>SEARCH SKILL - TYPE ANY SKILL (UNLIMITED)</label>
-<input id="fSkill" placeholder="Type any skill... e.g. Tailor, Welder, Hairdresser, Painter" oninput="render()">
-<label>SEARCH STATE / AREA - TYPE ANY STATE (UNLIMITED)</label>
-<input id="fState" placeholder="Type any state / area... e.g. Abia, Rivers, Kaduna, Wuse" oninput="render()">
+<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIVE MARKET • Work. Hustle. Get Paid. • <span id="kBal">0 Keys</span></small></div>
+<div class="wrap">
+<!-- CLEAN SEARCH - collapsed, tap to open -->
+<div class="searchBtns">
+<button class="sBtn" id="btnWorker" onclick="toggleSearch('worker')">🔍 Search Worker</button>
+<button class="sBtn" id="btnSkill" onclick="toggleSearch('skill')">🔍 Search Skill</button>
+<button class="sBtn" id="btnState" onclick="toggleSearch('state')">🔍 Search State</button>
 </div>
-
-<div class="tabs">
-<button id="tabWorkers" class="on" onclick="setTab('workers')">Workers</button>
-<button id="tabTasks" onclick="setTab('tasks')">Tasks / Jobs</button>
-</div>
+<div class="searchBox" id="boxWorker"><input id="qWorker" placeholder="Type worker name or job... e.g. Ada, Plumber" oninput="render()"><small>Search by name or job</small></div>
+<div class="searchBox" id="boxSkill"><input id="qSkill" placeholder="Type any skill... e.g. Tailor, Welder, Hairdresser" oninput="render()"><small>Unlimited skills - type anything</small></div>
+<div class="searchBox" id="boxState"><input id="qState" placeholder="Type any state / area... e.g. Abia, Rivers, Kaduna" oninput="render()"><small>Unlimited states - type anything</small></div>
 
 <div id="list"></div>
-
-<div class="nav">
-<div class="active">🏪<br><span>Live Market</span></div>
-<div onclick="location.href='oko-office.html'">👤<br>My Office</div>
 </div>
-
-<script src="okoverse-data.js"></script>
+<div class="nav"><div class="active">🏪<br><span>Live Market</span></div><div onclick="location.href='oko-office.html'">👤<br>My Office</div></div>
 <script>
-// FALLBACK: if okoverse-data.js is missing, build OKO_DATA from OKOVERSE_* localStorage
-if(typeof OKO_DATA==='undefined'){
-  window.OKO_DATA={
-    DB:{tasks:[]},
-    getCurrentUser:function(){
-      try{
-        var s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
-        var u=JSON.parse(localStorage.getItem('OKOVERSE_CURRENT_USER')||'null');
-        var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-        var found=u|| (s? users.find(function(x){return x.id===s.id||x.id===s.userId||x.phone===s.phone;}) : null) || users[users.length-1] || {};
-        var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
-        return {id:found.id||'user_1', name:found.fullName||found.name||found.first||'User', keys:bal, phone:found.phone||found.contact||''};
-      }catch(e){ return {id:'user_1', name:'User', keys:11}; }
-    },
-    spendKeys:function(userId,amount,reason){
-      var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
-      if(bal<amount) return {ok:false, msg:'Not enough Keys. Balance: '+bal, balance:bal};
-      bal-=amount; localStorage.setItem('OKOVERSE_KEYBAL', String(bal));
-      try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who:'KEYS',what:reason+' -'+amount+' Keys',time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }catch(e){}
-      return {ok:true, balance:bal};
-    },
-    save:function(){}
-  };
-  // Load real tasks from OKOVERSE_* keys into DB.tasks
-  try{
-    var all=[];
-    ['OKOVERSE_JOBS','OKOVERSE_ERRAND','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS'].forEach(function(k){
-      var arr=JSON.parse(localStorage.getItem(k)||'[]');
-      arr.forEach(function(t){ all.push({id:String(t.id||Date.now()+Math.random()), title:t.title||t.name||'Task', type:t.type||k.replace('OKOVERSE_',''), status:t.status||'ACTIVE', keysFee:t.keysFee||1}); });
-    });
-    OKO_DATA.DB.tasks=all;
-  }catch(e){}
-}
-var tab='workers';
-var WORKERS=[
- {name:'Ada Okafor', skill:'Plumber', state:'FCT', area:'Wuse 2', price:15000, rating:4.8, trust:850, verified:true, avail:'Available Now'},
- {name:'Uchenna Kalu', skill:'Electrician', state:'FCT', area:'Garki', price:12000, rating:4.9, trust:820, verified:true, avail:'Available Now'},
- {name:'Fatima Bello', skill:'Cleaner', state:'Lagos', area:'Lekki', price:8000, rating:4.7, trust:780, verified:true, avail:'Available Now'},
- {name:'Emeka Obi', skill:'Driver', state:'Lagos', area:'Ikeja', price:10000, rating:4.6, trust:700, verified:false, avail:'Busy'},
- {name:'Aisha Musa', skill:'Carpenter', state:'Kano', area:'Sabon Gari', price:9000, rating:4.5, trust:650, verified:true, avail:'Available Now'}
+var DEMO=[
+{name:'Ada Okafor',skill:'Plumber',area:'Wuse 2, FCT',trust:850,price:15000,rating:4.8,avail:'Available Now'},
+{name:'Uchenna Kalu',skill:'Electrician',area:'Garki, FCT',trust:820,price:12000,rating:4.9,avail:'Available Now'},
+{name:'Fatima Bello',skill:'Cleaner',area:'Lekki, Lagos',trust:780,price:8000,rating:4.7,avail:'Available Now'},
+{name:'Emeka Obi',skill:'Driver',area:'Ikeja, Lagos',trust:700,price:10000,rating:4.6,avail:'Busy'},
+{name:'Aisha Musa',skill:'Carpenter',area:'Sabon Gari, Kano',trust:650,price:9000,rating:4.5,avail:'Available Now'}
 ];
-function getMe(){ try{ return OKO_DATA.getCurrentUser(); }catch(e){ return {id:'user_1', keys:11}; } }
-function setTab(t){ tab=t; document.getElementById('tabWorkers').className=t==='workers'?'on':''; document.getElementById('tabTasks').className=t==='tasks'?'on':''; render(); }
-function render(){
-  var me=getMe();
-  document.getElementById('myKeys').textContent=me.keys+' Keys';
-  var q=(document.getElementById('q').value||'').toLowerCase().trim();
-  var st=(document.getElementById('fState').value||'').toLowerCase().trim();
-  var sk=(document.getElementById('fSkill').value||'').toLowerCase().trim();
-  var el=document.getElementById('list');
-  if(tab==='workers'){
-    var list=WORKERS.filter(function(w){
-      var hay=(w.name+' '+w.skill+' '+w.state+' '+w.area).toLowerCase();
-      if(q && hay.indexOf(q)===-1) return false;
-      if(sk && hay.indexOf(sk)===-1) return false;
-      if(st && hay.indexOf(st)===-1) return false;
-      return true;
-    });
-    // Also show real registered users as workers
-    try{
-      var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-      users.forEach(function(u){
-        var nm=u.fullName||u.name||u.first||''; if(!nm) return;
-        var hay=(nm+' '+(u.state||'')).toLowerCase();
-        if(q && hay.indexOf(q)===-1) return;
-        if(st && hay.indexOf(st)===-1) return;
-        list.push({name:nm, skill:'OKOVERSE Member', state:u.state||'Nigeria', area:u.lga||'', price:5000, rating:4.5, trust:100, verified:u.status==='APPROVED', avail:u.status==='APPROVED'?'Available Now':'Pending'});
-      });
-    }catch(e){}
-    if(!list.length){ el.innerHTML='<div class="card">No workers found for your search.<br><small>Try different spelling - search is unlimited, type any skill / state.</small></div>'; return; }
-    el.innerHTML=list.map(function(w){ return '<div class="card"><h3>'+w.name+' '+(w.verified?'✓':'')+'</h3><small>'+w.skill+' • '+w.area+', '+w.state+' • Trust '+w.trust+'</small><div class="row"><span>₦'+w.price.toLocaleString()+'/day<br><span class="badge">'+w.avail+'</span> • ⭐ '+w.rating+'</span><button class="btn gold" onclick="unlock(\''+w.name.replace(/'/g,"")+'\')">Unlock Contact<br><small>2 Keys</small></button></div></div>'; }).join('');
-  } else {
-    var allTasks=(OKO_DATA.DB&&OKO_DATA.DB.tasks)||[];
-    var tasks=allTasks.filter(function(t){ return t.status==='ACTIVE' || t.status==='APPROVED'; });
-    tasks=tasks.filter(function(t){ var hay=(t.title+' '+t.type).toLowerCase(); if(q && hay.indexOf(q)===-1) return false; if(sk && hay.indexOf(sk)===-1) return false; return true; });
-    if(!tasks.length){ el.innerHTML='<div class="card"><h3>No approved tasks yet in Live Market</h3><small>Tasks you post in My Office go to Admin first. After Admin approves, they appear here. Your PENDING tasks: '+allTasks.filter(function(t){return t.status==='PENDING_ADMIN'||t.status==='PENDING'}).length+'</small></div>'; return; }
-    el.innerHTML=tasks.map(function(t){ var idx=allTasks.indexOf(t); return '<div class="card"><h3>'+t.title+'</h3><small>Type: '+t.type+' • Status: '+t.status+' • Fee: '+(t.keysFee||1)+' Keys • ✅ Approved by Admin</small><div class="row"><span>ID: '+String(t.id).slice(-6)+'</span><button class="btn" onclick="applyTask('+idx+')">Apply<br><small>1 Key</small></button></div></div>'; }).join('');
-  }
+function getUsers(){
+  try{ var u=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+    var appr=u.filter(function(x){return x.status==='APPROVED';});
+    return appr.map(function(x){ return {name:(x.fullName||x.name||((x.first||'')+' '+(x.surname||''))), skill:x.skill||'OKOVERSE Member', area:((x.lga||'')+', '+(x.state||'Nigeria')), trust:100, price:5000, rating:4.5, avail:x.status==='APPROVED'?'Available Now':'Pending'}; });
+  }catch(e){ return []; }
 }
-function unlock(name){ var me=getMe(); var r=OKO_DATA.spendKeys(me.id,2,'Unlock Contact: '+name); if(!r.ok){ alert('BLOCKED: '+r.msg); return; } alert('UNLOCKED!\n'+name+' - Phone: 0803 XXX XXXX (Demo)\n-2 Keys. Balance: '+r.balance); render(); }
-function applyTask(i){ var t=OKO_DATA.DB.tasks[i]; var me=getMe(); var r=OKO_DATA.spendKeys(me.id,1,'Apply For Job: '+t.title); if(!r.ok){ alert('BLOCKED: '+r.msg); return; } t.status='ACTIVE'; t.workerId=me.id; try{OKO_DATA.save();}catch(e){} alert('APPLIED!\n-1 Key. Balance: '+r.balance); render(); }
+function getTasks(){
+  var out=[];
+  ['OKOVERSE_JOBS','OKOVERSE_ERRAND','OKOVERSE_PROPERTY','OKOVERSE_PRODUCTS'].forEach(function(k){
+    try{ var arr=JSON.parse(localStorage.getItem(k)||'[]');
+      arr.filter(function(t){return t.status==='APPROVED';}).forEach(function(t){ out.push({name:t.title||'Task',skill:t.type||k,area:'OKOVERSE Market',trust:100,price:(t.keysFee||0)*50,rating:5.0,avail:'Task • Approved',isTask:true}); });
+    }catch(e){}
+  });
+  return out;
+}
+function toggleSearch(which){
+  var boxes={worker:'boxWorker',skill:'boxSkill',state:'boxState'};
+  var btns={worker:'btnWorker',skill:'btnSkill',state:'btnState'};
+  Object.keys(boxes).forEach(function(k){
+    var show=(k===which && document.getElementById(boxes[k]).style.display!=='block');
+    document.getElementById(boxes[k]).style.display=show?'block':'none';
+    document.getElementById(btns[k]).classList.toggle('active',show);
+    if(show) setTimeout(function(){ document.getElementById({worker:'qWorker',skill:'qSkill',state:'qState'}[k]).focus(); },50);
+  });
+}
+function render(){
+  var qW=(document.getElementById('qWorker').value||'').toLowerCase();
+  var qS=(document.getElementById('qSkill').value||'').toLowerCase();
+  var qSt=(document.getElementById('qState').value||'').toLowerCase();
+  var all=DEMO.concat(getUsers()).concat(getTasks());
+  // dedupe by name+skill
+  var seen={}; all=all.filter(function(x){ var k=x.name+'|'+x.skill; if(seen[k]) return false; seen[k]=true; return true; });
+  var filtered=all.filter(function(x){
+    if(qW && !(x.name.toLowerCase().includes(qW)||x.skill.toLowerCase().includes(qW))) return false;
+    if(qS && !x.skill.toLowerCase().includes(qS)) return false;
+    if(qSt && !x.area.toLowerCase().includes(qSt)) return false;
+    return true;
+  });
+  var el=document.getElementById('list');
+  if(!filtered.length) el.innerHTML='<div class="empty">No results. Try another name / skill / state.</div>';
+  else el.innerHTML=filtered.map(function(x){
+    return '<div class="card"><div><b>'+x.name+' ✓</b><small>'+x.skill+' • '+x.area+' • Trust '+x.trust+'</small><div><span class="price">₦'+x.price.toLocaleString()+'/day</span> <span class="avail">'+x.avail+' ★ '+x.rating+'</span></div></div><button class="unlock" onclick="unlock(\''+x.name.replace(/'/g,'')+'\')">Unlock Contact<br>2 Keys</button></div>';
+  }).join('');
+  try{ var bal=localStorage.getItem('OKOVERSE_KEYBAL')||'11'; document.getElementById('kBal').textContent=bal+' Keys'; }catch(e){}
+}
+function unlock(name){
+  var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
+  if(bal<2){ alert('Not enough Keys. Balance: '+bal); return; }
+  if(!confirm('Unlock contact for '+name+' for 2 Keys?')) return;
+  bal-=2; localStorage.setItem('OKOVERSE_KEYBAL',String(bal));
+  alert('✅ Unlocked! Contact for '+name+' will be shown by Admin after approval.\nNew balance: '+bal+' Keys');
+  render();
+}
 render();
 </script></body></html>
