@@ -3,8 +3,9 @@
 <title>My Office - OKOVERSE</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:90px}
-.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center;position:sticky;top:0;display:flex;align-items:center;justify-content:center;gap:10px}
 .header b{font-size:20px;letter-spacing:1px} .header span{color:#FFC107}
+.menuBtn{background:#FFC107;border:none;font-size:22px;padding:6px 12px;border-radius:10px;font-weight:900;cursor:pointer;color:#0A3D2A}
 .profile{background:#fff;margin:12px;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .avatar{width:64px;height:64px;border-radius:50%;background:#0A3D2A;color:#FFC107;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;flex-shrink:0}
 .profile h2{margin:0;font-size:18px} .badge{color:#2E7D32;font-size:13px;font-weight:700}
@@ -14,26 +15,44 @@
 .card{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
 .card .ico{font-size:26px} .card b{display:block;margin-top:6px;font-size:14px} .card small{color:#666;font-size:12px}
 .card.gold{border:2px solid #FFC107}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0;z-index:10}
 .nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666} .nav .active{color:#0A3D2A} .nav .active span{color:#FFC107}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;background:#fff;transform:translateX(-100%);transition:.25s;z-index:21;padding:16px;overflow:auto}
+.sidebar.open{transform:translateX(0)} .overlay.show{display:block}
+.sidebar h2{margin:0 0 4px} .sidebar small{color:#666}
+.mItem{display:block;width:100%;text-align:left;padding:13px;border:1px solid #eee;border-radius:12px;margin:8px 0;background:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.mItem.red{background:#FEE2E2;color:#991B1B;border-color:#FECACA}
+.sub{display:none;margin-left:10px} .sub a{display:block;padding:12px;border:1px solid #eee;border-radius:12px;margin:6px 0;text-decoration:none;color:#111;font-weight:700}
+.sub a.disabled{color:#999;pointer-events:none}
 </style></head><body>
-<div class="header"><b>OKO<span>VERSE</span></b><br><small>My Office</small></div>
-
-<div class="profile">
-<div class="avatar" id="pAvatar">U</div>
-<div><h2 id="pName">User</h2><div class="badge" id="pStatus">• Pending Approval</div><small id="pMeta">Trust 100 • Nigeria</small></div>
+<div class="header"><button class="menuBtn" onclick="openMenu()">☰</button><div><b>OKO<span>VERSE</span></b><br><small>My Office</small></div><span style="width:38px"></span></div>
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="sidebar" id="sidebar">
+<h2>📂 Menu</h2><small id="menuUser">User</small>
+<button class="mItem" onclick="toggleContact()">📞 Contact Us ▼</button>
+<div class="sub" id="contactSub">
+<a href="#" id="linkEmail">📧 Email</a>
+<a href="#" id="linkChat">💬 Google Chat</a>
+<a href="#" id="linkTelegram">✈️ Telegram</a>
+<a href="#" id="linkWhats">💚 WhatsApp</a>
 </div>
-
+<button class="mItem" onclick="location.href='oko-home.html'">🏪 Live Market</button>
+<button class="mItem" onclick="location.href='oko-home.html'">🏠 Home (New)</button>
+<button class="mItem" onclick="location.href='admin.html'">🛡️ Admin One</button>
+<button class="mItem red" onclick="logout()">🚪 Log Out</button>
+<button class="mItem" onclick="closeMenu()">✕ Close</button>
+</div>
+<div class="profile"><div class="avatar" id="pAvatar">U</div><div><h2 id="pName">User</h2><div class="badge" id="pStatus">• Pending Approval</div><small id="pMeta">Trust 100 • Nigeria</small></div></div>
 <div class="keys"><div>Keys Balance<br><b id="kBal">11 Keys</b><br><small id="kTrust">Trust 100 / 100</small></div><button onclick="buyKeys()">+ Buy Keys</button></div>
-
 <div class="grid">
-<div class="card" onclick="go('My Skills','Coming in Batch C - Skills list')"><div class="ico">🛠️</div><b>My Skills</b><small id="skillLabel">Member</small></div>
+<div class="card" onclick="go('My Skills','Coming in Batch C')"><div class="ico">🛠️</div><b>My Skills</b><small id="skillLabel">Member</small></div>
 <div class="card gold" onclick="doTask('postVacancy','Post Vacancy',5)"><div class="ico">💼</div><b>Post Vacancy</b><small>5 Keys</small></div>
 <div class="card gold" onclick="doTask('sendErrand','Post Errand',3)"><div class="ico">🏃</div><b>Post Errand</b><small>3 Keys</small></div>
 <div class="card gold" onclick="doTask('postProperty','Sell Property',6)"><div class="ico">🏠</div><b>Sell Property</b><small>6 Keys</small></div>
 <div class="card gold" onclick="doTask('viralPost','Post Product',4)"><div class="ico">📦</div><b>Post Product</b><small>4 Keys - Viral</small></div>
 <div class="card" onclick="go('Rent Username','Coming in Batch C')"><div class="ico">🏷️</div><b>Rent Username</b><small id="rentUser">@user</small></div>
-<div class="card gold" onclick="go('Key Shop','Use Buy Keys above - Paystack in Batch D')"><div class="ico">🔑</div><b>Key Shop</b><small>₦50 / Key</small></div>
+<div class="card gold" onclick="go('Key Shop','Use Buy Keys above')"><div class="ico">🔑</div><b>Key Shop</b><small>₦50 / Key</small></div>
 <div class="card" onclick="showAudit()"><div class="ico">👛</div><b>My Key Bag</b><small id="auditCount">Audit: 0</small></div>
 <div class="card" onclick="go('Share Keys','Coming in Batch C')"><div class="ico">🎁</div><b>Share Keys</b><small>Send to friend</small></div>
 <div class="card" onclick="go('Watch Me','Coming in Batch C')"><div class="ico">👁️</div><b>Watch Me</b><small>Followers</small></div>
@@ -42,85 +61,57 @@
 <div class="card" onclick="go('My People','Coming in Batch C')"><div class="ico">🤝</div><b>My People</b><small>Network</small></div>
 <div class="card" onclick="go('Clubs','Coming in Batch C')"><div class="ico">🏆</div><b>Clubs</b><small>OKOVERSE Clubs</small></div>
 </div>
-
-<div class="nav">
-<div onclick="location.href='oko-home.html'">🏪<br>Live Market</div>
-<div class="active">👤<br><span>My Office</span></div>
-</div>
-
+<div class="nav"><div onclick="location.href='oko-home.html'">🏪<br>Live Market</div><div class="active">👤<br><span>My Office</span></div></div>
 <script src="okoverse-data.js"></script>
 <script>
-// FALLBACK: if okoverse-data.js missing, build from OKOVERSE_* localStorage
+function openMenu(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeMenu(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function toggleContact(){var s=document.getElementById('contactSub');s.style.display=(s.style.display==='block'?'none':'block');}
+function logout(){if(!confirm('Log Out from OKOVERSE?'))return;try{sessionStorage.removeItem('OKOVERSE_USER');sessionStorage.removeItem('OKOVERSE_SESSION');localStorage.removeItem('OKOVERSE_CURRENT_USER');}catch(e){}location.href='index.html';}
 if(typeof OKO_DATA==='undefined'){
   window.OKO_DATA={
-    DB:{audit:[], tasks:[]},
-    getCurrentUser:function(){
-      try{
-        var s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
-        var u=JSON.parse(localStorage.getItem('OKOVERSE_CURRENT_USER')||'null');
-        var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-        var found=u||(s?users.find(function(x){return x.id===s.id||x.id===s.userId||x.phone===s.phone;}):null)||users[users.length-1]||{};
-        var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
-        var nm=found.fullName||found.name||found.first||'User';
-        return {id:found.id||'user_1', name:nm, fullName:nm, keys:bal, trust_display:100, trust_100:100, passport:'OKO-NG-'+String(found.id||'000000').slice(-6), skill:'OKOVERSE Member', area:found.lga||'', state:found.state||'Nigeria', status:found.status||'PENDING', phone:found.phone||found.contact||''};
-      }catch(e){ return {id:'user_1', name:'User', keys:11, trust_display:100, trust_100:100, passport:'OKO-NG-000000', skill:'Member', area:'', state:'Nigeria', status:'PENDING'}; }
-    },
-    spendKeys:function(userId,amount,reason){
-      var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
-      if(bal<amount) return {ok:false, msg:'Not enough Keys. Balance: '+bal, balance:bal};
-      bal-=amount; localStorage.setItem('OKOVERSE_KEYBAL', String(bal));
-      try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who:'KEYS',what:reason+' -'+amount+' Keys',time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); OKO_DATA.DB.audit=a; }catch(e){}
-      return {ok:true, balance:bal};
-    },
-    addKeys:function(userId,n,reason){
-      var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
-      bal+=n; localStorage.setItem('OKOVERSE_KEYBAL', String(bal));
-      try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who:'KEYS',what:reason+' +'+n+' Keys',time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); OKO_DATA.DB.audit=a; }catch(e){}
-      return {ok:true, balance:bal};
-    },
-    save:function(){},
-    checkUser:function(){ return {ok:true}; },
-    checkTrust:function(){ return {ok:true}; },
-    createTask:function(type,title,userId,fee,extra){
-      var id='TASK-'+Date.now();
-      var map={postVacancy:'OKOVERSE_JOBS', sendErrand:'OKOVERSE_ERRAND', postProperty:'OKOVERSE_PROPERTY', viralPost:'OKOVERSE_PRODUCTS'};
-      var key=map[type]||'OKOVERSE_JOBS';
-      try{ var arr=JSON.parse(localStorage.getItem(key)||'[]'); var t={id:id, title:title, type:type, status:'PENDING_ADMIN', keysFee:fee, created:new Date().toLocaleString(), userId:userId}; arr.push(t); localStorage.setItem(key, JSON.stringify(arr)); OKO_DATA.DB.tasks.push(t); return t; }catch(e){ return {id:id}; }
-    },
-    lockKeysForTask:function(){ return true; }
+    DB:{audit:[],tasks:[]},
+    getCurrentUser:function(){try{var s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');var u=JSON.parse(localStorage.getItem('OKOVERSE_CURRENT_USER')||'null');var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');var found=u||(s?users.find(function(x){return x.id===s.id||x.id===s.userId||x.phone===s.phone;}):null)||users[users.length-1]||{};var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');if(isNaN(bal))bal=11;var nm=found.fullName||found.name||((found.first||'')+' '+(found.surname||''))||'User';return {id:found.id||'user_1',name:nm,fullName:nm,keys:bal,trust_display:100,trust_100:100,passport:'OKO-NG-'+String(found.id||'000000').slice(-6),skill:'OKOVERSE Member',area:found.lga||'',state:found.state||'Nigeria',status:found.status||'PENDING',phone:found.phone||''};}catch(e){return {id:'user_1',name:'User',keys:11,trust_display:100,trust_100:100,passport:'OKO-NG-000000',skill:'Member',area:'',state:'Nigeria',status:'PENDING'};}},
+    spendKeys:function(userId,amount,reason){var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');if(isNaN(bal))bal=11;if(bal<amount)return{ok:false,msg:'Not enough Keys. Balance: '+bal,balance:bal};bal-=amount;localStorage.setItem('OKOVERSE_KEYBAL',String(bal));try{var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');a.push({who:'KEYS',what:reason+' -'+amount+' Keys',time:new Date().toLocaleString()});localStorage.setItem('OKOVERSE_AUDIT',JSON.stringify(a));OKO_DATA.DB.audit=a;}catch(e){}return{ok:true,balance:bal};},
+    addKeys:function(userId,n,reason){var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');if(isNaN(bal))bal=11;bal+=n;localStorage.setItem('OKOVERSE_KEYBAL',String(bal));try{var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');a.push({who:'KEYS',what:reason+' +'+n+' Keys',time:new Date().toLocaleString()});localStorage.setItem('OKOVERSE_AUDIT',JSON.stringify(a));OKO_DATA.DB.audit=a;}catch(e){}return{ok:true,balance:bal};},
+    save:function(){},checkUser:function(){return{ok:true};},checkTrust:function(){return{ok:true};},
+    createTask:function(type,title,userId,fee,extra){var id='TASK-'+Date.now();var map={postVacancy:'OKOVERSE_JOBS',sendErrand:'OKOVERSE_ERRAND',postProperty:'OKOVERSE_PROPERTY',viralPost:'OKOVERSE_PRODUCTS'};var key=map[type]||'OKOVERSE_JOBS';try{var arr=JSON.parse(localStorage.getItem(key)||'[]');var t={id:id,title:title,type:type,status:'PENDING_ADMIN',keysFee:fee,created:new Date().toLocaleString(),userId:userId};arr.push(t);localStorage.setItem(key,JSON.stringify(arr));OKO_DATA.DB.tasks.push(t);return t;}catch(e){return{id:id};}},
+    lockKeysForTask:function(){return true;}
   };
-  try{ OKO_DATA.DB.audit=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); }catch(e){}
+  try{OKO_DATA.DB.audit=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');}catch(e){}
 }
-function getMe(){ try{ return OKO_DATA.getCurrentUser(); }catch(e){ return {name:'User', keys:11, trust_display:100, trust_100:100, passport:'OKO-NG-000000', skill:'Member', area:'', state:'Nigeria'}; } }
+function getMe(){try{return OKO_DATA.getCurrentUser();}catch(e){return{name:'User',keys:11,trust_display:100,trust_100:100,passport:'OKO-NG-000000',skill:'Member',area:'',state:'Nigeria'};}}
+function getContacts(){try{return JSON.parse(localStorage.getItem('OKOVERSE_CONTACTS')||'{}');}catch(e){return {};}}
 function refresh(){
-  var u = getMe();
-  document.getElementById('pName').textContent = u.name;
-  document.getElementById('pAvatar').textContent = (u.name||'U').charAt(0).toUpperCase();
-  document.getElementById('pStatus').textContent = (u.status==='APPROVED'?'✓ Verified • Gold Elite':'• '+ (u.status||'Pending Approval'));
-  document.getElementById('pMeta').textContent = 'Trust '+(u.trust_display||100)+' • Passport '+(u.passport||'')+' • '+(u.skill||'Member')+' • '+((u.area?u.area+', ':'')+(u.state||'Nigeria'));
-  document.getElementById('kBal').textContent = u.keys+' Keys';
-  document.getElementById('kTrust').textContent = 'Trust '+(u.trust_100||100)+' / 100';
-  document.getElementById('skillLabel').textContent = u.skill||'Member';
-  document.getElementById('rentUser').textContent = '@'+(u.name||'user').toLowerCase().replace(/\s+/g,'.');
-  try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); document.getElementById('auditCount').textContent = 'Audit: '+a.length; }catch(e){}
+  var u=getMe();
+  document.getElementById('pName').textContent=u.name;
+  document.getElementById('menuUser').textContent=u.name+' • '+(u.phone||'');
+  document.getElementById('pAvatar').textContent=(u.name||'U').charAt(0).toUpperCase();
+  document.getElementById('pStatus').textContent=(u.status==='APPROVED'?'✓ Verified • Gold Elite':'• '+(u.status||'Pending Approval'));
+  document.getElementById('pMeta').textContent='Trust '+(u.trust_display||100)+' • Passport '+(u.passport||'')+' • '+(u.skill||'Member')+' • '+((u.area?u.area+', ':'')+(u.state||'Nigeria'));
+  document.getElementById('kBal').textContent=u.keys+' Keys';
+  document.getElementById('kTrust').textContent='Trust '+(u.trust_100||100)+' / 100';
+  document.getElementById('skillLabel').textContent=u.skill||'Member';
+  document.getElementById('rentUser').textContent='@'+(u.name||'user').toLowerCase().replace(/\s+/g,'.');
+  try{var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');document.getElementById('auditCount').textContent='Audit: '+a.length;}catch(e){}
+  // CONTACTS FROM ADMIN - editable, no code needed
+  var c=getContacts(); var me=u.name||'OKOVERSE User';
+  var e=document.getElementById('linkEmail');
+  if(c.email){ e.href='mailto:'+c.email+'?subject=OKOVERSE%20Support%20-%20'+encodeURIComponent(me); e.textContent='📧 Email - '+c.email; e.classList.remove('disabled'); }
+  else{ e.href='#'; e.textContent='📧 Email - Not set yet (Ask Admin)'; e.classList.add('disabled'); e.onclick=function(){alert('Email not set yet. Admin will add it in Admin → Contact Settings.');return false;} }
+  var t=document.getElementById('linkTelegram');
+  if(c.telegram){ t.href='https://t.me/'+c.telegram; t.target='_blank'; t.textContent='✈️ Telegram - @'+c.telegram; t.classList.remove('disabled'); }
+  else{ t.href='#'; t.textContent='✈️ Telegram - Not set yet'; t.classList.add('disabled'); t.onclick=function(){alert('Telegram not set yet. Admin will add it.');return false;} }
+  var g=document.getElementById('linkChat');
+  if(c.chat){ g.href='https://chat.google.com/room/create?email='+encodeURIComponent(c.chat); g.target='_blank'; g.textContent='💬 Google Chat - '+c.chat; g.classList.remove('disabled'); }
+  else{ g.href='#'; g.textContent='💬 Google Chat - Not set yet'; g.classList.add('disabled'); g.onclick=function(){alert('Google Chat not set yet. Admin will add it.');return false;} }
+  var w=document.getElementById('linkWhats');
+  if(c.whatsapp){ w.href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent('Hello OKOVERSE, I am '+me); w.target='_blank'; w.textContent='💚 WhatsApp - '+c.whatsapp; w.classList.remove('disabled'); }
+  else{ w.href='#'; w.textContent='💚 WhatsApp - Not set yet'; w.classList.add('disabled'); w.onclick=function(){alert('WhatsApp not set yet. Admin will add it.');return false;} }
 }
-function doTask(type, title, fee){
-  var me = getMe();
-  var r = OKO_DATA.spendKeys(me.id, fee, title);
-  if(!r.ok){ alert('BLOCKED: '+r.msg); return; }
-  var t = OKO_DATA.createTask(type, title, me.id, fee, {});
-  try{ OKO_DATA.lockKeysForTask(t.id, fee); }catch(e){}
-  alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN - Waiting for Admin approval, then it appears in Live Market');
-  refresh();
-}
-function go(title, msg){ alert(title+'\n'+msg); }
-function showAudit(){
-  try{
-    var a = JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');
-    var txt = a.slice(-5).map(function(x){ return (x.who||'')+' - '+(x.what||''); }).join('\n') || 'No activity yet';
-    alert('My Key Bag - Recent Audit:\n'+txt);
-  }catch(e){ alert('My Key Bag - No activity yet'); }
-}
-function buyKeys(){ var n = prompt('How many Keys to buy? Min 7, ₦50 per Key.\nType number:', '7'); if(!n) return; n = parseInt(n); if(isNaN(n)||n<7){ alert('Min is 7 Keys'); return; } var me=getMe(); var r = OKO_DATA.addKeys(me.id, n, 'Buy Keys - Demo (Paystack in Batch D)'); alert('Demo Buy: +'+n+' Keys\nNew balance: '+r.balance+' Keys\nReal Paystack comes in Batch D'); refresh(); }
+function doTask(type,title,fee){var me=getMe();var r=OKO_DATA.spendKeys(me.id,fee,title);if(!r.ok){alert('BLOCKED: '+r.msg);return;}var t=OKO_DATA.createTask(type,title,me.id,fee,{});try{OKO_DATA.lockKeysForTask(t.id,fee);}catch(e){}alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN');refresh();}
+function go(title,msg){alert(title+'\n'+msg);}
+function showAudit(){try{var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');var txt=a.slice(-5).map(function(x){return (x.who||'')+' - '+(x.what||'');}).join('\n')||'No activity yet';alert('My Key Bag - Recent Audit:\n'+txt);}catch(e){alert('My Key Bag - No activity yet');}}
+function buyKeys(){var n=prompt('How many Keys to buy? Min 7, ₦50 per Key.\nType number:','7');if(!n)return;n=parseInt(n);if(isNaN(n)||n<7){alert('Min is 7 Keys');return;}var me=getMe();var r=OKO_DATA.addKeys(me.id,n,'Buy Keys - Demo');alert('Demo Buy: +'+n+' Keys\nNew balance: '+r.balance+' Keys');refresh();}
 refresh();
 </script></body></html>
