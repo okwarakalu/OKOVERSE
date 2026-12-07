@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home - OKOVERSE</title>
+<style>*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:90px}
+.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center}.header b{font-size:20px}.header span{color:#FFC107}
+.search{margin:12px}.search input,.search select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:8px;font-size:15px}
+.tabs{display:flex;gap:8px;padding:0 12px}.tabs button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;background:#ddd}.tabs button.on{background:#0A3D2A;color:#fff}
+.card{background:#fff;margin:12px;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card h3{margin:0} .card small{color:#666} .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.btn{background:#0A3D2A;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:800}.btn.gold{background:#FFC107;color:#0A3D2A}
+.badge{color:#2E7D32;font-weight:700;font-size:13px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px 0}.nav div{flex:1;text-align:center;font-size:12px;color:#666}.nav .active{color:#0A3D2A;font-weight:800}.nav .center{background:#FFC107;color:#0A3D2A;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-18px auto 0;font-weight:900}
+</style></head><body>
+<div class="header"><b>OKO<span>VERSE</span></b><br><small>Work. Hustle. Get Paid. • <span id="myKeys">120 Keys</span></small></div>
+
+<div class="search">
+<input id="q" placeholder="Search skill, name, area... e.g. Plumber, Wuse" oninput="render()">
+<select id="fState" onchange="render()"><option value="">All States</option><option>FCT</option><option>Lagos</option><option>Kano</option><option>Enugu</option></select>
+<select id="fSkill" onchange="render()"><option value="">All Skills</option><option>Plumber</option><option>Electrician</option><option>Cleaner</option><option>Driver</option><option>Carpenter</option></select>
+</div>
+
+<div class="tabs">
+<button id="tabWorkers" class="on" onclick="setTab('workers')">Workers</button>
+<button id="tabTasks" onclick="setTab('tasks')">Tasks / Jobs</button>
+</div>
+
+<div id="list"></div>
+
+<div class="nav"><div class="active">🏠<br>Home</div><div onclick="document.getElementById('q').focus()">🔍<br>Search</div><div onclick="location.href='oko-office.html'"><div class="center">+</div>Create</div><div>💬<br>Chat</div><div onclick="location.href='oko-office.html'">👤<br>My Office</div></div>
+
+<script src="okoverse-data.js"></script>
+<script>
+var tab = 'workers';
+// Seed workers - demo data for structure test. Real signup replaces this in Batch E.
+var WORKERS = [
+ {name:'Ada Okafor', skill:'Plumber', state:'FCT', area:'Wuse 2', price:15000, rating:4.8, trust:850, verified:true, avail:'Available Now'},
+ {name:'Uchenna Kalu', skill:'Electrician', state:'FCT', area:'Garki', price:12000, rating:4.9, trust:820, verified:true, avail:'Available Now'},
+ {name:'Fatima Bello', skill:'Cleaner', state:'Lagos', area:'Lekki', price:8000, rating:4.7, trust:780, verified:true, avail:'Available Now'},
+ {name:'Emeka Obi', skill:'Driver', state:'Lagos', area:'Ikeja', price:10000, rating:4.6, trust:700, verified:false, avail:'Busy'},
+ {name:'Aisha Musa', skill:'Carpenter', state:'Kano', area:'Sabon Gari', price:9000, rating:4.5, trust:650, verified:true, avail:'Available Now'}
+];
+function setTab(t){ tab=t; document.getElementById('tabWorkers').className = t==='workers'?'on':''; document.getElementById('tabTasks').className = t==='tasks'?'on':''; render(); }
+function render(){
+  var me = OKO_DATA.getCurrentUser();
+  document.getElementById('myKeys').textContent = me.keys+' Keys';
+  var q = (document.getElementById('q').value||'').toLowerCase();
+  var st = document.getElementById('fState').value;
+  var sk = document.getElementById('fSkill').value;
+  var el = document.getElementById('list');
+  if(tab==='workers'){
+    var list = WORKERS.filter(function(w){
+      if(st && w.state!==st) return false;
+      if(sk && w.skill!==sk) return false;
+      if(q && (w.name.toLowerCase()+w.skill.toLowerCase()+w.area.toLowerCase()).indexOf(q)===-1) return false;
+      return true;
+    });
+    if(!list.length){ el.innerHTML='<div class="card">No workers found. Try clear search.</div>'; return; }
+    el.innerHTML = list.map(function(w){
+      return '<div class="card"><h3>'+w.name+' '+(w.verified?'✓':'')+'</h3><small>'+w.skill+' • '+w.area+', '+w.state+' • Trust '+w.trust+'</small><div class="row"><span>₦'+w.price.toLocaleString()+'/day<br><span class="badge">'+w.avail+'</span> • ⭐ '+w.rating+'</span><button class="btn gold" onclick="unlock(\''+w.name+'\')">Unlock Contact<br><small>2 Keys</small></button></div></div>';
+    }).join('');
+  } else {
+    var tasks = OKO_DATA.DB.tasks;
+    if(!tasks.length){ el.innerHTML='<div class="card"><h3>No tasks yet</h3><small>Go to My Office → Post Vacancy (5 Keys) / Post Errand (3 Keys) to create one. Then it appears here.</small></div>'; return; }
+    el.innerHTML = tasks.map(function(t,i){
+      return '<div class="card"><h3>'+t.title+'</h3><small>Type: '+t.type+' • Status: '+t.status+' • Fee: '+t.keysFee+' Keys</small><div class="row"><span>ID: '+t.id.slice(-6)+'</span><button class="btn" onclick="applyTask('+i+')">Apply<br><small>1 Key</small></button></div></div>';
+    }).join('');
+  }
+}
+function unlock(name){
+  var r = OKO_DATA.spendKeys('user_ada', 2, 'Unlock Contact: '+name);
+  if(!r.ok){ alert('BLOCKED: '+r.msg); return; }
+  alert('UNLOCKED!\n'+name+' - Phone: 0803 XXX XXXX (Demo)\n-2 Keys. Balance: '+r.balance);
+  render();
+}
+function applyTask(i){
+  var t = OKO_DATA.DB.tasks[i];
+  if(t.status!=='PENDING_ADMIN' && t.status!=='ACTIVE'){ alert('This task is already '+t.status); return; }
+  var r = OKO_DATA.spendKeys('user_ada', 1, 'Apply For Job: '+t.title);
+  if(!r.ok){ alert('BLOCKED: '+r.msg); return; }
+  t.status='ACTIVE'; t.workerId='user_ada'; OKO_DATA.save();
+  alert('APPLIED!\n-1 Key. Balance: '+r.balance+'\nTask now ACTIVE. Private Room opens in Batch D (Chat).');
+  render();
+}
+render();
+</script></body></html>
