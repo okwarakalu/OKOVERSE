@@ -11,9 +11,15 @@ label{display:block;font-size:12px;margin:10px 0 4px;opacity:.85}
 input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;color:#000;background:#fff}
 .upload{border:1px dashed #D4AF37;padding:12px;border-radius:10px;text-align:center;font-size:12px}
 .btn-gold{width:100%;padding:14px;border:0;border-radius:12px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin-top:14px}
+.btn-dark{width:100%;padding:12px;border:0;border-radius:10px;background:#fff;color:#0A1931;font-weight:800;cursor:pointer;margin-top:8px}
 .hidden{display:none!important}.center{text-align:center}.small{text-align:center;font-size:12px;opacity:.75}
 #msg{padding:10px;border-radius:10px;font-size:13px;margin-bottom:8px;text-align:center}.err{background:#ef4444}.ok{background:#22c55e;color:#000}.hint{font-size:11px;opacity:.7;margin:2px 0 0}
 a{color:#D4AF37}
+#camBox{border:1px solid #D4AF37;border-radius:12px;padding:10px;text-align:center;margin-top:8px}
+#camVideo{width:100%;max-height:260px;border-radius:10px;background:#000;object-fit:cover}
+#selfiePreview{width:100%;max-height:200px;border-radius:10px;display:none;object-fit:cover}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
+.modal.show{display:flex}.modalBox{background:#13294B;width:100%;max-width:400px;border-radius:16px;padding:18px}
 </style></head><body>
 <div class="top"><div class="logo">O</div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid.</p></div>
 <div class="wrap">
@@ -27,14 +33,24 @@ a{color:#D4AF37}
 <div><label>Middle Name</label><input id="suMiddle" placeholder="Middle Name"></div></div>
 <label>Surname</label><input id="suSurname" required placeholder="Surname">
 <label>State of Origin</label><select id="state" required><option value="">Select State</option></select>
-<label>Local Government Area</label><select id="lga" required><option value="">Select LGA - select State first</option></select>
-<p class="hint">LGA list updates after State is selected.</p>
+<!-- LGA IS NOW TYPE, NOT SELECT -->
+<label>Local Government Area — Type your LGA</label><input id="lga" required placeholder="Type your LGA, e.g. Ikeja, Garki, Onitsha North">
 <label>Email (optional)</label><input id="suEmail" type="email" placeholder="Email (optional)">
 <label>Phone Number</label><input id="suPhone" type="tel" required placeholder="Phone Number">
 <label>Gender</label><select id="suGender" required><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
 <label>Residential Address</label><input id="suAddress" required placeholder="Residential Address">
 <label>Upload Valid ID</label><div class="upload">Voter Card / NIN / Intl Passport / State of Origin / LGA ID<br><input id="suID" type="file"></div>
-<label>Selfie</label><div class="upload">Take / Upload Selfie<br><input id="suSelfie" type="file" accept="image/*"></div>
+<!-- LIVE SELFIE - FRONT CAMERA -->
+<label>Live Selfie — Front Camera Only</label>
+<div id="camBox">
+<img id="selfiePreview">
+<video id="camVideo" autoplay playsinline muted class="hidden"></video>
+<button type="button" class="btn-dark" id="btnCam" onclick="openCamera()">📸 Open Front Camera — Take Live Selfie</button>
+<button type="button" class="btn-gold hidden" id="btnSnap" onclick="takeSelfie()">📸 SNAP SELFIE</button>
+<button type="button" class="btn-dark hidden" id="btnRetake" onclick="retakeSelfie()">🔄 Retake</button>
+<p class="hint" id="camHint">Tap to open front camera. No upload from gallery. Live face only.</p>
+<input type="hidden" id="selfieData">
+</div>
 <label>Create Password</label><input id="suPass" type="password" required placeholder="Create Password">
 <label>Confirm Password</label><input id="suPass2" type="password" required placeholder="Confirm Password">
 <button class="btn-gold" type="submit">Sign Up</button>
@@ -43,28 +59,72 @@ a{color:#D4AF37}
 <label>Phone Number or Email</label><input id="liUser" required placeholder="Phone or Email">
 <label>Password</label><input id="liPass" type="password" required placeholder="Password">
 <button class="btn-gold" type="submit">Login</button>
-<p class="center"><a href="#" onclick="alert('Contact Admin One to reset password.');return false;">Forgotten Password?</a></p>
+<p class="center"><a href="#" onclick="openForgot();return false;">Forgotten Password? — Send SMS to my phone</a></p>
 </form>
 <p class="small">By signing up you agree to OKOVERSE Terms.</p>
 </div>
+
+<!-- FORGOT PASSWORD - SMS FLOW (Real SMS comes later, demo code 1234 for now) -->
+<div class="modal" id="forgotModal"><div class="modalBox">
+<h3 style="margin:0">🔐 Forgot Password</h3><p class="hint">We will send a reset code via SMS to the phone number you used to Sign Up. Real SMS comes in Batch D. For now demo code is 1234.</p>
+<div id="fpStep1">
+<label>Phone Number you signed up with</label><input id="fpPhone" placeholder="e.g. 080...">
+<button class="btn-gold" type="button" onclick="sendSMS()">📩 Send SMS Code</button>
+</div>
+<div id="fpStep2" class="hidden">
+<label>SMS Code (Demo: 1234)</label><input id="fpCode" placeholder="Enter 4-digit code">
+<label>New Password</label><input id="fpNew" type="password" placeholder="New Password">
+<button class="btn-gold" type="button" onclick="resetPass()">✅ Reset Password</button>
+</div>
+<button class="btn-dark" type="button" onclick="closeForgot()">Close</button>
+<div id="fpMsg" class="small" style="margin-top:8px"></div>
+</div></div>
+
 <script>
 function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function showMsg(t,ok){let m=document.getElementById('msg');m.textContent=t;m.className=ok?'ok':'err';m.classList.remove('hidden');}
 function showForm(w){document.getElementById('form-signup').classList.toggle('hidden',w!=='signup');document.getElementById('form-login').classList.toggle('hidden',w!=='login');document.getElementById('tab-signup').classList.toggle('active',w==='signup');document.getElementById('tab-login').classList.toggle('active',w==='login');}
-const STATES={Lagos:["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry","Ajah","Agege","Oshodi"],Abuja:["Garki","Wuse","Maitama","Asokoro","Gwagwalada","Kuje","Bwari","Kubwa","Lugbe","Nyanya"],Rivers:["Port Harcourt","Obio-Akpor","Eleme","Ikwerre","Oyigbo"],Kano:["Kano Municipal","Nasarawa","Fagge","Dala","Gwale"],Kaduna:["Kaduna North","Kaduna South","Chikun","Zaria","Sabon Gari"],Oyo:["Ibadan North","Ibadan South-West","Ogbomoso North","Oyo East"],Enugu:["Enugu North","Enugu South","Enugu East","Nsukka"],Anambra:["Awka South","Onitsha North","Onitsha South","Nnewi North"],Imo:["Owerri Municipal","Owerri North","Orlu","Okigwe"],Delta:["Warri South","Asaba","Ughelli North","Sapele"],Borno:["Maiduguri","Jere","Biu","Konduga"],Bauchi:["Bauchi","Misau","Azare","Dass"],Benue:["Makurdi","Gboko","Otukpo","Katsina-Ala"],Abia:["Umuahia North","Aba North","Aba South","Ohafia"],Adamawa:["Yola North","Yola South","Mubi North","Numan"],AkwaIbom:["Uyo","Eket","Ikot Ekpene","Oron"],Bayelsa:["Yenagoa","Brass","Ogbia","Sagbama"],CrossRiver:["Calabar Municipal","Calabar South","Ogoja","Ikom"],Ebonyi:["Abakaliki","Afikpo North","Onicha"],Edo:["Benin City","Ekpoma","Auchi","Uromi"],Ekiti:["Ado-Ekiti","Ikere","Ilawe","Oye"],Gombe:["Gombe","Kumo","Kaltungo"],Jigawa:["Dutse","Hadejia","Gumel"],Katsina:["Katsina","Daura","Funtua"],Kebbi:["Birnin Kebbi","Argungu","Yauri"],Kogi:["Lokoja","Okene","Idah"],Kwara:["Ilorin West","Ilorin East","Offa"],Nasarawa:["Lafia","Keffi","Akwanga"],Niger:["Minna","Bida","Suleja"],Ogun:["Abeokuta South","Ijebu-Ode","Sagamu","Ota"],Ondo:["Akure South","Ondo West","Owo"],Osun:["Osogbo","Ile-Ife","Ilesa"],Plateau:["Jos North","Jos South","Barkin Ladi"],Sokoto:["Sokoto North","Sokoto South","Wamakko"],Taraba:["Jalingo","Wukari","Bali"],Yobe:["Damaturu","Potiskum","Gashua"],Zamfara:["Gusau","Kaura Namoda","Talata Mafara"]};
-let st=document.getElementById('state');Object.keys(STATES).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;st.appendChild(o);});
-st.onchange=()=>{let l=document.getElementById('lga');l.innerHTML='<option value="">Select LGA</option>';(STATES[st.value]||[]).forEach(x=>{let o=document.createElement('option');o.value=x;o.textContent=x;l.appendChild(o);});};
+const STATES=["Abia","Adamawa","AkwaIbom","Anambra","Bauchi","Bayelsa","Benue","Borno","CrossRiver","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara","Abuja"];
+let st=document.getElementById('state');STATES.forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;st.appendChild(o);});
+
+// --- LIVE SELFIE FRONT CAMERA ---
+let stream=null;
+async function openCamera(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    let v=document.getElementById('camVideo'); v.srcObject=stream; v.classList.remove('hidden');
+    document.getElementById('btnCam').classList.add('hidden');
+    document.getElementById('btnSnap').classList.remove('hidden');
+    document.getElementById('selfiePreview').style.display='none';
+    document.getElementById('camHint').textContent='Camera ON — Look at front camera, then tap SNAP SELFIE';
+  }catch(e){ alert('Camera blocked. Please allow camera permission and try again. On some phones, use Chrome and allow camera.'); }
+}
+function takeSelfie(){
+  let v=document.getElementById('camVideo');
+  let c=document.createElement('canvas'); c.width=v.videoWidth||640; c.height=v.videoHeight||480;
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+  let data=c.toDataURL('image/jpeg',0.8);
+  document.getElementById('selfieData').value=data;
+  let p=document.getElementById('selfiePreview'); p.src=data; p.style.display='block';
+  v.classList.add('hidden'); document.getElementById('btnSnap').classList.add('hidden');
+  document.getElementById('btnRetake').classList.remove('hidden');
+  document.getElementById('camHint').textContent='✅ Live Selfie captured!';
+  if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; }
+}
+function retakeSelfie(){ document.getElementById('btnRetake').classList.add('hidden'); document.getElementById('selfieData').value=''; openCamera(); }
+
 document.getElementById('form-signup').onsubmit=e=>{e.preventDefault();
 let p=document.getElementById('suPass').value, p2=document.getElementById('suPass2').value;
 if(p!==p2) return showMsg('Passwords do not match');
+if(!document.getElementById('selfieData').value) return showMsg('Please take LIVE Selfie with front camera first.');
 let phone=document.getElementById('suPhone').value.trim();
 let users=loadK('OKOVERSE_USERS',[]);
 if(users.find(u=>u.phone===phone)) return showMsg('This phone is already registered. Please Login.');
-let user={id:Date.now(),first:document.getElementById('suFirst').value.trim(),middle:document.getElementById('suMiddle').value.trim(),surname:document.getElementById('suSurname').value.trim(),state:st.value,lga:document.getElementById('lga').value,email:document.getElementById('suEmail').value.trim(),phone,gender:document.getElementById('suGender').value,address:document.getElementById('suAddress').value.trim(),password:p,keys:0,status:'PENDING',created:new Date().toLocaleString()};
+let user={id:Date.now(),first:document.getElementById('suFirst').value.trim(),middle:document.getElementById('suMiddle').value.trim(),surname:document.getElementById('suSurname').value.trim(),state:st.value,lga:document.getElementById('lga').value.trim(),email:document.getElementById('suEmail').value.trim(),phone,gender:document.getElementById('suGender').value,address:document.getElementById('suAddress').value.trim(),password:p,keys:0,status:'PENDING',created:new Date().toLocaleString(),selfie:document.getElementById('selfieData').value};
 users.push(user);saveK('OKOVERSE_USERS',users);
 let audit=loadK('OKOVERSE_AUDIT',[]);audit.push({when:new Date().toLocaleString(),who:user.first+' '+user.surname,action:'Signed Up - Awaiting Admin One Approval'});saveK('OKOVERSE_AUDIT',audit);
-showMsg('Sign Up Successful! Awaiting Admin One Approval. Then Login.',true);e.target.reset();showForm('login');};
+showMsg('Sign Up Successful! Awaiting Admin One Approval. Then Login.',true);e.target.reset();document.getElementById('selfiePreview').style.display='none';document.getElementById('selfieData').value='';document.getElementById('btnRetake').classList.add('hidden');document.getElementById('btnCam').classList.remove('hidden');showForm('login');};
 document.getElementById('form-login').onsubmit=e=>{e.preventDefault();
 let id=document.getElementById('liUser').value.trim().toLowerCase(), pw=document.getElementById('liPass').value;
 let users=loadK('OKOVERSE_USERS',[]);
@@ -74,4 +134,30 @@ if(u.status!=='APPROVED') return showMsg('Account PENDING Admin One Approval. Pl
 sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(u));
 showMsg('Login Successful! Welcome '+u.first,true);
 setTimeout(()=>{location.href='oko-home.html';},800);};
+
+// --- FORGOT PASSWORD VIA SMS ---
+function openForgot(){ document.getElementById('forgotModal').classList.add('show'); document.getElementById('fpStep1').classList.remove('hidden'); document.getElementById('fpStep2').classList.add('hidden'); document.getElementById('fpMsg').textContent=''; }
+function closeForgot(){ document.getElementById('forgotModal').classList.remove('show'); }
+function sendSMS(){
+  let phone=document.getElementById('fpPhone').value.trim();
+  if(!phone) return document.getElementById('fpMsg').textContent='Enter your phone number first.';
+  let users=loadK('OKOVERSE_USERS',[]);
+  let u=users.find(x=>x.phone===phone);
+  if(!u) return document.getElementById('fpMsg').textContent='No account with this phone number.';
+  // TODO LATER: Real SMS API here (Termii / Twilio). For now demo.
+  document.getElementById('fpMsg').textContent='📩 SMS sent to '+phone+' — Demo code: 1234 (Real SMS in Batch D)';
+  document.getElementById('fpStep2').classList.remove('hidden');
+}
+function resetPass(){
+  let phone=document.getElementById('fpPhone').value.trim();
+  let code=document.getElementById('fpCode').value.trim();
+  let np=document.getElementById('fpNew').value;
+  if(code!=='1234') return document.getElementById('fpMsg').textContent='Wrong code. Demo code is 1234.';
+  if(!np || np.length<4) return document.getElementById('fpMsg').textContent='New password must be at least 4 characters.';
+  let users=loadK('OKOVERSE_USERS',[]);
+  let idx=users.findIndex(x=>x.phone===phone); if(idx<0) return;
+  users[idx].password=np; saveK('OKOVERSE_USERS',users);
+  document.getElementById('fpMsg').textContent='✅ Password reset! Now Login with new password.';
+  setTimeout(closeForgot,1200);
+}
 </script></body></html>
