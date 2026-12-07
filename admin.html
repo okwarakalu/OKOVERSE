@@ -7,28 +7,50 @@ body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding:14px}h1{co
 .tab{display:inline-block;padding:10px 14px;background:#1E3A5F;border-radius:8px;margin:2px;cursor:pointer}.tab.active{background:#D4AF37;color:#0A1931;font-weight:900}
 </style></head><body>
 <h1>🛡 OKOVERSE — Admin</h1>
-<p class="small" style="text-align:center">Admin Panel — Approve Users • Tasks • Keys • IDs</p>
+<p class="small" style="text-align:center">Admin Panel — Approve Users • Tasks • Keys • IDs + Selfie</p>
 
 <div style="text-align:center">
 <span class="tab active" onclick="showTab('users',this)">👥 Users</span>
 <span class="tab" onclick="showTab('tasks',this)">📋 Tasks</span>
 <span class="tab" onclick="showTab('keys',this)">💰 Keys / Receipts</span>
-<span class="tab" onclick="showTab('ids',this)">🛡 IDs</span>
+<span class="tab" onclick="showTab('ids',this)">🛡 IDs + Selfie</span>
 <span class="tab" onclick="showTab('agents',this)">🤝 Agents</span>
 </div>
 
 <div id="tab-users" class="card"><h3>👥 Users — Pending Approval</h3><div id="userList"></div></div>
 <div id="tab-tasks" class="card" style="display:none"><h3>📋 Tasks — Pending Approval</h3><div id="taskList"></div></div>
-<div id="tab-keys" class="card" style="display:none"><h3>💰 Keys — Add / Remove</h3><input id="keyPhone" placeholder="User Phone e.g. 08012345678"><input id="keyAmount" type="number" placeholder="Amount e.g. 10"><button class="approve" onclick="addKeys()">+ Add Keys</button><button class="reject" onclick="removeKeys()">- Remove Keys</button><div id="keyLog"></div></div>
-<div id="tab-ids" class="card" style="display:none"><h3>🛡 ID Verification</h3><div id="idList"></div></div>
-<div id="tab-agents" class="card" style="display:none"><h3>🤝 Agents</h3><input id="agentName" placeholder="Agent Name"><input id="agentPhone" placeholder="Agent Phone"><input id="agentState" placeholder="State"><input id="agentLga" placeholder="LGA"><button onclick="addAgent()">Add Agent</button><div id="agentListAdmin"></div></div>
+<div id="tab-keys" class="card" style="display:none"><h3>💰 Keys — Add / Remove</h3><input id="keyPhone" placeholder="User Phone e.g. 08012345678" style="width:100%;padding:11px;border-radius:8px;margin:6px 0;color:#000"><input id="keyAmount" type="number" placeholder="Amount e.g. 10" style="width:100%;padding:11px;border-radius:8px;margin:6px 0;color:#000"><button class="approve" onclick="addKeys()">+ Add Keys</button><button class="reject" onclick="removeKeys()">- Remove Keys</button><div id="keyLog"></div></div>
+
+<div id="tab-ids" class="card" style="display:none">
+<h3>🛡 ID + Selfie Verification</h3>
+<p class="small">Compare ID Photo vs Live Selfie. Face must match. ID must be clear. Approve only if both match.</p>
+<div id="idList"></div>
+</div>
+
+<div id="tab-agents" class="card" style="display:none"><h3>🤝 Agents</h3><input id="agentName" placeholder="Agent Name" style="width:100%;padding:11px;border-radius:8px;margin:6px 0;color:#000"><input id="agentPhone" placeholder="Agent Phone" style="width:100%;padding:11px;border-radius:8px;margin:6px 0;color:#000"><input id="agentState" placeholder="State" style="width:100%;padding:11px;border-radius:8px;margin:6px 0;color:#000"><input id="agentLga" placeholder="LGA" style="width:100%;padding:11px;border-radius:8px;margin:6px 0;color:#000"><button onclick="addAgent()">Add Agent</button><div id="agentListAdmin"></div></div>
 
 <div style="text-align:center"><button onclick="location.href='oko-home.html'">🏠 Market</button><button onclick="location.href='index.html'">Logout</button></div>
+
+<!-- VERIFY MODAL - ID + SELFIE SIDE BY SIDE -->
+<div id="verifyModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.92);z-index:999;overflow:auto;padding:14px">
+<div style="background:#13294B;max-width:520px;margin:20px auto;padding:16px;border-radius:12px;border:2px solid #D4AF37">
+<h3 id="verifyName" style="text-align:center">Verify User</h3>
+<p class="small" style="text-align:center" id="verifyMeta"></p>
+<p><b>🪪 ID CARD — <span id="verifyIdType"></span></b></p>
+<img id="verifyIdImg" style="width:100%;border-radius:10px;border:2px solid #fff">
+<p><b>🤳 LIVE SELFIE — Taken With Front Camera</b></p>
+<img id="verifySelfieImg" style="width:100%;border-radius:10px;border:2px solid #00ff88">
+<div style="text-align:center;margin-top:12px">
+<button class="approve" style="width:48%" onclick="approveFromModal()">✅ APPROVE — Face Matches</button>
+<button class="reject" style="width:48%" onclick="rejectFromModal()">❌ REJECT — Not Clear</button>
+<button onclick="closeVerify()" style="width:100%;background:#666;color:#fff">Close</button>
+</div>
+</div>
+</div>
 
 <script>
 function get(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
-// FIX: Safe display name - never show undefined undefined
 function displayName(u){
 let f=(u.first && u.first!=='undefined')?u.first:'';
 let s=(u.surname && u.surname!=='undefined')?u.surname:'';
@@ -44,104 +66,131 @@ function pushNotif(toPhone,code){
 let n=get('OKOVERSE_NOTIFS',[]);
 n.push({toPhone,when:new Date().toLocaleString(),text:code});
 set('OKOVERSE_NOTIFS',n);
-}function renderUsers(){
+}
+let currentVerifyPhone='';function renderUsers(){
 let users=get('OKOVERSE_USERS',[]);
 let box=document.getElementById('userList');
 if(!users.length){box.innerHTML='<p class="small">No users yet.</p>';return;}
-box.innerHTML=users.slice().reverse().map(u=>{
-let name=displayName(u);
-return '<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+name+'</b> • '+u.phone+'<br><span class="small">Status: '+u.status+' • Keys: '+(u.keys||0)+' • Ref: '+(u.refCode||'-')+' • Referred By: '+(u.referredBy||'None')+' • ID: '+(u.idStatus||'NOT VERIFIED')+'</span><br>'+(u.status==='PENDING'?'<button class="approve" onclick="approveUser(\''+u.phone+'\')">✅ Approve</button><button class="reject" onclick="rejectUser(\''+u.phone+'\')">❌ Reject</button>':'<span class="small">✅ '+u.status+'</span>')+'</div>';
-}).join('');
+box.innerHTML=users.map(u=>'<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+displayName(u)+'</b> • '+u.phone+' • Keys: '+(u.keys||0)+' • Status: '+u.status+' • ID: '+(u.idType||'No ID')+'<br><span class="small">'+(u.state||'')+' / '+(u.lga||'')+'</span><br>'+(u.status==='PENDING'?'<button class="approve" onclick="approveUser(\''+u.phone+'\')">✅ Approve User</button><button class="reject" onclick="rejectUser(\''+u.phone+'\')">❌ Reject</button>':'<button class="reject" onclick="rejectUser(\''+u.phone+'\')">❌ Block</button>')+'</div>').join('');
 }
 function approveUser(phone){
-let users=get('OKOVERSE_USERS',[]);let i=users.findIndex(u=>u.phone===phone);if(i<0) return;
-let user=users[i];user.status='APPROVED';users[i]=user;set('OKOVERSE_USERS',users);
-// FIX: Standard notification code, NOT selling text
-pushNotif(phone,'Account approved');
-// Referral bonus
-if(user.referredBy){
-let ref=users.find(u=>u.refCode===user.referredBy);
-if(ref && ref.phone!==phone){
-ref.keys=(ref.keys||0)+5;let ri=users.findIndex(u=>u.phone===ref.phone);users[ri]=ref;set('OKOVERSE_USERS',users);
-let w=get('OKOVERSE_WALLET',[]);w.push({phone:ref.phone,type:'REFERRAL',amount:5,when:new Date().toLocaleString(),note:'Referred '+phone});set('OKOVERSE_WALLET',w);
-pushNotif(ref.phone,'Referred +5 Keys');
-}
-}
-alert('Approved '+displayName(user));renderAll();
+let users=get('OKOVERSE_USERS',[]);let u=users.find(x=>x.phone===phone);if(!u) return;
+u.status='APPROVED';set('OKOVERSE_USERS',users);
+let v=get('OKOVERSE_VERIFS',[]);let rec=v.find(x=>x.phone===phone);if(rec){rec.status='APPROVED';set('OKOVERSE_VERIFS',v);}
+pushNotif(phone,'ADMIN_APPROVED');renderAll();alert('User Approved');
 }
 function rejectUser(phone){
-let users=get('OKOVERSE_USERS',[]);users=users.filter(u=>u.phone!==phone);set('OKOVERSE_USERS',users);
-alert('User rejected / removed');renderAll();
+if(!confirm('Reject / Block this user?')) return;
+let users=get('OKOVERSE_USERS',[]);let u=users.find(x=>x.phone===phone);if(!u) return;
+u.status='REJECTED';set('OKOVERSE_USERS',users);
+pushNotif(phone,'ADMIN_REJECTED');renderAll();
+}
+function renderIDs(){
+let verifs=get('OKOVERSE_VERIFS',[]);
+let box=document.getElementById('idList');
+let pending=verifs.filter(v=>v.status==='PENDING');
+if(!pending.length){box.innerHTML='<p class="small">No pending ID + Selfie verifications.</p>';return;}
+box.innerHTML=pending.map(v=>{
+return '<div style="background:#0A1931;padding:10px;border-radius:8px;margin:8px 0;display:flex;gap:10px;align-items:center"><img src="'+(v.selfieImage||'')+'" style="width:70px;height:70px;object-fit:cover;border-radius:50%;border:2px solid #00ff88"><div style="flex:1"><b>'+(v.fullName||v.phone)+'</b><br><span class="small">'+v.phone+' • ID: '+(v.idType||'-')+' • '+v.when+'</span></div><button onclick="openVerify(\''+v.phone+'\')">👁 View ID + Selfie</button></div>';
+}).join('');
+}
+function openVerify(phone){
+let verifs=get('OKOVERSE_VERIFS',[]);let v=verifs.find(x=>x.phone===phone);if(!v) return alert('Not found');
+currentVerifyPhone=phone;
+document.getElementById('verifyName').textContent='Verify — '+(v.fullName||phone);
+document.getElementById('verifyMeta').textContent=phone+' • '+v.when;
+document.getElementById('verifyIdType').textContent=v.idType;
+document.getElementById('verifyIdImg').src=v.idImage||'';
+document.getElementById('verifySelfieImg').src=v.selfieImage||'';
+document.getElementById('verifyModal').style.display='block';
+}
+function closeVerify(){document.getElementById('verifyModal').style.display='none';currentVerifyPhone='';}
+function approveFromModal(){if(!currentVerifyPhone) return;approveUser(currentVerifyPhone);closeVerify();}
+function rejectFromModal(){if(!currentVerifyPhone) return;rejectUser(currentVerifyPhone);closeVerify();}
+function verifyID(phone){approveUser(phone);}
+function rejectID(phone){rejectUser(phone);}/* ===== PART 3 — HELPERS + KEYS + TASKS + START ===== */
+function get(k,d){try{let v=localStorage.getItem(k);return v?JSON.parse(v):(d||[]);}catch(e){return d||[];}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function displayName(u){return (u.fullName||u.name||u.username||u.phone||'No Name');}
+function pushNotif(phone,type){
+let n=get('OKOVERSE_NOTIFS',[]);
+n.unshift({phone:phone,type:type,when:new Date().toLocaleString(),read:false});
+set('OKOVERSE_NOTIFS',n.slice(0,100));
+}
+function renderKeys(){
+let orders=get('OKOVERSE_KEY_ORDERS',[]);
+let box=document.getElementById('keyList');
+if(!box) return;
+if(!orders.length){box.innerHTML='<p class="small">No key orders yet.</p>';return;}
+box.innerHTML=orders.slice().reverse().map((o,i)=>{
+let idx=orders.findIndex(x=>x.when===o.when && x.phone===o.phone);
+return '<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+(o.pkgName||o.keys+' Keys')+' — ₦'+(o.price||0)+'</b> • '+o.status+'<br><span class="small">'+(o.userName||o.phone)+' • '+o.when+'</span><br>'+
+(o.status && o.status.includes('PENDING')?'<button class="approve" onclick="approveKey('+idx+')">✅ Approve — Add Keys</button><button class="reject" onclick="rejectKey('+idx+')">❌ Reject</button>':'<span class="small">Already decided.</span>')+'</div>';
+}).join('');
+}
+function approveKey(i){
+let orders=get('OKOVERSE_KEY_ORDERS',[]);if(!orders[i]) return;
+orders[i].status='APPROVED';
+set('OKOVERSE_KEY_ORDERS',orders);
+let users=get('OKOVERSE_USERS',[]);
+let u=users.find(x=>x.phone===orders[i].phone);
+if(u){u.keys=(u.keys||0)+(orders[i].keys||0);u.balance=u.keys;set('OKOVERSE_USERS',users);}
+pushNotif(orders[i].phone,'KEY_APPROVED');
+renderAll();alert('Key Approved — Keys Added');
+}
+function rejectKey(i){
+if(!confirm('Reject this Key Order?')) return;
+let orders=get('OKOVERSE_KEY_ORDERS',[]);if(!orders[i]) return;
+orders[i].status='REJECTED';
+set('OKOVERSE_KEY_ORDERS',orders);
+renderAll();
 }
 function renderTasks(){
 let tasks=get('OKOVERSE_TASKS',[]);
 let box=document.getElementById('taskList');
+if(!box) return;
 if(!tasks.length){box.innerHTML='<p class="small">No tasks yet.</p>';return;}
-box.innerHTML=tasks.slice().reverse().map(t=>'<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+t.title+'</b> • <span style="color:'+(t.status==='APPROVED'?'#00ff88':t.status==='REJECTED'?'#ff4444':'#ffcc00')+'">'+t.status+'</span><br><span class="small">'+t.type+' • ₦'+(t.price||0)+' • '+(t.isViral?'🔥 VIRAL • ':'')+(t.location||'')+' • Owner: '+t.ownerPhone+'</span><br><span class="small">'+(t.desc||'')+'</span><br>'+(t.status==='PENDING'?'<button class="approve" onclick="approveTask(\''+t.id+'\')">✅ Approve</button><button class="reject" onclick="rejectTask(\''+t.id+'\')">❌ Reject</button>':'')+'</div>').join('');
+box.innerHTML=tasks.slice().reverse().map((t)=>{
+let all=get('OKOVERSE_TASKS',[]);let idx=all.findIndex(x=>x.id===t.id);
+return '<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+(t.type||'Task')+' — '+(t.title||'')+'</b> • '+t.status+'<br><span class="small">By: '+(t.ownerName||t.phone)+' • Cost: '+(t.costPaid||0)+' Keys • '+t.when+'</span><br><span class="small">'+(t.details||'')+'</span><br>'+
+(t.status && t.status.includes('PENDING')?'<button class="approve" onclick="approveTask('+idx+')">✅ Approve — Go Live</button><button class="reject" onclick="rejectTask('+idx+')">❌ Reject — Refund Keys</button>':'<span class="small">Already decided.</span>')+'</div>';
+}).join('');
 }
-function approveTask(id){
-let tasks=get('OKOVERSE_TASKS',[]);let i=tasks.findIndex(t=>t.id===id);if(i<0) return;
-tasks[i].status='APPROVED';let owner=tasks[i].ownerPhone;set('OKOVERSE_TASKS',tasks);
-pushNotif(owner,'Task Approved');
-alert('Task approved');renderAll();
+function approveTask(i){
+let tasks=get('OKOVERSE_TASKS',[]);if(!tasks[i]) return;
+tasks[i].status='ACTIVE';set('OKOVERSE_TASKS',tasks);
+renderAll();alert('Task Approved — Now Live');
 }
-function rejectTask(id){
-let tasks=get('OKOVERSE_TASKS',[]);let i=tasks.findIndex(t=>t.id===id);if(i<0) return;
-let owner=tasks[i].ownerPhone;tasks[i].status='REJECTED';set('OKOVERSE_TASKS',tasks);
-pushNotif(owner,'Task Rejected');
-alert('Task rejected');renderAll();
-}
-function addKeys(){
-let phone=document.getElementById('keyPhone').value.trim();let amt=parseInt(document.getElementById('keyAmount').value);
-let users=get('OKOVERSE_USERS',[]);let i=users.findIndex(u=>u.phone===phone);if(i<0) return alert('User not found');
-users[i].keys=(users[i].keys||0)+amt;set('OKOVERSE_USERS',users);
-let w=get('OKOVERSE_WALLET',[]);w.push({phone,type:'ADMIN ADD',amount:amt,when:new Date().toLocaleString(),note:'Admin added Keys'});set('OKOVERSE_WALLET',w);
-pushNotif(phone,'Wallet Update');
-alert('Added '+amt+' Keys to '+phone);renderAll();
-}
-function removeKeys(){
-let phone=document.getElementById('keyPhone').value.trim();let amt=parseInt(document.getElementById('keyAmount').value);
-let users=get('OKOVERSE_USERS',[]);let i=users.findIndex(u=>u.phone===phone);if(i<0) return alert('User not found');
-users[i].keys=Math.max(0,(users[i].keys||0)-amt);set('OKOVERSE_USERS',users);
-let w=get('OKOVERSE_WALLET',[]);w.push({phone,type:'ADMIN REMOVE',amount:-amt,when:new Date().toLocaleString(),note:'Admin removed Keys'});set('OKOVERSE_WALLET',w);
-pushNotif(phone,'Wallet Update');
-alert('Removed '+amt+' Keys');renderAll();
-  }function renderIDs(){
-let users=get('OKOVERSE_USERS',[]).filter(u=>u.idStatus==='PENDING');
-let box=document.getElementById('idList');
-if(!users.length){box.innerHTML='<p class="small">No pending IDs.</p>';return;}
-box.innerHTML=users.map(u=>'<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+displayName(u)+'</b> • '+u.phone+'<br><span class="small">ID Status: PENDING</span><br><button class="approve" onclick="verifyID(\''+u.phone+'\')">✅ Verify</button><button class="reject" onclick="rejectID(\''+u.phone+'\')">❌ Reject</button></div>').join('');
-}
-function verifyID(phone){
-let users=get('OKOVERSE_USERS',[]);let i=users.findIndex(u=>u.phone===phone);if(i<0) return;
-users[i].idStatus='VERIFIED';set('OKOVERSE_USERS',users);
-pushNotif(phone,'ID Verified');
-alert('ID verified for '+displayName(users[i]));renderAll();
-}
-function rejectID(phone){
-let users=get('OKOVERSE_USERS',[]);let i=users.findIndex(u=>u.phone===phone);if(i<0) return;
-users[i].idStatus='NOT VERIFIED';set('OKOVERSE_USERS',users);
-pushNotif(phone,'ID Rejected');
-alert('ID rejected');renderAll();
-}
-function renderAgents(){
-let agents=get('OKOVERSE_AGENTS',[]);
-let box=document.getElementById('agentListAdmin');
-box.innerHTML=agents.length?agents.map((a,idx)=>'<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+a.name+'</b> • '+a.phone+' • '+a.state+' / '+a.lga+' <button class="reject" onclick="delAgent('+idx+')">Delete</button></div>').join(''):'<p class="small">No agents yet.</p>';
-}
-function addAgent(){
-let name=document.getElementById('agentName').value.trim();
-let phone=document.getElementById('agentPhone').value.trim();
-let state=document.getElementById('agentState').value.trim();
-let lga=document.getElementById('agentLga').value.trim();
-if(!name||!phone) return alert('Enter name + phone');
-let agents=get('OKOVERSE_AGENTS',[]);agents.push({name,phone,state,lga});set('OKOVERSE_AGENTS',agents);
-alert('Agent added');renderAll();
-}
-function delAgent(idx){let agents=get('OKOVERSE_AGENTS',[]);agents.splice(idx,1);set('OKOVERSE_AGENTS',agents);renderAll();}
-function renderAll(){renderUsers();renderTasks();renderIDs();renderAgents();
-let w=get('OKOVERSE_WALLET',[]).slice(-10).reverse();
-document.getElementById('keyLog').innerHTML=w.length?'<h3>Recent Wallet</h3>'+w.map(x=>'<div class="small">'+x.phone+' • '+x.type+' • '+x.amount+' Keys • '+x.when+'</div>').join(''):'';
-}
+function rejectTask(i){
+if(!confirm('Reject task? Keys will be REFUNDED to owner.')) return;
+let tasks=get('OKOVERSE_TASKS',[]);if(!tasks[i]) return;
+let t=tasks[i];
+let users=get('OKOVERSE_USERS',[]);
+let u=users.find(x=>x.phone===t.phone||x.id===t.ownerId);
+if(u){let refund=(t.costPaid||0)+(t.escrow||0);u.keys=(u.keys||0)+refund;u.balance=u.keys;set('OKOVERSE_USERS',users);}
+tasks[i].status='REJECTED';set('OKOVERSE_TASKS',tasks);
 renderAll();
-</script></body></html>
+}
+function renderAudit(){
+let a=get('OKOVERSE_AUDIT',[]);
+let box=document.getElementById('auditList');
+if(!box) return;
+if(!a.length){box.innerHTML='<p class="small">No audit yet.</p>';return;}
+box.innerHTML=a.slice().reverse().map(x=>x.when+' — <b>'+x.who+'</b> — '+x.action+'<br>').join('');
+}
+function renderAll(){
+try{renderUsers();}catch(e){}
+try{renderIDs();}catch(e){}
+try{renderKeys();}catch(e){}
+try{renderTasks();}catch(e){}
+try{renderAudit();}catch(e){}
+let uc=document.getElementById('userCount');if(uc){let u=get('OKOVERSE_USERS',[]);uc.textContent='Total: '+u.length+' | Pending: '+u.filter(x=>x.status==='PENDING').length+' | Approved: '+u.filter(x=>x.status==='APPROVED').length;}
+let kc=document.getElementById('keyCount');if(kc){let k=get('OKOVERSE_KEY_ORDERS',[]);kc.textContent='Total Orders: '+k.length+' | Pending: '+k.filter(x=>x.status && x.status.includes('PENDING')).length;}
+let tc=document.getElementById('taskCount');if(tc){let t=get('OKOVERSE_TASKS',[]);tc.textContent='Total Tasks: '+t.length+' | Pending: '+t.filter(x=>x.status && x.status.includes('PENDING')).length;}
+}
+let currentVerifyPhone='';
+document.addEventListener('DOMContentLoaded',function(){renderAll();});
+renderAll();
+</script>
+</body>
+</html>
