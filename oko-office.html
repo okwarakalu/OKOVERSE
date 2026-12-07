@@ -20,19 +20,19 @@
 <div class="header"><b>OKO<span>VERSE</span></b><br><small>My Office</small></div>
 
 <div class="profile">
-<div class="avatar">A</div>
-<div><h2 id="pName">Ada Okafor</h2><div class="badge">✓ Verified • Gold Elite</div><small id="pMeta">Trust 850 • Passport OKO-NG-004872 • Plumber • Wuse 2, Abuja</small></div>
+<div class="avatar" id="pAvatar">U</div>
+<div><h2 id="pName">User</h2><div class="badge" id="pStatus">• Pending Approval</div><small id="pMeta">Trust 100 • Nigeria</small></div>
 </div>
 
-<div class="keys"><div>Keys Balance<br><b id="kBal">120 Keys</b><br><small id="kTrust">Trust 85 / 100</small></div><button onclick="buyKeys()">+ Buy Keys</button></div>
+<div class="keys"><div>Keys Balance<br><b id="kBal">11 Keys</b><br><small id="kTrust">Trust 100 / 100</small></div><button onclick="buyKeys()">+ Buy Keys</button></div>
 
 <div class="grid">
-<div class="card" onclick="go('My Skills','Coming in Batch C - Skills list')"><div class="ico">🛠️</div><b>My Skills</b><small>Plumber</small></div>
+<div class="card" onclick="go('My Skills','Coming in Batch C - Skills list')"><div class="ico">🛠️</div><b>My Skills</b><small id="skillLabel">Member</small></div>
 <div class="card gold" onclick="doTask('postVacancy','Post Vacancy',5)"><div class="ico">💼</div><b>Post Vacancy</b><small>5 Keys</small></div>
 <div class="card gold" onclick="doTask('sendErrand','Post Errand',3)"><div class="ico">🏃</div><b>Post Errand</b><small>3 Keys</small></div>
 <div class="card gold" onclick="doTask('postProperty','Sell Property',6)"><div class="ico">🏠</div><b>Sell Property</b><small>6 Keys</small></div>
 <div class="card gold" onclick="doTask('viralPost','Post Product',4)"><div class="ico">📦</div><b>Post Product</b><small>4 Keys - Viral</small></div>
-<div class="card" onclick="go('Rent Username','Coming in Batch C')"><div class="ico">🏷️</div><b>Rent Username</b><small>@ada.plumber</small></div>
+<div class="card" onclick="go('Rent Username','Coming in Batch C')"><div class="ico">🏷️</div><b>Rent Username</b><small id="rentUser">@user</small></div>
 <div class="card gold" onclick="go('Key Shop','Use Buy Keys above - Paystack in Batch D')"><div class="ico">🔑</div><b>Key Shop</b><small>₦50 / Key</small></div>
 <div class="card" onclick="showAudit()"><div class="ico">👛</div><b>My Key Bag</b><small id="auditCount">Audit: 0</small></div>
 <div class="card" onclick="go('Share Keys','Coming in Batch C')"><div class="ico">🎁</div><b>Share Keys</b><small>Send to friend</small></div>
@@ -40,41 +40,87 @@
 <div class="card" onclick="go('Gift Me','Coming in Batch C')"><div class="ico">💝</div><b>Gift Me</b><small>Tips in Keys</small></div>
 <div class="card" onclick="go('Clients','Coming in Batch C')"><div class="ico">👥</div><b>Clients</b><small>My customers</small></div>
 <div class="card" onclick="go('My People','Coming in Batch C')"><div class="ico">🤝</div><b>My People</b><small>Network</small></div>
-<div class="card" onclick="go('Clubs','Coming in Batch C')"><div class="ico">🏆</div><b>Clubs</b><small>Plumbers Abuja</small></div>
+<div class="card" onclick="go('Clubs','Coming in Batch C')"><div class="ico">🏆</div><b>Clubs</b><small>OKOVERSE Clubs</small></div>
 </div>
 
 <div class="nav">
-<div onclick="location.href='oko-home.html'">🏪<br>Life Market</div>
+<div onclick="location.href='oko-home.html'">🏪<br>Live Market</div>
 <div class="active">👤<br><span>My Office</span></div>
 </div>
 
 <script src="okoverse-data.js"></script>
 <script>
+// FALLBACK: if okoverse-data.js missing, build from OKOVERSE_* localStorage
+if(typeof OKO_DATA==='undefined'){
+  window.OKO_DATA={
+    DB:{audit:[], tasks:[]},
+    getCurrentUser:function(){
+      try{
+        var s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
+        var u=JSON.parse(localStorage.getItem('OKOVERSE_CURRENT_USER')||'null');
+        var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+        var found=u||(s?users.find(function(x){return x.id===s.id||x.id===s.userId||x.phone===s.phone;}):null)||users[users.length-1]||{};
+        var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
+        var nm=found.fullName||found.name||found.first||'User';
+        return {id:found.id||'user_1', name:nm, fullName:nm, keys:bal, trust_display:100, trust_100:100, passport:'OKO-NG-'+String(found.id||'000000').slice(-6), skill:'OKOVERSE Member', area:found.lga||'', state:found.state||'Nigeria', status:found.status||'PENDING', phone:found.phone||found.contact||''};
+      }catch(e){ return {id:'user_1', name:'User', keys:11, trust_display:100, trust_100:100, passport:'OKO-NG-000000', skill:'Member', area:'', state:'Nigeria', status:'PENDING'}; }
+    },
+    spendKeys:function(userId,amount,reason){
+      var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
+      if(bal<amount) return {ok:false, msg:'Not enough Keys. Balance: '+bal, balance:bal};
+      bal-=amount; localStorage.setItem('OKOVERSE_KEYBAL', String(bal));
+      try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who:'KEYS',what:reason+' -'+amount+' Keys',time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); OKO_DATA.DB.audit=a; }catch(e){}
+      return {ok:true, balance:bal};
+    },
+    addKeys:function(userId,n,reason){
+      var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
+      bal+=n; localStorage.setItem('OKOVERSE_KEYBAL', String(bal));
+      try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who:'KEYS',what:reason+' +'+n+' Keys',time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); OKO_DATA.DB.audit=a; }catch(e){}
+      return {ok:true, balance:bal};
+    },
+    save:function(){},
+    checkUser:function(){ return {ok:true}; },
+    checkTrust:function(){ return {ok:true}; },
+    createTask:function(type,title,userId,fee,extra){
+      var id='TASK-'+Date.now();
+      var map={postVacancy:'OKOVERSE_JOBS', sendErrand:'OKOVERSE_ERRAND', postProperty:'OKOVERSE_PROPERTY', viralPost:'OKOVERSE_PRODUCTS'};
+      var key=map[type]||'OKOVERSE_JOBS';
+      try{ var arr=JSON.parse(localStorage.getItem(key)||'[]'); var t={id:id, title:title, type:type, status:'PENDING_ADMIN', keysFee:fee, created:new Date().toLocaleString(), userId:userId}; arr.push(t); localStorage.setItem(key, JSON.stringify(arr)); OKO_DATA.DB.tasks.push(t); return t; }catch(e){ return {id:id}; }
+    },
+    lockKeysForTask:function(){ return true; }
+  };
+  try{ OKO_DATA.DB.audit=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); }catch(e){}
+}
+function getMe(){ try{ return OKO_DATA.getCurrentUser(); }catch(e){ return {name:'User', keys:11, trust_display:100, trust_100:100, passport:'OKO-NG-000000', skill:'Member', area:'', state:'Nigeria'}; } }
 function refresh(){
-  var u = OKO_DATA.getCurrentUser();
+  var u = getMe();
   document.getElementById('pName').textContent = u.name;
-  document.getElementById('pMeta').textContent = 'Trust '+u.trust_display+' • Passport '+u.passport+' • '+u.skill+' • '+u.area+', '+u.state;
+  document.getElementById('pAvatar').textContent = (u.name||'U').charAt(0).toUpperCase();
+  document.getElementById('pStatus').textContent = (u.status==='APPROVED'?'✓ Verified • Gold Elite':'• '+ (u.status||'Pending Approval'));
+  document.getElementById('pMeta').textContent = 'Trust '+(u.trust_display||100)+' • Passport '+(u.passport||'')+' • '+(u.skill||'Member')+' • '+((u.area?u.area+', ':'')+(u.state||'Nigeria'));
   document.getElementById('kBal').textContent = u.keys+' Keys';
-  document.getElementById('kTrust').textContent = 'Trust '+u.trust_100+' / 100';
-  document.getElementById('auditCount').textContent = 'Audit: '+OKO_DATA.DB.audit.length;
+  document.getElementById('kTrust').textContent = 'Trust '+(u.trust_100||100)+' / 100';
+  document.getElementById('skillLabel').textContent = u.skill||'Member';
+  document.getElementById('rentUser').textContent = '@'+(u.name||'user').toLowerCase().replace(/\s+/g,'.');
+  try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); document.getElementById('auditCount').textContent = 'Audit: '+a.length; }catch(e){}
 }
 function doTask(type, title, fee){
-  var cu = OKO_DATA.checkUser('user_ada');
-  if(!cu.ok){ alert('BLOCKED: '+cu.msg); return; }
-  var ct = OKO_DATA.checkTrust('user_ada', type);
-  if(!ct.ok){ alert('BLOCKED: '+ct.msg); return; }
-  var r = OKO_DATA.spendKeys('user_ada', fee, title);
+  var me = getMe();
+  var r = OKO_DATA.spendKeys(me.id, fee, title);
   if(!r.ok){ alert('BLOCKED: '+r.msg); return; }
-  var t = OKO_DATA.createTask(type, title, 'user_ada', fee, {});
-  OKO_DATA.lockKeysForTask(t.id, fee);
-  alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN - Waiting for Admin approval, then it appears in Life Market');
+  var t = OKO_DATA.createTask(type, title, me.id, fee, {});
+  try{ OKO_DATA.lockKeysForTask(t.id, fee); }catch(e){}
+  alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN - Waiting for Admin approval, then it appears in Live Market');
   refresh();
 }
 function go(title, msg){ alert(title+'\n'+msg); }
 function showAudit(){
-  var a = OKO_DATA.DB.audit.slice(0,5).map(function(x){ return x.action+' '+x.amount+' Keys - '+x.reason; }).join('\n') || 'No activity yet';
-  alert('My Key Bag - Recent Audit:\n'+a);
+  try{
+    var a = JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');
+    var txt = a.slice(-5).map(function(x){ return (x.who||'')+' - '+(x.what||''); }).join('\n') || 'No activity yet';
+    alert('My Key Bag - Recent Audit:\n'+txt);
+  }catch(e){ alert('My Key Bag - No activity yet'); }
 }
-function buyKeys(){ var n = prompt('How many Keys to buy? Min 7, ₦50 per Key.\nType number:', '7'); if(!n) return; n = parseInt(n); if(isNaN(n)||n<7){ alert('Min is 7 Keys'); return; } var r = OKO_DATA.addKeys('user_ada', n, 'Buy Keys - Demo (Paystack in Batch D)'); alert('Demo Buy: +'+n+' Keys\nNew balance: '+r.balance+' Keys\nReal Paystack comes in Batch D'); refresh(); }
+function buyKeys(){ var n = prompt('How many Keys to buy? Min 7, ₦50 per Key.\nType number:', '7'); if(!n) return; n = parseInt(n); if(isNaN(n)||n<7){ alert('Min is 7 Keys'); return; } var me=getMe(); var r = OKO_DATA.addKeys(me.id, n, 'Buy Keys - Demo (Paystack in Batch D)'); alert('Demo Buy: +'+n+' Keys\nNew balance: '+r.balance+' Keys\nReal Paystack comes in Batch D'); refresh(); }
 refresh();
 </script></body></html>
