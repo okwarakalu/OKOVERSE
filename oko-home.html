@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Life Market - OKOVERSE</title>
+<title>Live Market - OKOVERSE</title>
 <style>*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:80px}
 .header{background:#0A3D2A;color:#fff;padding:16px;text-align:center}.header b{font-size:22px}.header span{color:#FFC107}
-.search{margin:12px}.search input,.search select{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:8px;font-size:15px}
+.search{margin:12px}.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin-bottom:8px;font-size:15px;background:#fff}
+.search label{display:block;font-size:12px;color:#666;margin:6px 0 4px;font-weight:700}
 .tabs{display:flex;gap:8px;padding:0 12px}.tabs button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:800;background:#ddd}.tabs button.on{background:#0A3D2A;color:#fff}
 .card{background:#fff;margin:12px;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .card h3{margin:0} .card small{color:#666} .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
@@ -12,12 +13,15 @@
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}.nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666}.nav .active{color:#0A3D2A}
 .nav .active span{color:#FFC107}
 </style></head><body>
-<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIFE MARKET • Work. Hustle. Get Paid. • <span id="myKeys">120 Keys</span></small></div>
+<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIVE MARKET • Work. Hustle. Get Paid. • <span id="myKeys">120 Keys</span></small></div>
 
 <div class="search">
-<input id="q" placeholder="Search skill, name, area... e.g. Plumber, Wuse" oninput="render()">
-<select id="fState" onchange="render()"><option value="">All States</option><option>FCT</option><option>Lagos</option><option>Kano</option><option>Enugu</option></select>
-<select id="fSkill" onchange="render()"><option value="">All Skills</option><option>Plumber</option><option>Electrician</option><option>Cleaner</option><option>Driver</option><option>Carpenter</option></select>
+<label>SEARCH WORKER / JOB</label>
+<input id="q" placeholder="Type worker name or job... e.g. Ada, Plumber, Need Driver" oninput="render()">
+<label>SEARCH SKILL - TYPE ANY SKILL (UNLIMITED)</label>
+<input id="fSkill" placeholder="Type any skill... e.g. Tailor, Welder, Hairdresser, Painter" oninput="render()">
+<label>SEARCH STATE / AREA - TYPE ANY STATE (UNLIMITED)</label>
+<input id="fState" placeholder="Type any state / area... e.g. Abia, Rivers, Kaduna, Wuse" oninput="render()">
 </div>
 
 <div class="tabs">
@@ -28,7 +32,7 @@
 <div id="list"></div>
 
 <div class="nav">
-<div class="active">🏪<br><span>Life Market</span></div>
+<div class="active">🏪<br><span>Live Market</span></div>
 <div onclick="location.href='oko-office.html'">👤<br>My Office</div>
 </div>
 
@@ -46,17 +50,25 @@ function setTab(t){ tab=t; document.getElementById('tabWorkers').className=t==='
 function render(){
   var me=OKO_DATA.getCurrentUser();
   document.getElementById('myKeys').textContent=me.keys+' Keys';
-  var q=(document.getElementById('q').value||'').toLowerCase();
-  var st=document.getElementById('fState').value;
-  var sk=document.getElementById('fSkill').value;
+  var q=(document.getElementById('q').value||'').toLowerCase().trim();
+  var st=(document.getElementById('fState').value||'').toLowerCase().trim();
+  var sk=(document.getElementById('fSkill').value||'').toLowerCase().trim();
   var el=document.getElementById('list');
   if(tab==='workers'){
-    var list=WORKERS.filter(function(w){ if(st&&w.state!==st) return false; if(sk&&w.skill!==sk) return false; if(q&&(w.name.toLowerCase()+w.skill.toLowerCase()+w.area.toLowerCase()).indexOf(q)===-1) return false; return true; });
-    if(!list.length){ el.innerHTML='<div class="card">No workers found.</div>'; return; }
+    // UNLIMITED CUSTOM SEARCH: match any typed text, no fixed list
+    var list=WORKERS.filter(function(w){
+      var hay=(w.name+' '+w.skill+' '+w.state+' '+w.area).toLowerCase();
+      if(q && hay.indexOf(q)===-1) return false;
+      if(sk && hay.indexOf(sk)===-1) return false;
+      if(st && hay.indexOf(st)===-1) return false;
+      return true;
+    });
+    if(!list.length){ el.innerHTML='<div class="card">No workers found for your search.<br><small>Try different spelling - search is unlimited, type any skill / state.</small></div>'; return; }
     el.innerHTML=list.map(function(w){ return '<div class="card"><h3>'+w.name+' '+(w.verified?'✓':'')+'</h3><small>'+w.skill+' • '+w.area+', '+w.state+' • Trust '+w.trust+'</small><div class="row"><span>₦'+w.price.toLocaleString()+'/day<br><span class="badge">'+w.avail+'</span> • ⭐ '+w.rating+'</span><button class="btn gold" onclick="unlock(\''+w.name+'\')">Unlock Contact<br><small>2 Keys</small></button></div></div>'; }).join('');
   } else {
-    var tasks=OKO_DATA.DB.tasks.filter(function(t){ return t.status==='ACTIVE' || t.status==='APPROVED'; });
-    if(!tasks.length){ el.innerHTML='<div class="card"><h3>No approved tasks yet in Life Market</h3><small>Tasks you post in My Office go to Admin first. After Admin approves, they appear here. Your PENDING tasks: '+OKO_DATA.DB.tasks.filter(function(t){return t.status==='PENDING_ADMIN'}).length+'</small></div>'; return; }
+    var allTasks=OKO_DATA.DB.tasks.filter(function(t){ return t.status==='ACTIVE' || t.status==='APPROVED'; });
+    var tasks=allTasks.filter(function(t){ var hay=(t.title+' '+t.type).toLowerCase(); if(q && hay.indexOf(q)===-1) return false; if(sk && hay.indexOf(sk)===-1) return false; return true; });
+    if(!tasks.length){ el.innerHTML='<div class="card"><h3>No approved tasks yet in Live Market</h3><small>Tasks you post in My Office go to Admin first. After Admin approves, they appear here. Your PENDING tasks: '+OKO_DATA.DB.tasks.filter(function(t){return t.status==='PENDING_ADMIN'}).length+'</small></div>'; return; }
     el.innerHTML=tasks.map(function(t){ var idx=OKO_DATA.DB.tasks.indexOf(t); return '<div class="card"><h3>'+t.title+'</h3><small>Type: '+t.type+' • Status: '+t.status+' • Fee: '+t.keysFee+' Keys • ✅ Approved by Admin</small><div class="row"><span>ID: '+t.id.slice(-6)+'</span><button class="btn" onclick="applyTask('+idx+')">Apply<br><small>1 Key</small></button></div></div>'; }).join('');
   }
 }
