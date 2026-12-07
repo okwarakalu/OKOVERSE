@@ -2,44 +2,65 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OKOVERSE - My Office</title>
 <style>
-body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding:14px}h2,h3{color:#D4AF37}button{padding:10px 14px;border:0;border-radius:8px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin:4px 2px}.card{background:#13294B;padding:12px;border-radius:12px;margin:8px 0}.small{font-size:12px;opacity:.75}input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #ddd;color:#000;margin:6px 0}.badge{background:#D4AF37;color:#0A1931;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding:14px}h1{color:#D4AF37;text-align:center;font-size:22px}h3{color:#D4AF37;margin:8px 0}.card{background:#13294B;padding:14px;border-radius:12px;margin:10px 0;overflow:hidden;border:1px solid #1E3A5F}input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #ddd;color:#000;margin:6px 0;box-sizing:border-box;word-break:break-word}button{padding:11px 14px;border:0;border-radius:8px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin:4px 2px}p,div{overflow-wrap:break-word}.small{font-size:12px;opacity:.75;line-height:1.5}.big{font-size:28px;font-weight:900;color:#D4AF37}
+/* NEW STANDARD NOTIFICATION */
+.notif{display:flex;gap:10px;background:#0A1931;padding:12px;border-radius:10px;margin:8px 0;border-left:4px solid #D4AF37;align-items:flex-start}
+.notif-icon{font-size:20px;line-height:1;flex-shrink:0}
+.notif-body{flex:1;min-width:0}
+.notif-title{font-size:13px;font-weight:900;color:#D4AF37;margin:0;letter-spacing:.5px}
+.notif-text{font-size:13px;color:#E8E8E8;margin:4px 0 0 0;line-height:1.5;word-break:break-word}
+.notif-time{font-size:11px;color:#888;margin-top:5px}
 </style></head><body>
-<h2>🏢 OKOVERSE — My Office</h2>
-<p class="small" id="welcomeTxt"></p>
+<h1>🏢 OKOVERSE — My Office</h1>
+<p class="small" style="text-align:center" id="welcomeText">Welcome</p>
 
 <div class="card">
 <h3>💰 My Wallet</h3>
-<div style="font-size:32px;font-weight:900;color:#D4AF37"><span id="myKeys">0</span> Keys</div>
+<div class="big" id="myKeys">0 Keys</div>
 <p class="small">1 Key = ₦100 • Buy Keys from Approved Agents Only</p>
-<button onclick="showBuyKeys()">🛒 Buy Keys</button>
-<button onclick="showSendKeys()">💸 Send Keys</button>
-<div id="buyBox" style="display:none"></div>
-<div id="sendBox" style="display:none"></div>
+<button onclick="toggleBuy()">🛒 Buy Keys</button>
+<button onclick="toggleSend()">💸 Send Keys</button>
+<div id="buyBox" style="display:none">
+<h3>Buy Keys From Approved Agent</h3>
+<p class="small">1 Key = ₦100 • Pay Agent, Agent confirms, Admin adds Keys.<br>After paying, send receipt to Admin on WhatsApp. Admin will add Keys.</p>
+<div id="agentList"></div>
+</div>
+<div id="sendBox" style="display:none">
+<input id="sendPhone" placeholder="Receiver Phone e.g. 08012345678">
+<input id="sendAmount" type="number" placeholder="Amount of Keys to Send">
+<button onclick="sendKeys()">Send Keys Now</button>
+</div>
 </div>
 
 <div class="card">
 <h3>🎁 My Referral — Earn Free Keys</h3>
-<p class="small">Share your code. When your friend signs up + gets approved, you get <b>+5 Keys</b> instantly. No limit.</p>
-<p>Your Code: <b id="myRefCode" style="color:#D4AF37;font-size:18px"></b> <button onclick="copyRef()">Copy</button></p>
-<p class="small">People Referred: <b id="refCount">0</b> • Total Earned: <b id="refEarned">0</b> Keys</p>
+<p class="small">Share your code. When your friend signs up + gets approved, you get +5 Keys. No limit.</p>
+<p>Your Code: <b id="myRefCode">-</b> <button onclick="copyRef()">Copy</button></p>
+<p class="small" id="refStats">People Referred: 0 • Total Earned: 0 Keys</p>
 </div>
 
 <div class="card">
 <h3>📜 Wallet History — All Keys In / Out</h3>
 <div id="walletHistory"></div>
+</div><div class="card">
+<h3>🔔 Notifications</h3>
+<div id="notifList"></div>
 </div>
 
 <div class="card">
 <h3>📝 Post New Task</h3>
-<select id="taskType"><option value="HIRE_ME">HIRE ME</option><option value="VACANCY">VACANCY</option><option value="ERRAND">ERRAND</option><option value="DELIVERY">DELIVERY</option><option value="PROPERTY">PROPERTY</option><option value="PRODUCT">PRODUCT</option><option value="RENT_ME">RENT ME</option><option value="TUTOR">TUTOR</option><option value="EVENT">EVENT</option><option value="FOOD">FOOD</option><option value="EMERGENCY">EMERGENCY</option></select>
-<input id="taskTitle" placeholder="Title e.g. I need Plumber in Wuse 2">
-<textarea id="taskDesc" placeholder="Describe task..."></textarea>
-<input id="taskLoc" placeholder="Location e.g. Wuse 2, Abuja">
-<input id="taskPrice" type="number" placeholder="Price in Naira e.g. 5000">
-Duration (Days): <select id="taskDur"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="5">5 Days</option><option value="7">7 Days</option></select>
-<label><input type="checkbox" id="taskViral"> 🔥 GO VIRAL (+ Extra Keys, Shows First)</label>
-<p class="small" id="costPreview"></p>
-<button onclick="postTask()">📤 Post Task — Pay Keys</button>
+<p class="small">Price of Posting:<br>
+<b>HIRE ME = 0 Keys</b> • <b>PRODUCT / RENT ME / EVENT = 1 Key</b><br>
+<b>VACANCY / ERRAND / DELIVERY / PROPERTY / TUTOR / FOOD / EMERGENCY = 3 Keys</b><br>
+<b>+ Viral = +5 Keys</b> — Shows FIRST for 7 Days</p>
+<select id="tType"><option value="HIRE_ME">HIRE ME (0 Keys)</option><option value="VACANCY">VACANCY (3 Keys)</option><option value="ERRAND">ERRAND (3 Keys)</option><option value="DELIVERY">DELIVERY (3 Keys)</option><option value="PROPERTY">PROPERTY (3 Keys)</option><option value="PRODUCT">PRODUCT (1 Key)</option><option value="RENT_ME">RENT ME (1 Key)</option><option value="TUTOR">TUTOR (3 Keys)</option><option value="EVENT">EVENT (1 Key)</option><option value="FOOD">FOOD (3 Keys)</option><option value="EMERGENCY">EMERGENCY (3 Keys)</option></select>
+<input id="tTitle" placeholder="Title e.g. Plumber in Wuse">
+<textarea id="tDesc" rows="3" placeholder="Description, WhatsApp, Details"></textarea>
+<input id="tLoc" placeholder="Location e.g. Wuse, Abuja">
+<input id="tPrice" type="number" placeholder="Price ₦ e.g. 5000">
+<label><input type="checkbox" id="tViral" style="width:auto"> 🔥 Make Viral (+5 Keys) — Shows FIRST</label>
+<button onclick="postTask()">Post Task — Send For Approval</button>
 </div>
 
 <div class="card">
@@ -48,91 +69,100 @@ Duration (Days): <select id="taskDur"><option value="1">1 Day</option><option va
 </div>
 
 <div class="card">
-<h3>🔔 Notifications</h3>
-<div id="notifList"></div>
+<h3>🛡 ID Verification</h3>
+<p class="small" id="idStatus">Status: NOT VERIFIED</p>
+<input type="file" id="idFile" accept="image/*">
+<button onclick="uploadID()">Upload ID For Verification</button>
+<p class="small">NIN, Voter's Card, or Driver's License. Admin will verify. Verified users get ✅ badge in Market.</p>
 </div>
-<button onclick="goHome()">🏠 Go To Live Market</button>
-<button onclick="logout()">Log Out</button><script>
+
+<div style="text-align:center">
+<button onclick="location.href='oko-home.html'">🏠 Back To Market</button>
+<button onclick="logout()" style="background:#ff4444;color:#fff">Logout</button>
+</div>
+
+<script>
 function get(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
 let mePhone=localStorage.getItem('OKOVERSE_LOGGED');
-let users=get('OKOVERSE_USERS',[]);
-let me=users.find(u=>u.phone===mePhone);
-if(!me){alert('Please login first');location.href='index.html';}
-function saveMe(){let us=get('OKOVERSE_USERS',[]);let idx=us.findIndex(u=>u.phone===mePhone);if(idx>=0){us[idx]=me;set('OKOVERSE_USERS',us);}}
-function addWalletHistory(type,amount,note){
-let h=get('OKOVERSE_WALLET_HISTORY',[]);
-h.push({phone:mePhone,when:new Date().toLocaleString(),type:type,amount:amount,note:note,balance:me.keys||0});
-set('OKOVERSE_WALLET_HISTORY',h);
-}
-function renderWallet(){
-document.getElementById('welcomeTxt').textContent='Welcome, '+me.first+' '+me.surname+' • '+me.state+' / '+me.lga+(me.idVerified==='VERIFIED'?' • ✅ VERIFIED':'');
-document.getElementById('myKeys').textContent=me.keys||0;
-let code=me.refCode||('OKO'+me.phone.slice(-4));
-me.refCode=code;saveMe();
-document.getElementById('myRefCode').textContent=code;
-let refs=users.filter(u=>u.referredBy===code);
-document.getElementById('refCount').textContent=refs.length;
-document.getElementById('refEarned').textContent=refs.length*5;
-let hist=get('OKOVERSE_WALLET_HISTORY',[]).filter(x=>x.phone===mePhone);
-document.getElementById('walletHistory').innerHTML=hist.slice(-30).reverse().map(x=>'<div class="small">'+x.when+' — <b>'+x.type+'</b> '+(x.amount>0?'+':'')+x.amount+' Keys — '+x.note+' • Balance: '+x.balance+'</div>').join('')||'No wallet history yet';
-}
-function showBuyKeys(){
+if(!mePhone){location.href='index.html';}
+function getMe(){let u=get('OKOVERSE_USERS',[]);return u.find(x=>x.phone===mePhone);}
+function saveMe(updated){let users=get('OKOVERSE_USERS',[]);let i=users.findIndex(x=>x.phone===mePhone);if(i>=0){users[i]=updated;set('OKOVERSE_USERS',users);}}
+function copyRef(){let me=getMe();if(!me) return;let link=location.origin+location.pathname.replace('oko-office.html','index.html')+'?ref='+me.refCode;navigator.clipboard.writeText(link).then(()=>alert('Link copied:\n'+link));}
+function toggleBuy(){let b=document.getElementById('buyBox');b.style.display=b.style.display==='none'?'block':'none';renderAgents();}
+function toggleSend(){let b=document.getElementById('sendBox');b.style.display=b.style.display==='none'?'block':'none';}
+function renderAgents(){
 let agents=get('OKOVERSE_AGENTS',[]);
-document.getElementById('buyBox').style.display='block';
-document.getElementById('buyBox').innerHTML='<h3>Buy Keys From Approved Agent</h3><p class="small">1 Key = ₦100 • Pay Agent, Agent confirms, Admin adds Keys.</p>'+(agents.length?agents.map(a=>'<div class="card">'+a.name+'<br><span class="small">'+a.details+'</span></div>').join(''):'<p class="small">No agents yet. Contact Admin.</p>')+'<p class="small">After paying, send receipt to Admin on WhatsApp. Admin will add Keys.</p>';
-}
-function showSendKeys(){
-document.getElementById('sendBox').style.display='block';
-document.getElementById('sendBox').innerHTML='<h3>Send Keys To Another User</h3><input id="sendTo" placeholder="Receiver Phone e.g. 080..."><input id="sendAmt" type="number" placeholder="Amount of Keys"><button onclick="doSendKeys()">Send Keys</button>';
-}
-function doSendKeys(){
-let to=document.getElementById('sendTo').value.trim();let amt=parseInt(document.getElementById('sendAmt').value||0);
-if(!to||amt<=0) return alert('Enter phone + amount');
-if(amt>(me.keys||0)) return alert('Not enough Keys');
-let us=get('OKOVERSE_USERS',[]);let idx=us.findIndex(u=>u.phone===to);if(idx<0) return alert('User not found');
-me.keys-=amt;saveMe();
-us[idx].keys=(us[idx].keys||0)+amt;set('OKOVERSE_USERS',us);
-// Sender history
-addWalletHistory('SENT',-amt,'Sent to '+us[idx].first+' '+us[idx].surname+' ('+to+')');
-// Receiver history
-let h=get('OKOVERSE_WALLET_HISTORY',[]);h.push({phone:to,when:new Date().toLocaleString(),type:'RECEIVED',amount:amt,note:'Received from '+me.first+' '+me.surname+' ('+mePhone+')',balance:us[idx].keys});set('OKOVERSE_WALLET_HISTORY',h);
-alert('Sent '+amt+' Keys to '+us[idx].first);renderWallet();
-}
-function copyRef(){navigator.clipboard.writeText(document.getElementById('myRefCode').textContent);alert('Referral Code Copied!');}
-function calcCost(){
-let type=document.getElementById('taskType').value;let dur=parseInt(document.getElementById('taskDur').value||1);let viral=document.getElementById('taskViral').checked;
-let prices=get('OKOVERSE_PRICES',{HIRE_ME:2,VACANCY:5,ERRAND:3,DELIVERY:4,PROPERTY:6,PRODUCT:4,RENT_ME:4,TUTOR:3,EVENT:4,FOOD:3,EMERGENCY:6});
-let base=prices[type]||3;let cost=base*dur+(viral?5:0);
-document.getElementById('costPreview').textContent='Cost: '+base+' Keys/Day × '+dur+' Day(s)'+(viral?' + 5 Viral = ':' = ')+cost+' Keys. You have: '+(me.keys||0)+' Keys';
-return cost;
-}
-document.getElementById('taskType').addEventListener('change',calcCost);
-document.getElementById('taskDur').addEventListener('change',calcCost);
-document.getElementById('taskViral').addEventListener('change',calcCost);
-function postTask(){
-let cost=calcCost();if((me.keys||0)<cost) return alert('Not enough Keys. Buy Keys from Agent first.');
-let title=document.getElementById('taskTitle').value.trim();if(!title) return alert('Enter Title');
-let tasks=get('OKOVERSE_TASKS',[]);
-let id=Date.now();
-tasks.push({id:id,type:document.getElementById('taskType').value,title:title,desc:document.getElementById('taskDesc').value,loc:document.getElementById('taskLoc').value,price:document.getElementById('taskPrice').value||0,durDays:parseInt(document.getElementById('taskDur').value||1),cost:cost,owner:me.first+' '+me.surname,ownerPhone:mePhone,status:'PENDING',createdAt:Date.now(),extra:{viral:document.getElementById('taskViral').checked}});
-set('OKOVERSE_TASKS',tasks);
-me.keys-=cost;saveMe();
-addWalletHistory('POST TASK',-cost,'Posted '+document.getElementById('taskType').value+' — '+title);
-alert('Task Sent For Approval! '+cost+' Keys deducted. Admin will approve.');
-renderWallet();renderMyTasks();calcCost();
-}function renderMyTasks(){
-let tasks=get('OKOVERSE_TASKS',[]).filter(t=>t.ownerPhone===mePhone);
-document.getElementById('myTasks').innerHTML=tasks.length?tasks.map(t=>{
-let left='';if(t.status==='APPROVED'&&t.expires){let ms=t.expires-Date.now();let d=Math.floor(ms/86400000);let h=Math.floor((ms%86400000)/3600000);let m=Math.floor((ms%3600000)/60000);left=ms<=0?' — ⛔ EXPIRED':' — ⏳ '+d+'d '+h+'h '+m+'m left (Only You See This)';}
-return '<div class="card"><b>'+t.type+' — '+t.title+'</b><br>'+(t.desc||'')+'<br>📍 '+t.loc+' • 💰 ₦'+t.price+' • '+t.durDays+' Day(s) • Paid: '+t.cost+' Keys<br>Status: <b>'+t.status+'</b>'+left+'</div>';
-}).join(''):'No tasks yet';
+let box=document.getElementById('agentList');
+if(!agents.length){box.innerHTML='<p class="small">No Agents yet. Contact Admin on WhatsApp to buy Keys.</p>';return;}
+box.innerHTML=agents.map(a=>'<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+a.name+'</b><br><span class="small">'+a.state+' / '+a.lga+' • '+a.phone+'</span><br><button onclick="window.open(\'https://wa.me/234'+a.phone.replace(/^0/,'')+'?text='+encodeURIComponent('Hi, I want to buy Keys on OKOVERSE. I am '+mePhone)+'\',\'_blank\')">💬 Chat Agent</button></div>').join('');
+}function renderAll(){
+let me=getMe();if(!me){alert('Session expired');location.href='index.html';return;}
+document.getElementById('welcomeText').textContent='Welcome, '+(me.first||'')+' '+(me.surname||'')+' • '+(me.phone||'');
+document.getElementById('myKeys').textContent=(me.keys||0)+' Keys';
+document.getElementById('myRefCode').textContent=me.refCode||'-';
+let users=get('OKOVERSE_USERS',[]);
+let referred=users.filter(x=>x.referredBy===me.refCode);
+let totalEarn=referred.length*5;
+document.getElementById('refStats').textContent='People Referred: '+referred.length+' • Total Earned: '+totalEarn+' Keys';
+let hist=get('OKOVERSE_WALLET',[]).filter(h=>h.phone===mePhone).slice(-20).reverse();
+document.getElementById('walletHistory').innerHTML=hist.length?hist.map(h=>'<div style="background:#0A1931;padding:8px;border-radius:8px;margin:5px 0;font-size:13px"><b>'+h.type+'</b> • '+h.amount+' Keys<br><span class="small">'+(h.when||'')+' • '+h.note+'</span></div>').join(''):'<p class="small">No history yet.</p>';
+let tasks=get('OKOVERSE_TASKS',[]).filter(t=>t.ownerPhone===mePhone).slice().reverse();
+document.getElementById('myTasks').innerHTML=tasks.length?tasks.map(t=>'<div style="background:#0A1931;padding:10px;border-radius:8px;margin:6px 0"><b>'+t.title+'</b> • <span style="color:'+(t.status==='APPROVED'?'#00ff88':t.status==='REJECTED'?'#ff4444':'#ffcc00')+'">'+t.status+'</span><br><span class="small">'+t.type+' • ₦'+(t.price||0)+' • '+(t.isViral?'🔥 VIRAL • ':'')+(t.location||'')+'</span></div>').join(''):'<p class="small">No tasks yet.</p>';
+document.getElementById('idStatus').textContent='Status: '+(me.idStatus||'NOT VERIFIED');
+renderNotifs();
 }
 function renderNotifs(){
-let n=get('OKOVERSE_NOTIFS',[]).filter(x=>x.toPhone===mePhone);
-document.getElementById('notifList').innerHTML=n.slice(-20).reverse().map(x=>'<div class="small">'+x.when+' — '+x.text+'</div>').join('')||'No notifications yet';
+let all=get('OKOVERSE_NOTIFS',[]);
+let mine=all.filter(n=>n.toPhone===mePhone).slice(-20).reverse();
+let box=document.getElementById('notifList');
+if(!box) return;
+if(!mine.length){box.innerHTML='<p class="small">No notifications yet.</p>';return;}
+box.innerHTML=mine.map(n=>{
+let txt=(n.text||'').trim();
+let title='OKOVERSE';let body=txt;
+if(txt.toLowerCase().includes('account approved')||txt.toLowerCase().includes('approved you')||txt.toLowerCase()==='approved'){title='ACCOUNT APPROVED';body='Account approved. You can now use your Office.';}
+else if(txt.toLowerCase().includes('referred')||txt.toLowerCase().includes('+5 keys')){title='REFERRAL UPDATE';body='Referral bonus of 5 Keys has been added to your wallet.';}
+else if(txt.toLowerCase().includes('task approved')){title='TASK APPROVED';body='Your task has been approved and is now live in the Market.';}
+else if(txt.toLowerCase().includes('task rejected')||txt.toLowerCase().includes('rejected')){title='TASK UPDATE';body='Your task was not approved. Check your Office for details.';}
+else if(txt.toLowerCase().includes('keys')&&txt.toLowerCase().includes('wallet')){title='WALLET UPDATE';body='Your wallet has been updated. Check Wallet History.';}
+else if(txt.toLowerCase().includes('id')&&txt.toLowerCase().includes('verif')){title='ID VERIFICATION';body='Your ID verification status has been updated.';}
+return '<div class="notif"><div class="notif-icon">🔔</div><div class="notif-body"><p class="notif-title">'+title+'</p><p class="notif-text">'+body+'</p><div class="notif-time">'+(n.when||'')+'</div></div></div>';
+}).join('');
 }
-function goHome(){location.href='oko-home.html';}
+function sendKeys(){
+let to=document.getElementById('sendPhone').value.trim();
+let amt=parseInt(document.getElementById('sendAmount').value);
+let me=getMe();
+if(!to||!amt||amt<=0) return alert('Enter phone and amount');
+if(amt> (me.keys||0)) return alert('Not enough Keys');
+let users=get('OKOVERSE_USERS',[]);let rec=users.find(u=>u.phone===to);
+if(!rec) return alert('Receiver not found');
+me.keys-=amt;rec.keys=(rec.keys||0)+amt;
+saveMe(me);let i=users.findIndex(u=>u.phone===to);users[i]=rec;set('OKOVERSE_USERS',users);
+let w=get('OKOVERSE_WALLET',[]);let when=new Date().toLocaleString();
+w.push({phone:mePhone,type:'SENT',amount:-amt,when,note:'Sent to '+to});w.push({phone:to,type:'RECEIVED',amount:amt,when,note:'Received from '+mePhone});set('OKOVERSE_WALLET',w);
+alert('Sent '+amt+' Keys to '+to);renderAll();
+}
+function postTask(){
+let me=getMe();
+let type=document.getElementById('tType').value;
+let priceMap={HIRE_ME:0,PRODUCT:1,RENT_ME:1,EVENT:1,VACANCY:3,ERRAND:3,DELIVERY:3,PROPERTY:3,TUTOR:3,FOOD:3,EMERGENCY:3};
+let cost=priceMap[type]||0;
+let viral=document.getElementById('tViral').checked;
+if(viral) cost+=5;
+if((me.keys||0)<cost) return alert('Not enough Keys. Need '+cost+' Keys. You have '+(me.keys||0));
+let title=document.getElementById('tTitle').value.trim();
+let desc=document.getElementById('tDesc').value.trim();
+if(!title||!desc) return alert('Enter title and description');
+me.keys-=cost;saveMe(me);
+let tasks=get('OKOVERSE_TASKS',[]);let now=Date.now();
+tasks.push({id:'T'+now,ownerPhone:mePhone,ownerName:(me.first||'')+' '+(me.surname||''),type,title,desc,location:document.getElementById('tLoc').value,price:document.getElementById('tPrice').value||0,isViral:viral,status:'PENDING',createdAt:now,expiresAt:now+(viral?7*24*60*60*1000:3*24*60*60*1000)});
+set('OKOVERSE_TASKS',tasks);
+let w=get('OKOVERSE_WALLET',[]);w.push({phone:mePhone,type:'TASK POST',amount:-cost,when:new Date().toLocaleString(),note:'Posted: '+title});set('OKOVERSE_WALLET',w);
+alert('Task sent for Admin approval');renderAll();
+}
+function uploadID(){let f=document.getElementById('idFile').files[0];if(!f) return alert('Select ID image');let me=getMe();me.idStatus='PENDING';saveMe(me);alert('ID uploaded. Admin will verify.');renderAll();}
 function logout(){localStorage.removeItem('OKOVERSE_LOGGED');location.href='index.html';}
-renderWallet();renderMyTasks();renderNotifs();calcCost();
+renderAll();renderAgents();
 </script></body></html>
