@@ -13,7 +13,7 @@
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}.nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666}.nav .active{color:#0A3D2A}
 .nav .active span{color:#FFC107}
 </style></head><body>
-<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIVE MARKET • Work. Hustle. Get Paid. • <span id="myKeys">120 Keys</span></small></div>
+<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIVE MARKET • Work. Hustle. Get Paid. • <span id="myKeys">11 Keys</span></small></div>
 
 <div class="search">
 <label>SEARCH WORKER / JOB</label>
@@ -38,6 +38,39 @@
 
 <script src="okoverse-data.js"></script>
 <script>
+// FALLBACK: if okoverse-data.js is missing, build OKO_DATA from OKOVERSE_* localStorage
+if(typeof OKO_DATA==='undefined'){
+  window.OKO_DATA={
+    DB:{tasks:[]},
+    getCurrentUser:function(){
+      try{
+        var s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
+        var u=JSON.parse(localStorage.getItem('OKOVERSE_CURRENT_USER')||'null');
+        var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+        var found=u|| (s? users.find(function(x){return x.id===s.id||x.id===s.userId||x.phone===s.phone;}) : null) || users[users.length-1] || {};
+        var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
+        return {id:found.id||'user_1', name:found.fullName||found.name||found.first||'User', keys:bal, phone:found.phone||found.contact||''};
+      }catch(e){ return {id:'user_1', name:'User', keys:11}; }
+    },
+    spendKeys:function(userId,amount,reason){
+      var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
+      if(bal<amount) return {ok:false, msg:'Not enough Keys. Balance: '+bal, balance:bal};
+      bal-=amount; localStorage.setItem('OKOVERSE_KEYBAL', String(bal));
+      try{ var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who:'KEYS',what:reason+' -'+amount+' Keys',time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }catch(e){}
+      return {ok:true, balance:bal};
+    },
+    save:function(){}
+  };
+  // Load real tasks from OKOVERSE_* keys into DB.tasks
+  try{
+    var all=[];
+    ['OKOVERSE_JOBS','OKOVERSE_ERRAND','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS'].forEach(function(k){
+      var arr=JSON.parse(localStorage.getItem(k)||'[]');
+      arr.forEach(function(t){ all.push({id:String(t.id||Date.now()+Math.random()), title:t.title||t.name||'Task', type:t.type||k.replace('OKOVERSE_',''), status:t.status||'ACTIVE', keysFee:t.keysFee||1}); });
+    });
+    OKO_DATA.DB.tasks=all;
+  }catch(e){}
+}
 var tab='workers';
 var WORKERS=[
  {name:'Ada Okafor', skill:'Plumber', state:'FCT', area:'Wuse 2', price:15000, rating:4.8, trust:850, verified:true, avail:'Available Now'},
@@ -46,16 +79,16 @@ var WORKERS=[
  {name:'Emeka Obi', skill:'Driver', state:'Lagos', area:'Ikeja', price:10000, rating:4.6, trust:700, verified:false, avail:'Busy'},
  {name:'Aisha Musa', skill:'Carpenter', state:'Kano', area:'Sabon Gari', price:9000, rating:4.5, trust:650, verified:true, avail:'Available Now'}
 ];
+function getMe(){ try{ return OKO_DATA.getCurrentUser(); }catch(e){ return {id:'user_1', keys:11}; } }
 function setTab(t){ tab=t; document.getElementById('tabWorkers').className=t==='workers'?'on':''; document.getElementById('tabTasks').className=t==='tasks'?'on':''; render(); }
 function render(){
-  var me=OKO_DATA.getCurrentUser();
+  var me=getMe();
   document.getElementById('myKeys').textContent=me.keys+' Keys';
   var q=(document.getElementById('q').value||'').toLowerCase().trim();
   var st=(document.getElementById('fState').value||'').toLowerCase().trim();
   var sk=(document.getElementById('fSkill').value||'').toLowerCase().trim();
   var el=document.getElementById('list');
   if(tab==='workers'){
-    // UNLIMITED CUSTOM SEARCH: match any typed text, no fixed list
     var list=WORKERS.filter(function(w){
       var hay=(w.name+' '+w.skill+' '+w.state+' '+w.area).toLowerCase();
       if(q && hay.indexOf(q)===-1) return false;
@@ -63,16 +96,28 @@ function render(){
       if(st && hay.indexOf(st)===-1) return false;
       return true;
     });
+    // Also show real registered users as workers
+    try{
+      var users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+      users.forEach(function(u){
+        var nm=u.fullName||u.name||u.first||''; if(!nm) return;
+        var hay=(nm+' '+(u.state||'')).toLowerCase();
+        if(q && hay.indexOf(q)===-1) return;
+        if(st && hay.indexOf(st)===-1) return;
+        list.push({name:nm, skill:'OKOVERSE Member', state:u.state||'Nigeria', area:u.lga||'', price:5000, rating:4.5, trust:100, verified:u.status==='APPROVED', avail:u.status==='APPROVED'?'Available Now':'Pending'});
+      });
+    }catch(e){}
     if(!list.length){ el.innerHTML='<div class="card">No workers found for your search.<br><small>Try different spelling - search is unlimited, type any skill / state.</small></div>'; return; }
-    el.innerHTML=list.map(function(w){ return '<div class="card"><h3>'+w.name+' '+(w.verified?'✓':'')+'</h3><small>'+w.skill+' • '+w.area+', '+w.state+' • Trust '+w.trust+'</small><div class="row"><span>₦'+w.price.toLocaleString()+'/day<br><span class="badge">'+w.avail+'</span> • ⭐ '+w.rating+'</span><button class="btn gold" onclick="unlock(\''+w.name+'\')">Unlock Contact<br><small>2 Keys</small></button></div></div>'; }).join('');
+    el.innerHTML=list.map(function(w){ return '<div class="card"><h3>'+w.name+' '+(w.verified?'✓':'')+'</h3><small>'+w.skill+' • '+w.area+', '+w.state+' • Trust '+w.trust+'</small><div class="row"><span>₦'+w.price.toLocaleString()+'/day<br><span class="badge">'+w.avail+'</span> • ⭐ '+w.rating+'</span><button class="btn gold" onclick="unlock(\''+w.name.replace(/'/g,"")+'\')">Unlock Contact<br><small>2 Keys</small></button></div></div>'; }).join('');
   } else {
-    var allTasks=OKO_DATA.DB.tasks.filter(function(t){ return t.status==='ACTIVE' || t.status==='APPROVED'; });
-    var tasks=allTasks.filter(function(t){ var hay=(t.title+' '+t.type).toLowerCase(); if(q && hay.indexOf(q)===-1) return false; if(sk && hay.indexOf(sk)===-1) return false; return true; });
-    if(!tasks.length){ el.innerHTML='<div class="card"><h3>No approved tasks yet in Live Market</h3><small>Tasks you post in My Office go to Admin first. After Admin approves, they appear here. Your PENDING tasks: '+OKO_DATA.DB.tasks.filter(function(t){return t.status==='PENDING_ADMIN'}).length+'</small></div>'; return; }
-    el.innerHTML=tasks.map(function(t){ var idx=OKO_DATA.DB.tasks.indexOf(t); return '<div class="card"><h3>'+t.title+'</h3><small>Type: '+t.type+' • Status: '+t.status+' • Fee: '+t.keysFee+' Keys • ✅ Approved by Admin</small><div class="row"><span>ID: '+t.id.slice(-6)+'</span><button class="btn" onclick="applyTask('+idx+')">Apply<br><small>1 Key</small></button></div></div>'; }).join('');
+    var allTasks=(OKO_DATA.DB&&OKO_DATA.DB.tasks)||[];
+    var tasks=allTasks.filter(function(t){ return t.status==='ACTIVE' || t.status==='APPROVED'; });
+    tasks=tasks.filter(function(t){ var hay=(t.title+' '+t.type).toLowerCase(); if(q && hay.indexOf(q)===-1) return false; if(sk && hay.indexOf(sk)===-1) return false; return true; });
+    if(!tasks.length){ el.innerHTML='<div class="card"><h3>No approved tasks yet in Live Market</h3><small>Tasks you post in My Office go to Admin first. After Admin approves, they appear here. Your PENDING tasks: '+allTasks.filter(function(t){return t.status==='PENDING_ADMIN'||t.status==='PENDING'}).length+'</small></div>'; return; }
+    el.innerHTML=tasks.map(function(t){ var idx=allTasks.indexOf(t); return '<div class="card"><h3>'+t.title+'</h3><small>Type: '+t.type+' • Status: '+t.status+' • Fee: '+(t.keysFee||1)+' Keys • ✅ Approved by Admin</small><div class="row"><span>ID: '+String(t.id).slice(-6)+'</span><button class="btn" onclick="applyTask('+idx+')">Apply<br><small>1 Key</small></button></div></div>'; }).join('');
   }
 }
-function unlock(name){ var r=OKO_DATA.spendKeys('user_ada',2,'Unlock Contact: '+name); if(!r.ok){ alert('BLOCKED: '+r.msg); return; } alert('UNLOCKED!\n'+name+' - Phone: 0803 XXX XXXX (Demo)\n-2 Keys. Balance: '+r.balance); render(); }
-function applyTask(i){ var t=OKO_DATA.DB.tasks[i]; var r=OKO_DATA.spendKeys('user_ada',1,'Apply For Job: '+t.title); if(!r.ok){ alert('BLOCKED: '+r.msg); return; } t.status='ACTIVE'; t.workerId='user_ada'; OKO_DATA.save(); alert('APPLIED!\n-1 Key. Balance: '+r.balance); render(); }
+function unlock(name){ var me=getMe(); var r=OKO_DATA.spendKeys(me.id,2,'Unlock Contact: '+name); if(!r.ok){ alert('BLOCKED: '+r.msg); return; } alert('UNLOCKED!\n'+name+' - Phone: 0803 XXX XXXX (Demo)\n-2 Keys. Balance: '+r.balance); render(); }
+function applyTask(i){ var t=OKO_DATA.DB.tasks[i]; var me=getMe(); var r=OKO_DATA.spendKeys(me.id,1,'Apply For Job: '+t.title); if(!r.ok){ alert('BLOCKED: '+r.msg); return; } t.status='ACTIVE'; t.workerId=me.id; try{OKO_DATA.save();}catch(e){} alert('APPLIED!\n-1 Key. Balance: '+r.balance); render(); }
 render();
 </script></body></html>
