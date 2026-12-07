@@ -59,12 +59,10 @@ function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}
 function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function showMsg(t,ok){let m=document.getElementById('msg');m.textContent=t;m.className=ok?'ok':'err';m.classList.remove('hidden');}
 function showForm(which){document.getElementById('form-signup').classList.toggle('hidden',which!=='signup');document.getElementById('form-login').classList.toggle('hidden',which!=='login');document.getElementById('tab-signup').classList.toggle('active',which==='signup');document.getElementById('tab-login').classList.toggle('active',which==='login');}
-// STATE -> LGA
 const NIGERIA={"Abia":["Aba North","Aba South","Umuahia North"],"Adamawa":["Yola North","Yola South","Mubi North"],"Akwa Ibom":["Uyo","Eket","Ikot Ekpene"],"Anambra":["Awka South","Onitsha North","Nnewi North"],"Bauchi":["Bauchi","Katagum","Misau"],"Bayelsa":["Yenagoa","Brass","Ogbia"],"Benue":["Makurdi","Gboko","Otukpo"],"Borno":["Maiduguri","Biu","Konduga"],"Cross River":["Calabar South","Calabar Municipal","Ogoja"],"Delta":["Asaba","Warri South","Ughelli North"],"Ebonyi":["Abakaliki","Afikpo North","Ezza North"],"Edo":["Benin City","Ekpoma","Auchi"],"Ekiti":["Ado Ekiti","Ikere","Ilawe"],"Enugu":["Enugu North","Nsukka","Enugu East"],"FCT":["Abuja Municipal","Bwari","Gwagwalada","Kuje","Kwali","Abaji"],"Gombe":["Gombe","Kaltungo","Billiri"],"Imo":["Owerri Municipal","Orlu","Okigwe"],"Jigawa":["Dutse","Hadejia","Gumel"],"Kaduna":["Kaduna North","Kaduna South","Zaria"],"Kano":["Kano Municipal","Fagge","Nasarawa"],"Katsina":["Katsina","Daura","Funtua"],"Kebbi":["Birnin Kebbi","Argungu","Yauri"],"Kogi":["Lokoja","Okene","Idah"],"Kwara":["Ilorin West","Ilorin East","Offa"],"Lagos":["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry"],"Nasarawa":["Lafia","Keffi","Akwanga"],"Niger":["Minna","Bida","Kontagora"],"Ogun":["Abeokuta South","Ijebu Ode","Sango-Ota"],"Ondo":["Akure South","Ondo West","Owo"],"Osun":["Osogbo","Ife Central","Ilesa East"],"Oyo":["Ibadan North","Ibadan South-West","Ogbomosho North"],"Plateau":["Jos North","Jos South","Bukuru"],"Rivers":["Port Harcourt","Obio-Akpor","Bonny"],"Sokoto":["Sokoto North","Sokoto South","Wamakko"],"Taraba":["Jalingo","Wukari","Bali"],"Yobe":["Damaturu","Potiskum","Gashua"],"Zamfara":["Gusau","Kaura Namoda","Talata Mafara"]};
 let stateSel=document.getElementById('state');let lgaSel=document.getElementById('lga');
 Object.keys(NIGERIA).sort().forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;stateSel.appendChild(o);});
 stateSel.addEventListener('change',()=>{lgaSel.innerHTML='<option value="">Select LGA</option>';(NIGERIA[stateSel.value]||[]).forEach(l=>{let o=document.createElement('option');o.value=l;o.textContent=l;lgaSel.appendChild(o);});});
-// SIGNUP — FIXES ALL 7 BUGS
 document.getElementById('form-signup').addEventListener('submit',function(e){e.preventDefault();
 let first=document.getElementById('suFirst').value.trim();let middle=document.getElementById('suMiddle').value.trim();let surname=document.getElementById('suSurname').value.trim();let state=document.getElementById('state').value;let lga=document.getElementById('lga').value;let email=document.getElementById('suEmail').value.trim();let phone=document.getElementById('suPhone').value.trim();let gender=document.getElementById('suGender').value;let address=document.getElementById('suAddress').value.trim();let pass=document.getElementById('suPass').value;let pass2=document.getElementById('suPass2').value;
 if(!first||!surname||!state||!lga||!phone||!gender||!address)return showMsg('❌ Please fill all required fields.',false);
@@ -72,12 +70,12 @@ if(pass!==pass2)return showMsg('❌ Passwords do not match. Type same password t
 if(pass.length<4)return showMsg('❌ Password must be at least 4 characters.',false);
 let users=loadK('OKOVERSE_USERS',[]);
 if(users.find(u=>u.phone===phone))return showMsg('⚠️ This phone is already registered. Please Login.',false);
-let newUser={id:Date.now(),first:first,middle:middle,surname:surname,state:state,lga:lga,email:email,phone:phone,gender:gender,address:address,password:pass,keys:0,status:'PENDING',created:new Date().toLocaleString()};
+let fullName=[first,middle,surname].filter(Boolean).join(' ');
+let newUser={id:Date.now(),first:first,middle:middle,surname:surname,fullName:fullName,name:fullName,state:state,lga:lga,email:email,phone:phone,contact:phone,gender:gender,address:address,password:pass,keys:0,status:'PENDING',created:new Date().toLocaleString()};
 users.push(newUser);saveK('OKOVERSE_USERS',users);
 showMsg('✅ Sign Up Successful! Awaiting Admin One Approval. You will Login after approval.',true);
 this.reset();lgaSel.innerHTML='<option value="">Select LGA - select State first</option>';
 setTimeout(()=>showForm('login'),1500);});
-// LOGIN — BLOCKS PENDING USERS
 document.getElementById('form-login').addEventListener('submit',function(e){e.preventDefault();
 let u=document.getElementById('liUser').value.trim();let p=document.getElementById('liPass').value;
 let users=loadK('OKOVERSE_USERS',[]);
@@ -85,7 +83,8 @@ let found=users.find(x=>(x.phone===u||x.email===u)&&x.password===p);
 if(!found)return showMsg('❌ Wrong Phone/Email or Password.',false);
 if(found.status!=='APPROVED')return showMsg('⏳ Awaiting Admin One Approval. Please wait.',false);
 saveK('OKOVERSE_CURRENT_USER',found);
-showMsg('✅ Welcome '+found.first+'! Login Successful.',true);
+localStorage.setItem('OKOVERSE_SESSION', JSON.stringify({name:found.fullName||found.first||found.name, phone:found.phone||found.contact, id:found.id}));
+showMsg('✅ Welcome '+(found.first||found.fullName)+'! Login Successful.',true);
 setTimeout(()=>{window.location.href='../index.html';},1000);});
 </script>
 </body>
