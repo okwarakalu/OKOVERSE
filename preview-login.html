@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE — Login — Preview Test</title>
+<title>OKOVERSE — Login</title>
 <style>
 :root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--yellow:#FACC15;--border:#1E293B;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.35), transparent)}
 body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0;--glow:radial-gradient(600px 200px at 50% -50px, rgba(34,197,94,.15), transparent)}
@@ -21,7 +21,6 @@ input:focus{border-color:var(--green)}
 .msg{padding:12px;border-radius:12px;font-size:13px;font-weight:700;text-align:center;display:none;margin-top:10px}
 .msg.ok{background:#DCFCE7;color:#166534;display:block}.msg.err{background:#FEE2E2;color:#991B1B;display:block}
 </style></head><body>
-<div class="test">⚠️ PREVIEW TEST — TASK 3 — NOT MAIN index.html</div>
 <div class="top"><div class="logo">OKO<span>VERSE</span></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Bright</button></div>
 <div class="wrap">
 <div class="card"><span class="badge">✓ STEP 2 — LOGIN</span><h1 style="font-size:24px;margin:12px 0">Welcome Back — Login</h1><p style="color:var(--muted);font-size:14px;margin:0">Login with the phone + password you used to create your account.</p>
@@ -29,9 +28,9 @@ input:focus{border-color:var(--green)}
 <label>Password *</label><input id="fPass" type="password" placeholder="Enter your password">
 <div id="msg" class="msg"></div>
 <button class="btn btn-green" onclick="doLogin()">LOGIN</button>
-<button class="btn btn-dark" onclick="go('preview-signup.html')">No account? CREATE ACCOUNT</button>
+<button class="btn btn-dark" onclick="go('signup/index.html')">No account? CREATE ACCOUNT</button>
 <div class="small">Users in backend: <b id="countUsers">0</b> • Backend: <span id="backendStatus">Checking...</span></div>
-<div class="small">OKOVERSE © 2026 • Trust First • Task 3 — Login</div>
+<div class="small">OKOVERSE © 2026 • Trust First</div>
 </div></div><script>
 function initBackend(){
   const keys=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT'];
@@ -41,7 +40,7 @@ function initBackend(){
   document.getElementById('backendStatus').innerText = 'CONNECTED ✓';
   let m = localStorage.getItem('OKOVERSE_MODE');
   if(m==='light'){ document.body.classList.add('light'); document.getElementById('modeBtn').innerText='🌙 Dark'; }
-  logAudit('SYSTEM','Preview Login opened');
+  logAudit('SYSTEM','Login opened');
 }
 function toggleMode(){
   let isLight = document.body.classList.toggle('light');
@@ -55,13 +54,16 @@ function doLogin(){
   if(!phone){ showMsg('❌ Please enter your Phone Number',false); return; }
   if(!pass){ showMsg('❌ Please enter your Password',false); return; }
   let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-  let user=users.find(u=>u.phone===phone);
+  let user=users.find(u=>u.phone===phone || u.contact===phone || u.email===phone);
   if(!user){ showMsg('❌ No account with this phone. Tap CREATE ACCOUNT.',false); return; }
   if(user.password!==pass){ showMsg('❌ Wrong password. Try again.',false); return; }
-  localStorage.setItem('OKOVERSE_SESSION', JSON.stringify({userId:user.id, name:user.name, phone:user.phone, gender:user.gender, loginTime:new Date().toLocaleString()}));
-  logAudit('LOGIN','User logged in: '+user.name+' - '+phone);
-  showMsg('✅ LOGIN SUCCESS! Welcome '+user.name+' — Going to Dashboard (Task 4)...',true);
-  setTimeout(()=>{ location.href='preview-dashboard.html'; }, 1200);
+  if(user.status && user.status!=='APPROVED'){ showMsg('⏳ Awaiting Admin One Approval. Please wait.',false); return; }
+  let displayName=user.fullName||user.name||user.first||'User';
+  localStorage.setItem('OKOVERSE_SESSION', JSON.stringify({userId:user.id, id:user.id, name:displayName, phone:user.phone||user.contact, gender:user.gender, loginTime:new Date().toLocaleString()}));
+  localStorage.setItem('OKOVERSE_CURRENT_USER', JSON.stringify(user));
+  logAudit('LOGIN','User logged in: '+displayName+' - '+phone);
+  showMsg('✅ LOGIN SUCCESS! Welcome '+displayName+' — Going to Home...',true);
+  setTimeout(()=>{ location.href='index.html'; }, 1200);
 }
 function go(page){ logAudit('NAV','Clicked → '+page); location.href=page; }
 function logAudit(who,what){ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }
