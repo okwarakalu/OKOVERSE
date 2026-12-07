@@ -14,9 +14,8 @@
 .card{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
 .card .ico{font-size:26px} .card b{display:block;margin-top:6px;font-size:14px} .card small{color:#666;font-size:12px}
 .card.gold{border:2px solid #FFC107}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px 0}
-.nav div{flex:1;text-align:center;font-size:12px;color:#666} .nav .active{color:#0A3D2A;font-weight:800}
-.nav .center{background:#FFC107;color:#0A3D2A;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-18px auto 0;font-weight:900}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}
+.nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666} .nav .active{color:#0A3D2A} .nav .active span{color:#FFC107}
 </style></head><body>
 <div class="header"><b>OKO<span>VERSE</span></b><br><small>My Office</small></div>
 
@@ -44,7 +43,10 @@
 <div class="card" onclick="go('Clubs','Coming in Batch C')"><div class="ico">🏆</div><b>Clubs</b><small>Plumbers Abuja</small></div>
 </div>
 
-<div class="nav"><div onclick="location.href='oko-test.html'">🏠<br>Home</div><div>🔍<br>Search</div><div><div class="center">+</div>Create</div><div>💬<br>Chat</div><div class="active">👤<br>My Office</div></div>
+<div class="nav">
+<div onclick="location.href='oko-home.html'">🏪<br>Life Market</div>
+<div class="active">👤<br><span>My Office</span></div>
+</div>
 
 <script src="okoverse-data.js"></script>
 <script>
@@ -57,7 +59,6 @@ function refresh(){
   document.getElementById('auditCount').textContent = 'Audit: '+OKO_DATA.DB.audit.length;
 }
 function doTask(type, title, fee){
-  // ONE ALGORITHM: Check User + Check Trust + SpendKeys FIRST
   var cu = OKO_DATA.checkUser('user_ada');
   if(!cu.ok){ alert('BLOCKED: '+cu.msg); return; }
   var ct = OKO_DATA.checkTrust('user_ada', type);
@@ -66,7 +67,7 @@ function doTask(type, title, fee){
   if(!r.ok){ alert('BLOCKED: '+r.msg); return; }
   var t = OKO_DATA.createTask(type, title, 'user_ada', fee, {});
   OKO_DATA.lockKeysForTask(t.id, fee);
-  alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN');
+  alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN - Waiting for Admin approval, then it appears in Life Market');
   refresh();
 }
 function go(title, msg){ alert(title+'\n'+msg); }
