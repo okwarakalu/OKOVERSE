@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Office - OKOVERSE</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:90px}
+.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
+.header b{font-size:20px;letter-spacing:1px} .header span{color:#FFC107}
+.profile{background:#fff;margin:12px;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.avatar{width:64px;height:64px;border-radius:50%;background:#0A3D2A;color:#FFC107;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;flex-shrink:0}
+.profile h2{margin:0;font-size:18px} .badge{color:#2E7D32;font-size:13px;font-weight:700}
+.keys{background:#0A3D2A;color:#fff;margin:12px;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.keys b{color:#FFC107;font-size:24px} .keys button{background:#FFC107;border:none;padding:10px 16px;border-radius:10px;font-weight:800;color:#0A3D2A}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.card{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.card .ico{font-size:26px} .card b{display:block;margin-top:6px;font-size:14px} .card small{color:#666;font-size:12px}
+.card.gold{border:2px solid #FFC107}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:8px 0}
+.nav div{flex:1;text-align:center;font-size:12px;color:#666} .nav .active{color:#0A3D2A;font-weight:800}
+.nav .center{background:#FFC107;color:#0A3D2A;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:-18px auto 0;font-weight:900}
+</style></head><body>
+<div class="header"><b>OKO<span>VERSE</span></b><br><small>My Office</small></div>
+
+<div class="profile">
+<div class="avatar">A</div>
+<div><h2 id="pName">Ada Okafor</h2><div class="badge">✓ Verified • Gold Elite</div><small id="pMeta">Trust 850 • Passport OKO-NG-004872 • Plumber • Wuse 2, Abuja</small></div>
+</div>
+
+<div class="keys"><div>Keys Balance<br><b id="kBal">120 Keys</b><br><small id="kTrust">Trust 85 / 100</small></div><button onclick="buyKeys()">+ Buy Keys</button></div>
+
+<div class="grid">
+<div class="card" onclick="go('My Skills','Coming in Batch C - Skills list')"><div class="ico">🛠️</div><b>My Skills</b><small>Plumber</small></div>
+<div class="card gold" onclick="doTask('postVacancy','Post Vacancy',5)"><div class="ico">💼</div><b>Post Vacancy</b><small>5 Keys</small></div>
+<div class="card gold" onclick="doTask('sendErrand','Post Errand',3)"><div class="ico">🏃</div><b>Post Errand</b><small>3 Keys</small></div>
+<div class="card gold" onclick="doTask('postProperty','Sell Property',6)"><div class="ico">🏠</div><b>Sell Property</b><small>6 Keys</small></div>
+<div class="card gold" onclick="doTask('viralPost','Post Product',4)"><div class="ico">📦</div><b>Post Product</b><small>4 Keys - Viral</small></div>
+<div class="card" onclick="go('Rent Username','Coming in Batch C')"><div class="ico">🏷️</div><b>Rent Username</b><small>@ada.plumber</small></div>
+<div class="card gold" onclick="go('Key Shop','Use Buy Keys above - Paystack in Batch D')"><div class="ico">🔑</div><b>Key Shop</b><small>₦50 / Key</small></div>
+<div class="card" onclick="showAudit()"><div class="ico">👛</div><b>My Key Bag</b><small id="auditCount">Audit: 0</small></div>
+<div class="card" onclick="go('Share Keys','Coming in Batch C')"><div class="ico">🎁</div><b>Share Keys</b><small>Send to friend</small></div>
+<div class="card" onclick="go('Watch Me','Coming in Batch C')"><div class="ico">👁️</div><b>Watch Me</b><small>Followers</small></div>
+<div class="card" onclick="go('Gift Me','Coming in Batch C')"><div class="ico">💝</div><b>Gift Me</b><small>Tips in Keys</small></div>
+<div class="card" onclick="go('Clients','Coming in Batch C')"><div class="ico">👥</div><b>Clients</b><small>My customers</small></div>
+<div class="card" onclick="go('My People','Coming in Batch C')"><div class="ico">🤝</div><b>My People</b><small>Network</small></div>
+<div class="card" onclick="go('Clubs','Coming in Batch C')"><div class="ico">🏆</div><b>Clubs</b><small>Plumbers Abuja</small></div>
+</div>
+
+<div class="nav"><div onclick="location.href='oko-test.html'">🏠<br>Home</div><div>🔍<br>Search</div><div><div class="center">+</div>Create</div><div>💬<br>Chat</div><div class="active">👤<br>My Office</div></div>
+
+<script src="okoverse-data.js"></script>
+<script>
+function refresh(){
+  var u = OKO_DATA.getCurrentUser();
+  document.getElementById('pName').textContent = u.name;
+  document.getElementById('pMeta').textContent = 'Trust '+u.trust_display+' • Passport '+u.passport+' • '+u.skill+' • '+u.area+', '+u.state;
+  document.getElementById('kBal').textContent = u.keys+' Keys';
+  document.getElementById('kTrust').textContent = 'Trust '+u.trust_100+' / 100';
+  document.getElementById('auditCount').textContent = 'Audit: '+OKO_DATA.DB.audit.length;
+}
+function doTask(type, title, fee){
+  // ONE ALGORITHM: Check User + Check Trust + SpendKeys FIRST
+  var cu = OKO_DATA.checkUser('user_ada');
+  if(!cu.ok){ alert('BLOCKED: '+cu.msg); return; }
+  var ct = OKO_DATA.checkTrust('user_ada', type);
+  if(!ct.ok){ alert('BLOCKED: '+ct.msg); return; }
+  var r = OKO_DATA.spendKeys('user_ada', fee, title);
+  if(!r.ok){ alert('BLOCKED: '+r.msg); return; }
+  var t = OKO_DATA.createTask(type, title, 'user_ada', fee, {});
+  OKO_DATA.lockKeysForTask(t.id, fee);
+  alert('SUCCESS! '+title+' posted.\n-'+fee+' Keys. New balance: '+r.balance+' Keys\nTask ID: '+t.id+'\nStatus: PENDING_ADMIN');
+  refresh();
+}
+function go(title, msg){ alert(title+'\n'+msg); }
+function showAudit(){
+  var a = OKO_DATA.DB.audit.slice(0,5).map(function(x){ return x.action+' '+x.amount+' Keys - '+x.reason; }).join('\n') || 'No activity yet';
+  alert('My Key Bag - Recent Audit:\n'+a);
+}
+function buyKeys(){ var n = prompt('How many Keys to buy? Min 7, ₦50 per Key.\nType number:', '7'); if(!n) return; n = parseInt(n); if(isNaN(n)||n<7){ alert('Min is 7 Keys'); return; } var r = OKO_DATA.addKeys('user_ada', n, 'Buy Keys - Demo (Paystack in Batch D)'); alert('Demo Buy: +'+n+' Keys\nNew balance: '+r.balance+' Keys\nReal Paystack comes in Batch D'); refresh(); }
+refresh();
+</script></body></html>
