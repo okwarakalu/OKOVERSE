@@ -34,7 +34,7 @@ body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#6474
 </style></head><body>
 <div class="toast" id="toast"></div>
 <!-- MENU — SINGLE LIST, NO DUPLICATES -->
-<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2 style="margin:0">📁 Menu</h2><p style="color:#64748B;font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 4px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="doSearch()">🔍 Search</button><button class="btn" onclick="closeFolder();go('preview-final.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B;border-color:#FECACA" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
+<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2 style="margin:0">📁 Menu</h2><p style="color:#64748B;font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 4px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="doSearch()">🔍 Search</button><button class="btn" onclick="closeFolder();go('oko-home.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B;border-color:#FECACA" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
 <div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="folder" onclick="openFolder()">☰📁</div><div class="logo">OKO<span>VERSE</span></div></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Dark</button></div>
 <div class="wrap">
 <div class="searchWrap"><span>🔍</span><input class="search" id="homeSearch" placeholder="Search jobs, properties, errands, keys, SOS..." oninput="filterFeed()" onkeydown="if(event.key==='Enter') filterFeed()"></div>
@@ -49,12 +49,10 @@ body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#6474
 <div class="merit" id="meritList"></div>
 <div class="small" style="margin-top:16px">OKOVERSE © 2026 • Trust First</div>
 </div>
-<div class="tabbar"><button class="on" onclick="go('preview-final.html')">🏠<br>Home</button><button onclick="go('profile.html')">👤<br>Profile</button></div><script>
+<div class="tabbar"><button class="on" onclick="go('oko-home.html')">🏠<br>Home</button><button onclick="go('oko-office.html')">👤<br>My Office</button></div><script>
 function init(){
-  // FIX NaN: NEVER init KEYBAL as [] — it must be a number string
   const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND','OKOVERSE_PRODUCTS','OKOVERSE_SKILLS','OKOVERSE_CV'];
   ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')});
-  // FIX: If KEYBAL is [] or NaN, reset to 11
   let bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');
   if(isNaN(bal)) { bal=11; localStorage.setItem('OKOVERSE_KEYBAL','11'); }
   if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
@@ -86,7 +84,6 @@ function filterFeed(){
   let cards=document.querySelectorAll('#liveFeed .card');
   cards.forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none'; });
 }
-// FIX SEARCH: No more search.html 404 — Search stays on Home, filters Task Posts
 function doSearch(){ closeFolder(); document.getElementById('homeSearch').focus(); document.getElementById('homeSearch').scrollIntoView({behavior:'smooth'}); showToast('Type to search Task Posts 🔍'); }
 function renderMerit(){
   let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
@@ -97,7 +94,6 @@ function renderMerit(){
 function openFolder(){ document.getElementById('drawer').style.display='block'; log('NAV','Folder opened'); }
 function closeFolder(){ document.getElementById('drawer').style.display='none'; }
 function toggleContact(){ let b=document.getElementById('contactBox'); b.style.display=b.style.display==='none'?'block':'none'; }
-// FIX CONTACT: Do NOT use window.location / window.open — it causes black screen. Just show + copy, stay in app.
 function contactEmail(){ document.getElementById('contactInfo').innerText='📧 Email: support@okoverse.com — Copied! Paste in your mail app.'; try{navigator.clipboard.writeText('support@okoverse.com');}catch(e){} showToast('Email copied: support@okoverse.com 📧'); log('CONTACT','Email copied'); }
 function contactGoogle(){ document.getElementById('contactInfo').innerText='💬 Google Chat: OKOVERSE Support — Search OKOVERSE in Google Chat.'; showToast('Google Chat: Search OKOVERSE 💬'); log('CONTACT','Google Chat'); }
 function contactTelegram(){ document.getElementById('contactInfo').innerText='✈️ Telegram: @OKOVERSE — Copied! Paste in Telegram.'; try{navigator.clipboard.writeText('@OKOVERSE');}catch(e){} showToast('Telegram copied: @OKOVERSE ✈️'); log('CONTACT','Telegram copied'); }
