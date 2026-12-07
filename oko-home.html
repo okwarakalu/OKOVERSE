@@ -1,100 +1,64 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Live Market - OKOVERSE</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE - Live Market</title>
 <style>
-*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#F7F7F5;padding-bottom:90px}
-.header{background:#0A3D2A;color:#fff;padding:16px;text-align:center;position:sticky;top:0}
-.header b{font-size:20px;letter-spacing:1px} .header b span{color:#FFC107} .header small{color:#FFC107}
-.wrap{max-width:640px;margin:auto;padding:12px}
-.searchBtns{display:flex;gap:8px;margin:10px 0}
-.sBtn{flex:1;background:#fff;border:1px solid #ddd;border-radius:12px;padding:11px 6px;font-weight:800;font-size:13px;cursor:pointer}
-.sBtn.active{background:#0A3D2A;color:#fff}
-.searchBox{display:none;background:#fff;border:1px solid #ddd;border-radius:12px;padding:10px;margin-bottom:10px}
-.searchBox input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.searchBox small{color:#666}
-.card{background:#fff;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card b{font-size:16px} .card small{color:#666;font-size:12px;display:block;margin-top:2px}
-.price{font-weight:900} .avail{color:#2E7D32;font-weight:700;font-size:12px}
-.unlock{background:#FFC107;border:none;padding:10px 12px;border-radius:10px;font-weight:900;font-size:12px;white-space:nowrap;cursor:pointer}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;padding:12px 0}
-.nav div{flex:1;text-align:center;font-size:14px;font-weight:800;color:#666} .nav .active{color:#0A3D2A} .nav .active span{color:#FFC107}
-.empty{background:#fff;border:1px dashed #ddd;border-radius:14px;padding:16px;text-align:center;color:#666;font-size:13px}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:90px}
+.top{display:flex;align-items:center;gap:10px;padding:12px;background:#13294B;position:sticky;top:0;z-index:10}
+.searchBar{display:flex;gap:6px;padding:10px}.searchBar button{flex:1;padding:10px;border:0;border-radius:20px;background:#13294B;color:#fff;cursor:pointer}.searchBar button.active{background:#D4AF37;color:#0A1931;font-weight:900}
+.searchBox{padding:0 10px;display:none}.searchBox.show{display:block}.searchBox input{width:100%;padding:11px;border-radius:9px;border:1px solid #ddd;color:#000}
+.card{background:#13294B;border-radius:14px;padding:14px;margin:10px;border:1px solid #FFFFFF1A}
+.btn-gold{width:100%;padding:11px;border:0;border-radius:10px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin-top:8px}
+.btn-dark{width:100%;padding:10px;border:0;border-radius:10px;background:#fff;color:#0A1931;font-weight:800;cursor:pointer;margin-top:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#13294B;border-top:1px solid #FFFFFF22}.bottom a{flex:1;text-align:center;padding:12px;color:#fff;text-decoration:none}.bottom a.active{color:#D4AF37;font-weight:900}
+.small{font-size:12px;opacity:.75}.viral{border:2px solid #D4AF37!important;background:#2A1A00!important}
 </style></head><body>
-<div class="header"><b>OKO<span>VERSE</span></b><br><small>LIVE MARKET • Work. Hustle. Get Paid. • <span id="kBal">0 Keys</span></small></div>
-<div class="wrap">
-<!-- CLEAN SEARCH - collapsed, tap to open -->
-<div class="searchBtns">
-<button class="sBtn" id="btnWorker" onclick="toggleSearch('worker')">🔍 Search Worker</button>
-<button class="sBtn" id="btnSkill" onclick="toggleSearch('skill')">🔍 Search Skill</button>
-<button class="sBtn" id="btnState" onclick="toggleSearch('state')">🔍 Search State</button>
+<div class="top"><b>🏪 OKOVERSE — LIVE MARKET</b><span style="margin-left:auto" id="topKeys">0 Keys</span></div>
+<div class="searchBar">
+<button id="btnWorker" onclick="toggleSearch('worker')">🔍 Search Worker</button>
+<button id="btnSkill" onclick="toggleSearch('skill')">🔍 Search Skill</button>
+<button id="btnState" onclick="toggleSearch('state')">🔍 Search State</button>
 </div>
-<div class="searchBox" id="boxWorker"><input id="qWorker" placeholder="Type worker name or job... e.g. Ada, Plumber" oninput="render()"><small>Search by name or job</small></div>
-<div class="searchBox" id="boxSkill"><input id="qSkill" placeholder="Type any skill... e.g. Tailor, Welder, Hairdresser" oninput="render()"><small>Unlimited skills - type anything</small></div>
-<div class="searchBox" id="boxState"><input id="qState" placeholder="Type any state / area... e.g. Abia, Rivers, Kaduna" oninput="render()"><small>Unlimited states - type anything</small></div>
-
-<div id="list"></div>
-</div>
-<div class="nav"><div class="active">🏪<br><span>Live Market</span></div><div onclick="location.href='oko-office.html'">👤<br>My Office</div></div>
-<script>
-var DEMO=[
-{name:'Ada Okafor',skill:'Plumber',area:'Wuse 2, FCT',trust:850,price:15000,rating:4.8,avail:'Available Now'},
-{name:'Uchenna Kalu',skill:'Electrician',area:'Garki, FCT',trust:820,price:12000,rating:4.9,avail:'Available Now'},
-{name:'Fatima Bello',skill:'Cleaner',area:'Lekki, Lagos',trust:780,price:8000,rating:4.7,avail:'Available Now'},
-{name:'Emeka Obi',skill:'Driver',area:'Ikeja, Lagos',trust:700,price:10000,rating:4.6,avail:'Busy'},
-{name:'Aisha Musa',skill:'Carpenter',area:'Sabon Gari, Kano',trust:650,price:9000,rating:4.5,avail:'Available Now'}
-];
-function getUsers(){
-  try{ var u=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-    var appr=u.filter(function(x){return x.status==='APPROVED';});
-    return appr.map(function(x){ return {name:(x.fullName||x.name||((x.first||'')+' '+(x.surname||''))), skill:x.skill||'OKOVERSE Member', area:((x.lga||'')+', '+(x.state||'Nigeria')), trust:100, price:5000, rating:4.5, avail:x.status==='APPROVED'?'Available Now':'Pending'}; });
-  }catch(e){ return []; }
+<div class="searchBox" id="boxWorker"><input id="inWorker" placeholder="Search worker name e.g. Ada" oninput="renderLiveTasks()"></div>
+<div class="searchBox" id="boxSkill"><input id="inSkill" placeholder="Search skill / task e.g. Plumber, Errand" oninput="renderLiveTasks()"></div>
+<div class="searchBox" id="boxState"><input id="inState" placeholder="Search state e.g. Lagos, Abuja" oninput="renderLiveTasks()"></div>
+<div id="liveTasks"></div>
+<div class="bottom"><a href="oko-home.html" class="active">🏪 Live Market</a><a href="oko-office.html">💼 My Office</a></div><script>
+let user=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null'); if(user) document.getElementById('topKeys').textContent=(user.keys||0)+' Keys';
+function toggleSearch(k){['worker','skill','state'].forEach(x=>{let box=document.getElementById('box'+x[0].toUpperCase()+x.slice(1));let btn=document.getElementById('btn'+x[0].toUpperCase()+x.slice(1));if(x===k){let show=!box.classList.contains('show');box.classList.toggle('show',show);btn.classList.toggle('active',show);}else{box.classList.remove('show');btn.classList.remove('active');}});}
+function getAcceptCost(){try{return parseInt(localStorage.getItem('OKOVERSE_ACCEPT_COST')||'2');}catch(e){return 2;}}
+function renderLiveTasks(){
+let tasks=JSON.parse(localStorage.getItem('OKOVERSE_TASKS')||'[]');let now=Date.now();let changed=false;
+tasks.forEach(t=>{if(t.status==='APPROVED'&&t.expires&&now>t.expires){t.status='EXPIRED';changed=true;}});if(changed) localStorage.setItem('OKOVERSE_TASKS',JSON.stringify(tasks));
+let live=tasks.filter(t=>t.status==='APPROVED'&&t.expires>now);
+live.sort((a,b)=>{let sa=(a.extra&&a.extra.viral?100:0)+(a.type==='EMERGENCY'?50:0);let sb=(b.extra&&b.extra.viral?100:0)+(b.type==='EMERGENCY'?50:0);return (sb-sa)||(b.created-a.created);});
+let w=(document.getElementById('inWorker').value||'').toLowerCase(), s=(document.getElementById('inSkill').value||'').toLowerCase(), st=(document.getElementById('inState').value||'').toLowerCase();
+if(w) live=live.filter(t=>t.owner.toLowerCase().includes(w)||t.title.toLowerCase().includes(w));
+if(s) live=live.filter(t=>(t.type+' '+t.title+' '+t.desc).toLowerCase().includes(s));
+if(st) live=live.filter(t=>t.loc.toLowerCase().includes(st));
+let box=document.getElementById('liveTasks');let cost=getAcceptCost();
+if(!live.length){box.innerHTML='<p style="text-align:center;opacity:.7;padding:20px">No live tasks yet. Be first to post from My Office!</p>';return;}
+box.innerHTML=live.map(t=>`<div class="card ${(t.extra&&t.extra.viral)?'viral':''}">
+${(t.extra&&t.extra.viral)?'<div style="color:#D4AF37;font-weight:900">🔥 GO VIRAL — TOP</div>':''}
+<b>${t.type} — ${t.title}</b><br><span>${t.desc||''}</span><br>
+<span class="small">📍 ${t.loc} • 💰 ₦${t.price} • 👤 ${t.owner}</span><br>
+<span class="small">Posted: ${new Date(t.created).toLocaleString()}</span>
+<button class="btn-gold" onclick="acceptTask(${t.id})">✅ Accept Task — ${cost} Keys → Chat Opens</button>
+<button class="btn-dark" onclick="favTask(${t.id},'${t.title.replace(/'/g,'')}')">🔖 Save to Favourites</button>
+</div>`).join('');
 }
-function getTasks(){
-  var out=[];
-  ['OKOVERSE_JOBS','OKOVERSE_ERRAND','OKOVERSE_PROPERTY','OKOVERSE_PRODUCTS'].forEach(function(k){
-    try{ var arr=JSON.parse(localStorage.getItem(k)||'[]');
-      arr.filter(function(t){return t.status==='APPROVED';}).forEach(function(t){ out.push({name:t.title||'Task',skill:t.type||k,area:'OKOVERSE Market',trust:100,price:(t.keysFee||0)*50,rating:5.0,avail:'Task • Approved',isTask:true}); });
-    }catch(e){}
-  });
-  return out;
+function acceptTask(taskId){
+let tasks=JSON.parse(localStorage.getItem('OKOVERSE_TASKS')||'[]');let t=tasks.find(x=>x.id===taskId);if(!t) return;
+let me=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null');if(!me) return alert('Login first');
+if(t.ownerPhone===me.phone) return alert('This is your own task');
+let cost=getAcceptCost();let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');let idx=users.findIndex(u=>u.phone===me.phone);
+if((users[idx].keys||0)<cost) return alert('Not enough Keys! Need '+cost+' Keys. Go to Office → Key Shop.');
+users[idx].keys-=cost;localStorage.setItem('OKOVERSE_USERS',JSON.stringify(users));sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(users[idx]));
+let chats=JSON.parse(localStorage.getItem('OKOVERSE_CHATS')||'[]');let chat={id:Date.now(),taskId:t.id,title:t.type+' — '+t.title,members:[t.ownerPhone,me.phone],created:Date.now()};chats.push(chat);localStorage.setItem('OKOVERSE_CHATS',JSON.stringify(chats));
+let acc=JSON.parse(localStorage.getItem('OKOVERSE_ACCEPTS')||'[]');acc.push({taskId:t.id,type:t.type,title:t.title,ownerPhone:t.ownerPhone,accepterPhone:me.phone,accepterName:me.first+' '+me.surname,chatId:chat.id});localStorage.setItem('OKOVERSE_ACCEPTS',JSON.stringify(acc));
+let notifs=JSON.parse(localStorage.getItem('OKOVERSE_NOTIFS')||'[]');notifs.push({id:Date.now(),toPhone:t.ownerPhone,text:'✅ '+me.first+' accepted your '+t.type+' — Chat Room opened!',when:new Date().toLocaleString()});localStorage.setItem('OKOVERSE_NOTIFS',JSON.stringify(notifs));
+let h=JSON.parse(localStorage.getItem('OKOVERSE_WALLET_HIST')||'[]');h.push({phone:me.phone,when:new Date().toLocaleString(),change:'-'+cost,reason:'Accept '+t.type});localStorage.setItem('OKOVERSE_WALLET_HIST',JSON.stringify(h));
+alert('✅ Accepted! '+cost+' Keys deducted. Chat Room opened with '+t.owner);location.href='oko-office.html';
 }
-function toggleSearch(which){
-  var boxes={worker:'boxWorker',skill:'boxSkill',state:'boxState'};
-  var btns={worker:'btnWorker',skill:'btnSkill',state:'btnState'};
-  Object.keys(boxes).forEach(function(k){
-    var show=(k===which && document.getElementById(boxes[k]).style.display!=='block');
-    document.getElementById(boxes[k]).style.display=show?'block':'none';
-    document.getElementById(btns[k]).classList.toggle('active',show);
-    if(show) setTimeout(function(){ document.getElementById({worker:'qWorker',skill:'qSkill',state:'qState'}[k]).focus(); },50);
-  });
-}
-function render(){
-  var qW=(document.getElementById('qWorker').value||'').toLowerCase();
-  var qS=(document.getElementById('qSkill').value||'').toLowerCase();
-  var qSt=(document.getElementById('qState').value||'').toLowerCase();
-  var all=DEMO.concat(getUsers()).concat(getTasks());
-  // dedupe by name+skill
-  var seen={}; all=all.filter(function(x){ var k=x.name+'|'+x.skill; if(seen[k]) return false; seen[k]=true; return true; });
-  var filtered=all.filter(function(x){
-    if(qW && !(x.name.toLowerCase().includes(qW)||x.skill.toLowerCase().includes(qW))) return false;
-    if(qS && !x.skill.toLowerCase().includes(qS)) return false;
-    if(qSt && !x.area.toLowerCase().includes(qSt)) return false;
-    return true;
-  });
-  var el=document.getElementById('list');
-  if(!filtered.length) el.innerHTML='<div class="empty">No results. Try another name / skill / state.</div>';
-  else el.innerHTML=filtered.map(function(x){
-    return '<div class="card"><div><b>'+x.name+' ✓</b><small>'+x.skill+' • '+x.area+' • Trust '+x.trust+'</small><div><span class="price">₦'+x.price.toLocaleString()+'/day</span> <span class="avail">'+x.avail+' ★ '+x.rating+'</span></div></div><button class="unlock" onclick="unlock(\''+x.name.replace(/'/g,'')+'\')">Unlock Contact<br>2 Keys</button></div>';
-  }).join('');
-  try{ var bal=localStorage.getItem('OKOVERSE_KEYBAL')||'11'; document.getElementById('kBal').textContent=bal+' Keys'; }catch(e){}
-}
-function unlock(name){
-  var bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11'); if(isNaN(bal)) bal=11;
-  if(bal<2){ alert('Not enough Keys. Balance: '+bal); return; }
-  if(!confirm('Unlock contact for '+name+' for 2 Keys?')) return;
-  bal-=2; localStorage.setItem('OKOVERSE_KEYBAL',String(bal));
-  alert('✅ Unlocked! Contact for '+name+' will be shown by Admin after approval.\nNew balance: '+bal+' Keys');
-  render();
-}
-render();
+function favTask(id,title){let me=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null');if(!me) return alert('Login first');let f=JSON.parse(localStorage.getItem('OKOVERSE_FAVS')||'[]');if(f.find(x=>x.taskId===id&&x.phone===me.phone)) return alert('Already saved');f.push({phone:me.phone,taskId:id,title});localStorage.setItem('OKOVERSE_FAVS',JSON.stringify(f));alert('✅ Saved to Favourites');}
+renderLiveTasks();setInterval(renderLiveTasks,10000);
 </script></body></html>
