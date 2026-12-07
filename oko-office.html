@@ -2,148 +2,137 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OKOVERSE - My Office</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:90px}
-.top{display:flex;align-items:center;gap:10px;padding:12px;background:#13294B;position:sticky;top:0;z-index:10}
-.menuBtn{font-size:24px;background:none;border:0;color:#fff;cursor:pointer}
-.pro{display:flex;gap:12px;padding:14px;background:#13294B;margin:10px;border-radius:14px;align-items:center}
-.avatar{width:60px;height:60px;border-radius:50%;background:#D4AF37;color:#0A1931;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.keys{background:#D4AF37;color:#0A1931;border-radius:12px;padding:10px 12px;text-align:center;min-width:90px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.card{background:#13294B;border-radius:14px;padding:16px;text-align:center;cursor:pointer;border:1px solid #FFFFFF1A}
-.card b{display:block;margin-top:6px}.card small{opacity:.7}
-.btn-gold{width:100%;padding:13px;border:0;border-radius:10px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin-top:10px}
-.btn-dark{width:100%;padding:11px;border:0;border-radius:10px;background:#fff;color:#0A1931;font-weight:800;cursor:pointer;margin-top:8px}
-input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #ddd;color:#000;background:#fff;margin-top:4px}
-label{display:block;font-size:12px;margin:10px 0 0;opacity:.9}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-start;justify-content:center;padding:12px;z-index:99;overflow:auto}
-.modal.show{display:flex}.box{background:#13294B;width:100%;max-width:520px;border-radius:16px;padding:16px;margin:20px 0}
-.hidden{display:none!important}.small{font-size:12px;opacity:.75}.hint{font-size:11px;opacity:.7}
-.costBox{background:#0A1931;border:1px solid #D4AF37;border-radius:10px;padding:10px;margin-top:10px;font-size:13px}
-.countdown{color:#D4AF37;font-weight:800}
-.drawer{position:fixed;top:0;left:-280px;width:260px;height:100%;background:#0A1931;z-index:100;transition:.3s;padding:16px;border-right:2px solid #D4AF37}
-.drawer.open{left:0}.drawer a{display:block;padding:12px;color:#fff;text-decoration:none;border-bottom:1px solid #FFFFFF1A}
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#13294B;border-top:1px solid #FFFFFF22}
-.bottom a{flex:1;text-align:center;padding:12px;color:#fff;text-decoration:none}.bottom a.active{color:#D4AF37;font-weight:900}
-#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#D4AF37;color:#0A1931;padding:10px 16px;border-radius:20px;font-weight:800;display:none;z-index:200}
-.chatMsg{background:#0A1931;padding:8px;border-radius:8px;margin:6px 0}.chatMsg.me{background:#D4AF37;color:#0A1931}
-.sectionTitle{padding:10px 10px 0;font-size:14px;color:#D4AF37;font-weight:900}
+body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding:14px}h2,h3{color:#D4AF37}button{padding:10px 14px;border:0;border-radius:8px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin:4px 2px}.card{background:#13294B;padding:12px;border-radius:12px;margin:8px 0}.small{font-size:12px;opacity:.75}input,select,textarea{width:100%;padding:11px;border-radius:8px;border:1px solid #ddd;color:#000;margin:6px 0}.badge{background:#D4AF37;color:#0A1931;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
 </style></head><body>
-<div class="top"><button class="menuBtn" onclick="toggleDrawer(true)">☰</button><b>MY OFFICE</b><span style="margin-left:auto">🔔 <span id="notifCount">0</span> • <span id="topKeys">0 Keys</span></span></div>
-<div class="drawer" id="drawer"><h3 style="color:#D4AF37">OKOVERSE</h3><a href="#" onclick="toggleContact(event)">📞 Contact Us ▼</a><div id="contactBox" class="hidden" style="padding:6px 12px;font-size:13px"></div><a href="oko-home.html">🏪 Live Market</a><a href="#" onclick="logout(event)">🚪 Log Out</a><a href="#" onclick="toggleDrawer(false)">✕ Close</a></div>
-<div class="pro"><div class="avatar" id="av">U</div><div style="flex:1"><b id="uName">User</b><div class="small">✓ Verified • <span id="uStars">⭐ 0.0 (0)</span></div><div class="small" id="uLoc">—</div></div><div class="keys"><div id="keyBal" style="font-size:22px;font-weight:900">0</div><div style="font-size:11px">KEYS</div><div style="font-size:11px" onclick="openModal('keyShopModal')">+ Buy Keys</div></div></div>
+<h2>🏢 OKOVERSE — My Office</h2>
+<p class="small" id="welcomeTxt"></p>
 
-<div class="sectionTitle">💰 MONEY — VISIBLE</div>
-<div class="grid">
-<div class="card" onclick="openModal('walletModal')">💰<b>My Wallet</b><small id="wBal">Keys + History</small></div>
-<div class="card" onclick="openModal('keyShopModal')">🔑<b>Key Shop</b><small>Flutterwave / Paystack / Agent</small></div>
-<div class="card" onclick="openModal('referModal')">🔗<b>Refer & Earn</b><small>+5 Keys / Friend</small></div>
-<div class="card" onclick="openModal('ratingModal')">⭐<b>My Ratings</b><small>My Stars</small></div>
+<div class="card">
+<h3>💰 My Wallet</h3>
+<div style="font-size:32px;font-weight:900;color:#D4AF37"><span id="myKeys">0</span> Keys</div>
+<p class="small">1 Key = ₦100 • Buy Keys from Approved Agents Only</p>
+<button onclick="showBuyKeys()">🛒 Buy Keys</button>
+<button onclick="showSendKeys()">💸 Send Keys</button>
+<div id="buyBox" style="display:none"></div>
+<div id="sendBox" style="display:none"></div>
 </div>
 
-<div class="sectionTitle">📝 POST A TASK — VISIBLE</div>
-<div class="grid">
-<div class="card" onclick="openModal('hireModal')">🛠️<b>Hire Me</b><small>List Skill</small></div>
-<div class="card" onclick="openModal('vacancyModal')">💼<b>Vacancy</b><small>Post Job</small></div>
-<div class="card" onclick="openModal('errandModal')">🏃<b>Errand</b><small>Send Errand</small></div>
-<div class="card" onclick="openModal('deliveryModal')">🚚<b>Delivery</b><small>Carry Load</small></div>
-<div class="card" onclick="openModal('propertyModal')">🏠<b>Property</b><small>Sell</small></div>
-<div class="card" onclick="openModal('productModal')">🛍️<b>Product</b><small>Sell</small></div>
-<div class="card" onclick="openModal('rentModal')">👥<b>Rent Me</b><small>Single / Group</small></div>
-<div class="card" onclick="openModal('tutorModal')">🏫<b>Tutor</b><small>Lesson</small></div>
-<div class="card" onclick="openModal('eventModal')">🎉<b>Event Staff</b><small>Ushering</small></div>
-<div class="card" onclick="openModal('foodModal')">🍲<b>Food</b><small>Catering</small></div>
-<div class="card" onclick="openModal('emergencyModal')">🆘<b>Emergency</b><small>Worker NOW</small></div>
+<div class="card">
+<h3>🎁 My Referral — Earn Free Keys</h3>
+<p class="small">Share your code. When your friend signs up + gets approved, you get <b>+5 Keys</b> instantly. No limit.</p>
+<p>Your Code: <b id="myRefCode" style="color:#D4AF37;font-size:18px"></b> <button onclick="copyRef()">Copy</button></p>
+<p class="small">People Referred: <b id="refCount">0</b> • Total Earned: <b id="refEarned">0</b> Keys</p>
 </div>
 
-<div class="sectionTitle">📁 MY STUFF — VISIBLE</div>
-<div class="grid">
-<div class="card" onclick="showMyTasks()">📋<b>My Tasks</b><small>Countdown PRIVATE</small></div>
-<div class="card" onclick="openModal('requestsModal')">📩<b>My Requests</b><small>Who Accepted</small></div>
-<div class="card" onclick="openModal('favModal')">🔖<b>Favourites</b><small>Saved</small></div>
-<div class="card" onclick="openModal('chatsModal')">💬<b>My Chats</b><small>Talk + Agree Price</small></div>
-<div class="card" onclick="openModal('notifModal')">🔔<b>Notifications</b><small>Alerts</small></div>
-<div class="card" onclick="openModal('keyShopModal')">🔑<b>Buy Keys</b><small>Top Up</small></div>
+<div class="card">
+<h3>📜 Wallet History — All Keys In / Out</h3>
+<div id="walletHistory"></div>
 </div>
-<div style="padding:0 10px"><div id="myTasksBox"></div><div id="notifBox"></div></div>
-<div class="bottom"><a href="oko-home.html">🏪 Live Market</a><a href="oko-office.html" class="active">💼 My Office</a></div>
-<div id="toast"></div><div class="modal" id="walletModal"><div class="box"><h3>💰 My Wallet</h3><p>Available Keys: <b id="walletKeys">0</b></p><p>Spent: <b id="walletSpent">0</b> Keys</p><p>Earned: <b id="walletEarned">0</b> Keys</p><div id="walletHistory"></div><button class="btn-gold" onclick="openModal('keyShopModal')">🔑 Buy Keys</button><button class="btn-dark" onclick="closeModal('walletModal')">Close</button></div></div>
-<div class="modal" id="keyShopModal"><div class="box"><h3>🔑 Key Shop — ₦50 / Key</h3><label>Select Keys</label><select id="ksQty" onchange="ksCalc()"><option value="10">10 Keys — ₦500</option><option value="20">20 Keys — ₦1,000</option><option value="50">50 Keys — ₦2,500</option><option value="100">100 Keys — ₦5,000</option><option value="200">200 Keys — ₦10,000</option></select><div class="costBox" id="ksTotal"></div><label>Payment Method</label><select id="ksPay" onchange="ksPayChange()"><option value="FLUTTERWAVE">Flutterwave</option><option value="PAYSTACK">Paystack</option><option value="AGENT">Approved Key Agent</option></select><div id="ksAgentBox" class="hidden"><label>Select Approved Key Agent — Updated by Admin</label><select id="ksAgent" onchange="showAgentDetails()"><option value="">Select Agent</option></select><div id="agentDetails" class="costBox"></div><p class="hint">Pay to this agent, send receipt, agent confirms, Admin credits Keys.</p></div><div id="ksOnlineBox"><p class="hint">Online payment — Demo adds instantly for now. Real API next batch.</p></div><button class="btn-gold" onclick="payKeys()">✅ PAY & GET KEYS</button><button class="btn-dark" onclick="closeModal('keyShopModal')">Close</button></div></div>
-<div class="modal" id="referModal"><div class="box"><h3>🔗 Refer & Earn</h3><p>Share link. Friend signs up + Approved = You get <b>+5 Keys</b>.</p><input id="referLink" readonly><button class="btn-gold" onclick="copyRefer()">📋 Copy Link</button><button class="btn-dark" onclick="closeModal('referModal')">Close</button></div></div>
 
-<div class="modal" id="hireModal"><div class="box"><h3>🛠️ Hire Me</h3><label>Skill</label><select id="hSkill"><option>Plumber</option><option>Electrician</option><option>Barber</option><option>Mechanic</option><option>Cleaner</option><option>Carpenter</option><option>Painter</option><option>Tailor</option><option>Driver</option><option>Cook</option><option>Other</option></select><label>Location</label><input id="hLoc" placeholder="Ikeja, Lagos"><label>Daily Rate (₦)</label><input id="hRate" type="number" placeholder="15000"><label>Describe</label><textarea id="hDesc"></textarea><label>⏳ Duration</label><select id="hDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="hViral" onchange="updateCosts()"><option value="0">No — Normal</option><option value="5">🔥 VIRAL 1 Day +5 Keys — TOP</option><option value="10">🚀 VIRAL 3 Days +10</option><option value="20">💎 VIRAL 7 Days +20</option></select><div class="costBox" id="hireCost"></div><button class="btn-gold" onclick="submitTask('HIRE_ME')">✅ POST</button><button class="btn-dark" onclick="closeModal('hireModal')">Close</button></div></div>
-<div class="modal" id="vacancyModal"><div class="box"><h3>💼 Vacancy</h3><label>Company</label><input id="vCompany"><label>Position</label><input id="vTitle"><label>Location</label><input id="vLoc"><label>Salary (₦)</label><input id="vPay"><label>Describe</label><textarea id="vDesc"></textarea><label>⏳ Duration</label><select id="vDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="vViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="vacCost"></div><button class="btn-gold" onclick="submitTask('VACANCY')">✅ POST</button><button class="btn-dark" onclick="closeModal('vacancyModal')">Close</button></div></div>
-<div class="modal" id="errandModal"><div class="box"><h3>🏃 Errand</h3><label>Nature</label><textarea id="eDesc"></textarea><label>From</label><input id="eFrom"><label>To</label><input id="eTo"><label>Offering (₦)</label><input id="eOffer" type="number"><label>⏳ Duration</label><select id="eDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="eViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="errCost"></div><button class="btn-gold" onclick="submitTask('ERRAND')">✅ POST</button><button class="btn-dark" onclick="closeModal('errandModal')">Close</button></div></div>
-<div class="modal" id="deliveryModal"><div class="box"><h3>🚚 Delivery</h3><label>What to Carry?</label><textarea id="dDesc"></textarea><label>Pickup</label><input id="dFrom"><label>Deliver To</label><input id="dTo"><label>Offering (₦)</label><input id="dOffer" type="number"><label>⏳ Duration</label><select id="dDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="dViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="delCost"></div><button class="btn-gold" onclick="submitTask('DELIVERY')">✅ POST</button><button class="btn-dark" onclick="closeModal('deliveryModal')">Close</button></div></div>
-<div class="modal" id="propertyModal"><div class="box"><h3>🏠 Property</h3><label>Type</label><select id="prType"><option>House</option><option>Land</option><option>Shop</option><option>Flat</option></select><label>Describe</label><textarea id="prDesc"></textarea><label>Location</label><input id="prLoc"><label>Amount (₦)</label><input id="prPrice" type="number"><label>3 Photos</label><input type="file"><input type="file"><input type="file"><label>⏳ Duration</label><select id="prDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="prViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="propCost"></div><button class="btn-gold" onclick="submitTask('PROPERTY')">✅ POST</button><button class="btn-dark" onclick="closeModal('propertyModal')">Close</button></div></div>
-<div class="modal" id="productModal"><div class="box"><h3>🛍️ Product</h3><label>Name</label><input id="pdName"><label>Describe</label><textarea id="pdDesc"></textarea><label>Location</label><input id="pdLoc"><label>Price (₦)</label><input id="pdPrice" type="number"><label>⏳ Duration</label><select id="pdDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="pdViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="prodCost"></div><button class="btn-gold" onclick="submitTask('PRODUCT')">✅ POST</button><button class="btn-dark" onclick="closeModal('productModal')">Close</button></div></div>
-<div class="modal" id="rentModal"><div class="box"><h3>👥 Rent Me</h3><label>Type</label><select id="rType" onchange="rentTypeChange()"><option value="SINGLE">Single</option><option value="GROUP">Group</option></select><div id="rentGroupBox" class="hidden"><label>Total Number</label><input id="rCount" type="number"></div><label>Current Location</label><input id="rLoc"><label>Describe</label><textarea id="rDesc"></textarea><label>Price (₦)</label><input id="rPrice" type="number"><label>⏳ Duration</label><select id="rDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="rViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="rentCost"></div><button class="btn-gold" onclick="submitTask('RENT_ME')">✅ POST</button><button class="btn-dark" onclick="closeModal('rentModal')">Close</button></div></div>
-<div class="modal" id="tutorModal"><div class="box"><h3>🏫 Tutor</h3><label>Subject</label><input id="tSub" placeholder="Maths, JAMB"><label>Location</label><input id="tLoc"><label>Fee (₦)</label><input id="tPrice" type="number"><label>Describe</label><textarea id="tDesc"></textarea><label>⏳ Duration</label><select id="tDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="tViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="tutCost"></div><button class="btn-gold" onclick="submitTask('TUTOR')">✅ POST</button><button class="btn-dark" onclick="closeModal('tutorModal')">Close</button></div></div>
-<div class="modal" id="eventModal"><div class="box"><h3>🎉 Event Staff</h3><label>Event Type</label><input id="evType" placeholder="Wedding, Party"><label>Location</label><input id="evLoc"><label>Pay (₦)</label><input id="evPrice" type="number"><label>Describe</label><textarea id="evDesc"></textarea><label>⏳ Duration</label><select id="evDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="evViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="evCost"></div><button class="btn-gold" onclick="submitTask('EVENT')">✅ POST</button><button class="btn-dark" onclick="closeModal('eventModal')">Close</button></div></div>
-<div class="modal" id="foodModal"><div class="box"><h3>🍲 Food</h3><label>Dish</label><input id="fName"><label>Location</label><input id="fLoc"><label>Price (₦)</label><input id="fPrice" type="number"><label>Describe</label><textarea id="fDesc"></textarea><label>⏳ Duration</label><select id="fDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="fViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="foodCost"></div><button class="btn-gold" onclick="submitTask('FOOD')">✅ POST</button><button class="btn-dark" onclick="closeModal('foodModal')">Close</button></div></div>
-<div class="modal" id="emergencyModal"><div class="box"><h3>🆘 Emergency — TOP</h3><label>Need What?</label><input id="emTitle" placeholder="Plumber NOW"><label>Location</label><input id="emLoc"><label>Offering (₦)</label><input id="emPrice" type="number"><label>Describe</label><textarea id="emDesc"></textarea><label>⏳ Duration</label><select id="emDur" onchange="updateCosts()"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="7">1 Week</option><option value="30">1 Month</option></select><label>🔥 GO VIRAL?</label><select id="emViral" onchange="updateCosts()"><option value="0">No</option><option value="5">🔥 +5</option><option value="10">🚀 +10</option><option value="20">💎 +20</option></select><div class="costBox" id="emCost"></div><button class="btn-gold" onclick="submitTask('EMERGENCY')">✅ POST</button><button class="btn-dark" onclick="closeModal('emergencyModal')">Close</button></div></div>
+<div class="card">
+<h3>📝 Post New Task</h3>
+<select id="taskType"><option value="HIRE_ME">HIRE ME</option><option value="VACANCY">VACANCY</option><option value="ERRAND">ERRAND</option><option value="DELIVERY">DELIVERY</option><option value="PROPERTY">PROPERTY</option><option value="PRODUCT">PRODUCT</option><option value="RENT_ME">RENT ME</option><option value="TUTOR">TUTOR</option><option value="EVENT">EVENT</option><option value="FOOD">FOOD</option><option value="EMERGENCY">EMERGENCY</option></select>
+<input id="taskTitle" placeholder="Title e.g. I need Plumber in Wuse 2">
+<textarea id="taskDesc" placeholder="Describe task..."></textarea>
+<input id="taskLoc" placeholder="Location e.g. Wuse 2, Abuja">
+<input id="taskPrice" type="number" placeholder="Price in Naira e.g. 5000">
+Duration (Days): <select id="taskDur"><option value="1">1 Day</option><option value="2">2 Days</option><option value="3">3 Days</option><option value="5">5 Days</option><option value="7">7 Days</option></select>
+<label><input type="checkbox" id="taskViral"> 🔥 GO VIRAL (+ Extra Keys, Shows First)</label>
+<p class="small" id="costPreview"></p>
+<button onclick="postTask()">📤 Post Task — Pay Keys</button>
+</div>
 
-<div class="modal" id="requestsModal"><div class="box"><h3>📩 My Requests</h3><div id="requestsList"></div><button class="btn-dark" onclick="closeModal('requestsModal')">Close</button></div></div>
-<div class="modal" id="favModal"><div class="box"><h3>🔖 Favourites</h3><div id="favList"></div><button class="btn-dark" onclick="closeModal('favModal')">Close</button></div></div>
-<div class="modal" id="ratingModal"><div class="box"><h3>⭐ My Ratings</h3><div id="ratingList"></div><button class="btn-dark" onclick="closeModal('ratingModal')">Close</button></div></div>
-<div class="modal" id="notifModal"><div class="box"><h3>🔔 Notifications</h3><div id="notifList"></div><button class="btn-dark" onclick="closeModal('notifModal')">Close</button></div></div>
-<div class="modal" id="chatsModal"><div class="box"><h3>💬 My Chats</h3><div id="chatsList"></div><button class="btn-dark" onclick="closeModal('chatsModal')">Close</button></div></div>
-<div class="modal" id="chatRoomModal"><div class="box"><h3 id="chatTitle">💬 Chat</h3><div id="chatMsgs" style="max-height:300px;overflow:auto"></div><input id="chatInput" placeholder="Type... Agree price here..."><button class="btn-gold" onclick="sendChat()">Send</button><button class="btn-dark" onclick="rateChat()">⭐ Rate Other Person</button><button class="btn-dark" onclick="closeModal('chatRoomModal')">Close</button></div></div><script>
-function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
-function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
-function getPrices(){return loadK('OKOVERSE_PRICES',{HIRE_ME:2,VACANCY:5,ERRAND:3,DELIVERY:4,PROPERTY:6,PRODUCT:4,RENT_ME:4,TUTOR:3,EVENT:4,FOOD:3,EMERGENCY:6});}
-function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',3000);}
-function openModal(id){document.getElementById(id).classList.add('show');toggleDrawer(false);updateCosts();refreshWallet();refreshNotifs();refreshChats();refreshRequests();refreshFavs();refreshRatings();loadAgents();}
-function closeModal(id){document.getElementById(id).classList.remove('show');}
-function toggleDrawer(o){document.getElementById('drawer').classList.toggle('open',o);}
-function rentTypeChange(){document.getElementById('rentGroupBox').classList.toggle('hidden',document.getElementById('rType').value!=='GROUP');}
-function fmtCountdown(exp){let d=exp-Date.now();if(d<=0) return '⏰ EXPIRED';let dd=Math.floor(d/86400000),hh=Math.floor(d%86400000/3600000),mm=Math.floor(d%3600000/60000),ss=Math.floor(d%60000/1000);return '⏳ '+dd+'d '+hh+'h '+mm+'m '+ss+'s left — PRIVATE, only you see this';}
-function updateCosts(){let p=getPrices();let map={HIRE_ME:['hDur','hViral','hireCost'],VACANCY:['vDur','vViral','vacCost'],ERRAND:['eDur','eViral','errCost'],DELIVERY:['dDur','dViral','delCost'],PROPERTY:['prDur','prViral','propCost'],PRODUCT:['pdDur','pdViral','prodCost'],RENT_ME:['rDur','rViral','rentCost'],TUTOR:['tDur','tViral','tutCost'],EVENT:['evDur','evViral','evCost'],FOOD:['fDur','fViral','foodCost'],EMERGENCY:['emDur','emViral','emCost']};Object.keys(map).forEach(k=>{let dur=parseInt(document.getElementById(map[k][0]).value||1),viral=parseInt(document.getElementById(map[k][1]).value||0);let el=document.getElementById(map[k][2]);if(el) el.innerHTML='Base '+p[k]+' /Day × '+dur+' Day(s) = '+(p[k]*dur)+' Keys<br>🔥 GO VIRAL: +'+viral+'<br><b>TOTAL: '+(p[k]*dur+viral)+' Keys</b>';});}
-let user=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null'); if(!user) location.href='index.html';
-else{let users=loadK('OKOVERSE_USERS',[]);let f=users.find(u=>u.phone===user.phone)||user;user=f;document.getElementById('uName').textContent=user.first+' '+user.surname;document.getElementById('uLoc').textContent=(user.state||'')+' • '+(user.lga||'');document.getElementById('av').textContent=(user.first||'U')[0];document.getElementById('keyBal').textContent=user.keys||0;document.getElementById('topKeys').textContent=(user.keys||0)+' Keys';document.getElementById('referLink').value=location.origin+'/OKOVERSE/?ref='+user.phone;let ratings=loadK('OKOVERSE_RATINGS',[]).filter(r=>r.toPhone===user.phone);let avg=ratings.length?(ratings.reduce((a,b)=>a+b.stars,0)/ratings.length).toFixed(1):'0.0';document.getElementById('uStars').textContent='⭐ '+avg+' ('+ratings.length+')';}
-function toggleContact(e){e.preventDefault();let c=loadK('OKOVERSE_CONTACT',{email:'',telegram:'',whatsapp:''});let b=document.getElementById('contactBox');b.classList.toggle('hidden');b.innerHTML='📧 '+(c.email||'Not set')+'<br>✈️ '+(c.telegram||'Not set')+'<br>💬 '+(c.whatsapp||'Not set');}
-function logout(e){e.preventDefault();if(confirm('Log Out?')){sessionStorage.removeItem('OKOVERSE_USER');location.href='index.html';}}
-function addNotif(toPhone,text){let n=loadK('OKOVERSE_NOTIFS',[]);n.push({id:Date.now(),toPhone,text,when:new Date().toLocaleString(),read:false});saveK('OKOVERSE_NOTIFS',n);}
-function deduct(cost,reason){let users=loadK('OKOVERSE_USERS',[]);let idx=users.findIndex(u=>u.phone===user.phone);if(idx<0) return false;if((users[idx].keys||0)<cost){toast('Not enough Keys! Need '+cost+'. You have '+(users[idx].keys||0));openModal('keyShopModal');return false;}users[idx].keys-=cost;saveK('OKOVERSE_USERS',users);user=users[idx];sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(user));document.getElementById('keyBal').textContent=user.keys;document.getElementById('topKeys').textContent=user.keys+' Keys';let h=loadK('OKOVERSE_WALLET_HIST',[]);h.push({phone:user.phone,when:new Date().toLocaleString(),change:'-'+cost,reason});saveK('OKOVERSE_WALLET_HIST',h);return true;}
-function submitTask(type){
-let durMap={HIRE_ME:'hDur',VACANCY:'vDur',ERRAND:'eDur',DELIVERY:'dDur',PROPERTY:'prDur',PRODUCT:'pdDur',RENT_ME:'rDur',TUTOR:'tDur',EVENT:'evDur',FOOD:'fDur',EMERGENCY:'emDur'};let viralMap={HIRE_ME:'hViral',VACANCY:'vViral',ERRAND:'eViral',DELIVERY:'dViral',PROPERTY:'prViral',PRODUCT:'pdViral',RENT_ME:'rViral',TUTOR:'tViral',EVENT:'evViral',FOOD:'fViral',EMERGENCY:'emViral'};
-let days=parseInt(document.getElementById(durMap[type]).value||1),viral=parseInt(document.getElementById(viralMap[type]).value||0);let base=getPrices()[type]||3,cost=base*days+viral;let title='',desc='',loc='',price='',extra={viral:viral>0};
-if(type==='HIRE_ME'){title=document.getElementById('hSkill').value;desc=document.getElementById('hDesc').value;loc=document.getElementById('hLoc').value;price=document.getElementById('hRate').value;if(!loc||!price) return toast('Fill Location + Rate');}
-if(type==='VACANCY'){title=document.getElementById('vTitle').value;desc=document.getElementById('vDesc').value;loc=document.getElementById('vLoc').value;price=document.getElementById('vPay').value;extra.company=document.getElementById('vCompany').value;if(!title||!extra.company) return toast('Fill Company + Position');}
-if(type==='ERRAND'){title='Errand';desc=document.getElementById('eDesc').value;loc=document.getElementById('eFrom').value+' → '+document.getElementById('eTo').value;price=document.getElementById('eOffer').value;if(!desc) return toast('Describe Errand');}
-if(type==='DELIVERY'){title='Delivery';desc=document.getElementById('dDesc').value;loc=document.getElementById('dFrom').value+' → '+document.getElementById('dTo').value;price=document.getElementById('dOffer').value;}
-if(type==='PROPERTY'){title=document.getElementById('prType').value;desc=document.getElementById('prDesc').value;loc=document.getElementById('prLoc').value;price=document.getElementById('prPrice').value;}
-if(type==='PRODUCT'){title=document.getElementById('pdName').value;desc=document.getElementById('pdDesc').value;loc=document.getElementById('pdLoc').value;price=document.getElementById('pdPrice').value;}
-if(type==='RENT_ME'){let rt=document.getElementById('rType').value;title='Rent Me — '+rt;desc=document.getElementById('rDesc').value;loc=document.getElementById('rLoc').value;price=document.getElementById('rPrice').value;extra.rentType=rt;extra.count=rt==='GROUP'?document.getElementById('rCount').value:1;}
-if(type==='TUTOR'){title='Tutor — '+document.getElementById('tSub').value;desc=document.getElementById('tDesc').value;loc=document.getElementById('tLoc').value;price=document.getElementById('tPrice').value;}
-if(type==='EVENT'){title='Event — '+document.getElementById('evType').value;desc=document.getElementById('evDesc').value;loc=document.getElementById('evLoc').value;price=document.getElementById('evPrice').value;}
-if(type==='FOOD'){title='Food — '+document.getElementById('fName').value;desc=document.getElementById('fDesc').value;loc=document.getElementById('fLoc').value;price=document.getElementById('fPrice').value;}
-if(type==='EMERGENCY'){title='🆘 '+document.getElementById('emTitle').value;desc=document.getElementById('emDesc').value;loc=document.getElementById('emLoc').value;price=document.getElementById('emPrice').value;}
-if(!deduct(cost,'Post '+type)) return;
-let tasks=loadK('OKOVERSE_TASKS',[]);let approvedCount=tasks.filter(t=>t.ownerPhone===user.phone&&t.status==='APPROVED').length;let auto=loadK('OKOVERSE_AUTO_APPROVE',true);let status=(auto&&approvedCount>=3)?'APPROVED':'PENDING_ADMIN';
-let t={id:Date.now(),type,title,desc,loc,price,durDays:days,cost,owner:user.first+' '+user.surname,ownerPhone:user.phone,status,created:Date.now(),expires:status==='APPROVED'?Date.now()+days*86400000:null,extra};tasks.push(t);saveK('OKOVERSE_TASKS',tasks);
-addNotif(user.phone,status==='APPROVED'?'✅ Your '+type+' is LIVE! Auto-Approved.':'✅ Your '+type+' posted! '+cost+' Keys deducted. Waiting Admin.');
-let audit=loadK('OKOVERSE_AUDIT',[]);audit.push({when:new Date().toLocaleString(),who:t.owner,action:'Posted '+type+' — '+days+' Days — '+cost+' Keys — '+status});saveK('OKOVERSE_AUDIT',audit);
-toast(status==='APPROVED'?'✅ LIVE NOW! Auto-Approved.':'✅ Posted! '+cost+' Keys. Waiting Admin.');if(viral>0) toast('🔥 GO VIRAL ON! Stays TOP.');
-['hireModal','vacancyModal','errandModal','deliveryModal','propertyModal','productModal','rentModal','tutorModal','eventModal','foodModal','emergencyModal'].forEach(closeModal);showMyTasks();
+<div class="card">
+<h3>📋 My Tasks</h3>
+<div id="myTasks"></div>
+</div>
+
+<div class="card">
+<h3>🔔 Notifications</h3>
+<div id="notifList"></div>
+</div>
+<button onclick="goHome()">🏠 Go To Live Market</button>
+<button onclick="logout()">Log Out</button><script>
+function get(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
+let mePhone=localStorage.getItem('OKOVERSE_LOGGED');
+let users=get('OKOVERSE_USERS',[]);
+let me=users.find(u=>u.phone===mePhone);
+if(!me){alert('Please login first');location.href='index.html';}
+function saveMe(){let us=get('OKOVERSE_USERS',[]);let idx=us.findIndex(u=>u.phone===mePhone);if(idx>=0){us[idx]=me;set('OKOVERSE_USERS',us);}}
+function addWalletHistory(type,amount,note){
+let h=get('OKOVERSE_WALLET_HISTORY',[]);
+h.push({phone:mePhone,when:new Date().toLocaleString(),type:type,amount:amount,note:note,balance:me.keys||0});
+set('OKOVERSE_WALLET_HISTORY',h);
 }
-function showMyTasks(){let tasks=loadK('OKOVERSE_TASKS',[]).filter(t=>t.ownerPhone===user.phone);let box=document.getElementById('myTasksBox');if(!tasks.length){box.innerHTML='<p class="small">No tasks yet.</p>';return;}box.innerHTML='<h4>My Tasks — Countdown PRIVATE (only you)</h4>'+tasks.map(t=>{let cd=t.status==='APPROVED'&&t.expires?'<div class="countdown" data-exp="'+t.expires+'">'+fmtCountdown(t.expires)+'</div>':t.status==='PENDING_ADMIN'?'<div class="small">⏳ Waiting Admin — Countdown starts after approval</div>':'<div class="small">'+t.status+'</div>';return '<div style="background:#13294B;padding:10px;border-radius:10px;margin-bottom:8px"><b>'+t.type+' — '+t.title+(t.extra.viral?' 🔥 GO VIRAL':'')+'</b><br><span class="small">'+t.desc+' | '+t.loc+' | ₦'+t.price+'</span><br><span class="small">Duration: '+t.durDays+' Day(s) • Paid: '+t.cost+' Keys • '+t.status+'</span>'+cd+'</div>';}).join('');}
-function refreshWallet(){let h=loadK('OKOVERSE_WALLET_HIST',[]).filter(x=>x.phone===user.phone);let spent=h.filter(x=>x.change.startsWith('-')).reduce((a,b)=>a+parseInt(b.change.slice(1)),0);let earned=h.filter(x=>x.change.startsWith('+')).reduce((a,b)=>a+parseInt(b.change.slice(1)),0);document.getElementById('walletKeys').textContent=user.keys||0;document.getElementById('walletSpent').textContent=spent;document.getElementById('walletEarned').textContent=earned;document.getElementById('walletHistory').innerHTML=h.slice(-20).reverse().map(x=>'<div class="small">'+x.when+' — '+x.change+' Keys — '+x.reason+'</div>').join('')||'No history';document.getElementById('wBal').textContent=(user.keys||0)+' Keys';}
-function ksCalc(){let q=parseInt(document.getElementById('ksQty').value||10);document.getElementById('ksTotal').textContent='Total: ₦'+(q*50)+' for '+q+' Keys';}
-function ksPayChange(){let v=document.getElementById('ksPay').value;document.getElementById('ksAgentBox').classList.toggle('hidden',v!=='AGENT');document.getElementById('ksOnlineBox').classList.toggle('hidden',v==='AGENT');loadAgents();}
-function loadAgents(){let agents=loadK('OKOVERSE_AGENTS',[{name:'Demo Agent - Lagos',details:'Bank: GTB • Acct: 0123456789 • Name: OKO Agent'}]);let sel=document.getElementById('ksAgent');if(!sel) return;sel.innerHTML='<option value="">Select Agent</option>'+agents.map((a,i)=>'<option value="'+i+'">'+a.name+'</option>').join('');}
-function showAgentDetails(){let agents=loadK('OKOVERSE_AGENTS',[]);let i=document.getElementById('ksAgent').value;if(i==='') return;document.getElementById('agentDetails').innerHTML='<b>'+agents[i].name+'</b><br>'+agents[i].details;}
-function payKeys(){let q=parseInt(document.getElementById('ksQty').value||10);let pay=document.getElementById('ksPay').value;if(pay==='AGENT'&&!document.getElementById('ksAgent').value) return toast('Select an Agent first');if(pay==='AGENT'){toast('✅ Agent details shown. Pay agent, send receipt.');addNotif(user.phone,'Key Shop: Agent selected. Pay agent, Admin credits '+q+' Keys.');return;}let users=loadK('OKOVERSE_USERS',[]);let idx=users.findIndex(u=>u.phone===user.phone);users[idx].keys=(users[idx].keys||0)+q;saveK('OKOVERSE_USERS',users);user=users[idx];sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(user));document.getElementById('keyBal').textContent=user.keys;let h=loadK('OKOVERSE_WALLET_HIST',[]);h.push({phone:user.phone,when:new Date().toLocaleString(),change:'+'+q,reason:'Bought via '+pay});saveK('OKOVERSE_WALLET_HIST',h);toast('✅ +'+q+' Keys via '+pay);closeModal('keyShopModal');}
-function copyRefer(){let i=document.getElementById('referLink');i.select();document.execCommand('copy');toast('✅ Link copied! +5 Keys per approved friend.');}
-function refreshNotifs(){let n=loadK('OKOVERSE_NOTIFS',[]).filter(x=>x.toPhone===user.phone);document.getElementById('notifCount').textContent=n.filter(x=>!x.read).length;document.getElementById('notifList').innerHTML=n.slice(-20).reverse().map(x=>'<div class="small">'+x.when+' — '+x.text+'</div>').join('')||'No notifications';document.getElementById('notifBox').innerHTML=n.slice(-3).reverse().map(x=>'<div style="background:#13294B;padding:8px;border-radius:8px;margin:4px 0;font-size:12px">🔔 '+x.text+'</div>').join('');}
-function refreshRequests(){let acc=loadK('OKOVERSE_ACCEPTS',[]).filter(a=>a.ownerPhone===user.phone);document.getElementById('requestsList').innerHTML=acc.map(a=>'<div style="background:#0A1931;padding:8px;border-radius:8px;margin:6px 0"><b>'+a.accepterName+'</b> accepted your '+a.type+' — '+a.title+'<br><button class="btn-gold" onclick="openChat('+a.chatId+')">💬 Open Chat</button> <button class="btn-dark" onclick="toggleFav('+a.taskId+',\''+a.title.replace(/\'/g,'')+'\')">🔖 Save</button></div>').join('')||'No requests yet';}
-function toggleFav(taskId,title){let f=loadK('OKOVERSE_FAVS',[]);let idx=f.findIndex(x=>x.taskId===taskId&&x.phone===user.phone);if(idx>=0){f.splice(idx,1);toast('Removed from Favourites');}else{f.push({phone:user.phone,taskId,title});toast('✅ Saved to Favourites');}saveK('OKOVERSE_FAVS',f);refreshFavs();}
-function refreshFavs(){let f=loadK('OKOVERSE_FAVS',[]).filter(x=>x.phone===user.phone);document.getElementById('favList').innerHTML=f.map(x=>'<div>'+x.title+'</div>').join('')||'No favourites';}
-function refreshRatings(){let r=loadK('OKOVERSE_RATINGS',[]).filter(x=>x.toPhone===user.phone);document.getElementById('ratingList').innerHTML=r.map(x=>'<div>⭐ '+x.stars+' — '+x.comment+' — from '+x.fromName+'</div>').join('')||'No ratings yet';}
-let currentChat=null;
-function refreshChats(){let chats=loadK('OKOVERSE_CHATS',[]).filter(c=>c.members.includes(user.phone));document.getElementById('chatsList').innerHTML=chats.map(c=>'<div style="background:#0A1931;padding:8px;border-radius:8px;margin:6px 0"><b>'+c.title+'</b><br><span class="small">'+c.members.join(' ↔ ')+'</span><br><button class="btn-gold" onclick="openChat('+c.id+')">💬 Open Chat Room</button></div>').join('')||'No chats yet';}
-function openChat(chatId){let chats=loadK('OKOVERSE_CHATS',[]);let c=chats.find(x=>x.id===chatId);if(!c) return;currentChat=c;document.getElementById('chatTitle').textContent='💬 '+c.title;renderChat();closeModal('chatsModal');closeModal('requestsModal');openModal('chatRoomModal');}
-function renderChat(){if(!currentChat) return;let msgs=loadK('OKOVERSE_MSGS',[]).filter(m=>m.chatId===currentChat.id);document.getElementById('chatMsgs').innerHTML=msgs.map(m=>'<div class="chatMsg '+(m.fromPhone===user.phone?'me':'')+'"><b>'+m.fromName+':</b> '+m.text+'</div>').join('')||'<p class="small">Start chatting. Agree price, pay each other directly. No escrow.</p>';}
-function sendChat(){let txt=document.getElementById('chatInput').value.trim();if(!txt||!currentChat) return;let msgs=loadK('OKOVERSE_MSGS',[]);msgs.push({chatId:currentChat.id,fromPhone:user.phone,fromName:user.first,text:txt,when:new Date().toLocaleString()});saveK('OKOVERSE_MSGS',msgs);document.getElementById('chatInput').value='';renderChat();}
-function rateChat(){if(!currentChat) return;let otherPhone=currentChat.members.find(p=>p!==user.phone);let stars=prompt('Rate 1 to 5:');if(!stars) return;let comment=prompt('Short review:');let r=loadK('OKOVERSE_RATINGS',[]);r.push({toPhone:otherPhone,fromName:user.first,stars:parseInt(stars),comment:comment||'',when:new Date().toLocaleString()});saveK('OKOVERSE_RATINGS',r);toast('✅ Rating saved!');}
-ksCalc();updateCosts();showMyTasks();refreshNotifs();refreshWallet();setInterval(()=>{showMyTasks();refreshNotifs();},1000);
+function renderWallet(){
+document.getElementById('welcomeTxt').textContent='Welcome, '+me.first+' '+me.surname+' • '+me.state+' / '+me.lga+(me.idVerified==='VERIFIED'?' • ✅ VERIFIED':'');
+document.getElementById('myKeys').textContent=me.keys||0;
+let code=me.refCode||('OKO'+me.phone.slice(-4));
+me.refCode=code;saveMe();
+document.getElementById('myRefCode').textContent=code;
+let refs=users.filter(u=>u.referredBy===code);
+document.getElementById('refCount').textContent=refs.length;
+document.getElementById('refEarned').textContent=refs.length*5;
+let hist=get('OKOVERSE_WALLET_HISTORY',[]).filter(x=>x.phone===mePhone);
+document.getElementById('walletHistory').innerHTML=hist.slice(-30).reverse().map(x=>'<div class="small">'+x.when+' — <b>'+x.type+'</b> '+(x.amount>0?'+':'')+x.amount+' Keys — '+x.note+' • Balance: '+x.balance+'</div>').join('')||'No wallet history yet';
+}
+function showBuyKeys(){
+let agents=get('OKOVERSE_AGENTS',[]);
+document.getElementById('buyBox').style.display='block';
+document.getElementById('buyBox').innerHTML='<h3>Buy Keys From Approved Agent</h3><p class="small">1 Key = ₦100 • Pay Agent, Agent confirms, Admin adds Keys.</p>'+(agents.length?agents.map(a=>'<div class="card">'+a.name+'<br><span class="small">'+a.details+'</span></div>').join(''):'<p class="small">No agents yet. Contact Admin.</p>')+'<p class="small">After paying, send receipt to Admin on WhatsApp. Admin will add Keys.</p>';
+}
+function showSendKeys(){
+document.getElementById('sendBox').style.display='block';
+document.getElementById('sendBox').innerHTML='<h3>Send Keys To Another User</h3><input id="sendTo" placeholder="Receiver Phone e.g. 080..."><input id="sendAmt" type="number" placeholder="Amount of Keys"><button onclick="doSendKeys()">Send Keys</button>';
+}
+function doSendKeys(){
+let to=document.getElementById('sendTo').value.trim();let amt=parseInt(document.getElementById('sendAmt').value||0);
+if(!to||amt<=0) return alert('Enter phone + amount');
+if(amt>(me.keys||0)) return alert('Not enough Keys');
+let us=get('OKOVERSE_USERS',[]);let idx=us.findIndex(u=>u.phone===to);if(idx<0) return alert('User not found');
+me.keys-=amt;saveMe();
+us[idx].keys=(us[idx].keys||0)+amt;set('OKOVERSE_USERS',us);
+// Sender history
+addWalletHistory('SENT',-amt,'Sent to '+us[idx].first+' '+us[idx].surname+' ('+to+')');
+// Receiver history
+let h=get('OKOVERSE_WALLET_HISTORY',[]);h.push({phone:to,when:new Date().toLocaleString(),type:'RECEIVED',amount:amt,note:'Received from '+me.first+' '+me.surname+' ('+mePhone+')',balance:us[idx].keys});set('OKOVERSE_WALLET_HISTORY',h);
+alert('Sent '+amt+' Keys to '+us[idx].first);renderWallet();
+}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('myRefCode').textContent);alert('Referral Code Copied!');}
+function calcCost(){
+let type=document.getElementById('taskType').value;let dur=parseInt(document.getElementById('taskDur').value||1);let viral=document.getElementById('taskViral').checked;
+let prices=get('OKOVERSE_PRICES',{HIRE_ME:2,VACANCY:5,ERRAND:3,DELIVERY:4,PROPERTY:6,PRODUCT:4,RENT_ME:4,TUTOR:3,EVENT:4,FOOD:3,EMERGENCY:6});
+let base=prices[type]||3;let cost=base*dur+(viral?5:0);
+document.getElementById('costPreview').textContent='Cost: '+base+' Keys/Day × '+dur+' Day(s)'+(viral?' + 5 Viral = ':' = ')+cost+' Keys. You have: '+(me.keys||0)+' Keys';
+return cost;
+}
+document.getElementById('taskType').addEventListener('change',calcCost);
+document.getElementById('taskDur').addEventListener('change',calcCost);
+document.getElementById('taskViral').addEventListener('change',calcCost);
+function postTask(){
+let cost=calcCost();if((me.keys||0)<cost) return alert('Not enough Keys. Buy Keys from Agent first.');
+let title=document.getElementById('taskTitle').value.trim();if(!title) return alert('Enter Title');
+let tasks=get('OKOVERSE_TASKS',[]);
+let id=Date.now();
+tasks.push({id:id,type:document.getElementById('taskType').value,title:title,desc:document.getElementById('taskDesc').value,loc:document.getElementById('taskLoc').value,price:document.getElementById('taskPrice').value||0,durDays:parseInt(document.getElementById('taskDur').value||1),cost:cost,owner:me.first+' '+me.surname,ownerPhone:mePhone,status:'PENDING',createdAt:Date.now(),extra:{viral:document.getElementById('taskViral').checked}});
+set('OKOVERSE_TASKS',tasks);
+me.keys-=cost;saveMe();
+addWalletHistory('POST TASK',-cost,'Posted '+document.getElementById('taskType').value+' — '+title);
+alert('Task Sent For Approval! '+cost+' Keys deducted. Admin will approve.');
+renderWallet();renderMyTasks();calcCost();
+}function renderMyTasks(){
+let tasks=get('OKOVERSE_TASKS',[]).filter(t=>t.ownerPhone===mePhone);
+document.getElementById('myTasks').innerHTML=tasks.length?tasks.map(t=>{
+let left='';if(t.status==='APPROVED'&&t.expires){let ms=t.expires-Date.now();let d=Math.floor(ms/86400000);let h=Math.floor((ms%86400000)/3600000);let m=Math.floor((ms%3600000)/60000);left=ms<=0?' — ⛔ EXPIRED':' — ⏳ '+d+'d '+h+'h '+m+'m left (Only You See This)';}
+return '<div class="card"><b>'+t.type+' — '+t.title+'</b><br>'+(t.desc||'')+'<br>📍 '+t.loc+' • 💰 ₦'+t.price+' • '+t.durDays+' Day(s) • Paid: '+t.cost+' Keys<br>Status: <b>'+t.status+'</b>'+left+'</div>';
+}).join(''):'No tasks yet';
+}
+function renderNotifs(){
+let n=get('OKOVERSE_NOTIFS',[]).filter(x=>x.toPhone===mePhone);
+document.getElementById('notifList').innerHTML=n.slice(-20).reverse().map(x=>'<div class="small">'+x.when+' — '+x.text+'</div>').join('')||'No notifications yet';
+}
+function goHome(){location.href='oko-home.html';}
+function logout(){localStorage.removeItem('OKOVERSE_LOGGED');location.href='index.html';}
+renderWallet();renderMyTasks();renderNotifs();calcCost();
 </script></body></html>
