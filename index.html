@@ -1,106 +1,77 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE — Home</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE - Sign Up / Login</title>
 <style>
-:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--blue:#38BDF8;--border:#1E293B}
-body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);padding-bottom:90px}
-.top{position:sticky;top:0;background:var(--bg);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-.logo{font-weight:900;font-size:28px}.logo span{color:var(--green)}
-.mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
-.wrap{max-width:520px;margin:auto;padding:0 16px}
-.search{width:100%;padding:14px 14px 14px 44px;border-radius:999px;border:1px solid #2A3A5E;background:#1A2542;color:var(--text);font-size:15px;outline:none}
-.searchWrap{position:relative;margin:6px 0 14px}.searchWrap span{position:absolute;left:16px;top:13px;font-size:20px}
-.live{color:var(--blue);font-size:14px;font-weight:700}
-.card{background:var(--card2);border:1px solid #22304F;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
-.card .icon{font-size:32px}.card b{font-size:16px}.card small{color:var(--muted);font-size:13px}
-.badge{margin-left:auto;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:#38BDF8;color:#000;white-space:nowrap}
-.badge.ver{background:#38BDF8}.badge.pend{background:#475569;color:#fff}.badge.live{background:#7F1D1D;color:#FCA5A5}.badge.await{background:#fff;color:#000}
-.section{margin:22px 0 6px}.section h2{margin:0;font-size:22px}.section p{margin:4px 0;color:var(--muted);font-size:14px}
-.chioma{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:12px;align-items:center}
-.chioma img{width:56px;height:56px;border-radius:50%;object-fit:cover}
-.btn{padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;cursor:pointer;white-space:nowrap}
-.merit{display:flex;gap:10px;overflow-x:auto}.merit div{min-width:150px;background:var(--card);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
-.merit img{width:36px;height:36px;border-radius:50%}
-.tabbar{position:fixed;bottom:0;left:0;right:0;background:#111A2E;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0 18px;z-index:20;border-radius:24px 24px 0 0}
-.tabbar button{background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}.tabbar button.on{color:var(--blue)}
-.folder{font-size:26px;cursor:pointer}
-.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100}
-.drawerBox{background:#fff;width:85%;max-width:340px;height:100%;padding:16px;color:#0F172A;overflow:auto}
-.drawerBox .btn{width:100%;text-align:left;padding:13px;margin:6px 0;background:#fff;border:1px solid #E2E8F0;color:#0F172A}
-.ziro{background:var(--card);border-radius:16px;padding:12px;margin:10px 0}
-.small{font-size:12px;color:var(--muted);text-align:center}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 18px;border-radius:99px;z-index:200;display:none;font-size:14px;font-weight:700;max-width:90%;text-align:center}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:30px}
+.top{text-align:center;padding:22px 12px 8px}.logo{width:56px;height:56px;border-radius:50%;background:#D4AF37;color:#0A1931;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}.top h1{margin:0;letter-spacing:2px}.top p{margin:4px 0;color:#D4AF37}
+.wrap{max-width:520px;margin:0 auto;padding:12px}.tabs{display:flex;gap:8px}.tab{flex:1;padding:12px;border:0;border-radius:12px 12px 0 0;font-weight:800;cursor:pointer;background:#13294B;color:#fff}.tab.active{background:#D4AF37;color:#0A1931}
+form{background:#13294B;padding:16px;border-radius:0 0 16px 16px;border:1px solid #FFFFFF1A}
+.row{display:flex;gap:8px}.row>div{flex:1}
+label{display:block;font-size:12px;margin:10px 0 4px;opacity:.85}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;color:#000;background:#fff}
+.upload{border:1px dashed #D4AF37;padding:12px;border-radius:10px;text-align:center;font-size:12px}
+.btn-gold{width:100%;padding:14px;border:0;border-radius:12px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin-top:14px}
+.hidden{display:none!important}.center{text-align:center}.small{text-align:center;font-size:12px;opacity:.75}
+#msg{padding:10px;border-radius:10px;font-size:13px;margin-bottom:8px;text-align:center}.err{background:#ef4444}.ok{background:#22c55e;color:#000}.hint{font-size:11px;opacity:.7;margin:2px 0 0}
+a{color:#D4AF37}
 </style></head><body>
-<div class="toast" id="toast"></div>
-<!-- MENU — SINGLE LIST, NO DUPLICATES -->
-<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2 style="margin:0">📁 Menu</h2><p style="color:#64748B;font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 4px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="doSearch()">🔍 Search</button><button class="btn" onclick="closeFolder();go('oko-home.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B;border-color:#FECACA" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
-<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="folder" onclick="openFolder()">☰📁</div><div class="logo">OKO<span>VERSE</span></div></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Dark</button></div>
+<div class="top"><div class="logo">O</div><h1>OKOVERSE</h1><p>Work. Hustle. Get Paid.</p></div>
 <div class="wrap">
-<div class="searchWrap"><span>🔍</span><input class="search" id="homeSearch" placeholder="Search jobs, properties, errands, keys, SOS..." oninput="filterFeed()" onkeydown="if(event.key==='Enter') filterFeed()"></div>
-<div class="live">🟢 Live • Updating task posts</div>
-<div class="section" style="display:flex;justify-content:space-between;align-items:center"><h2>Task Posts</h2><span class="live" onclick="renderLive()" style="cursor:pointer">Live ↻</span></div>
-<div id="liveFeed"></div>
-<div class="section"><h2>CHIOMA</h2><p>Recommended for you</p></div>
-<div class="chioma"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200" onerror="this.style.display='none'"><div style="flex:1"><b>CHIOMA</b><br><small>Errand • Deliver documents to Ikeja Courthouse<br>₦3,500 • Available now • 15min away</small></div><button class="btn" onclick="showToast('Request sent to CHIOMA ✅')">Send Request</button></div>
-<div class="section"><h2>ZIRO — Picked For You</h2><p>Personalized suggestions</p></div>
-<div class="ziro"><span style="font-size:22px">⭐</span> <b>ZIRO recommends: Night Security Guard</b><br><small style="color:var(--muted)">Victoria Island • ₦180k/month • Matches your profile</small></div>
-<div class="section"><h2>Merit Wall</h2><p>Top contributors this week</p></div>
-<div class="merit" id="meritList"></div>
-<div class="small" style="margin-top:16px">OKOVERSE © 2026 • Trust First</div>
+<div class="tabs">
+<button class="tab active" id="tab-signup" type="button" onclick="showForm('signup')">Sign Up</button>
+<button class="tab" id="tab-login" type="button" onclick="showForm('login')">Login</button>
 </div>
-<div class="tabbar"><button class="on" onclick="go('oko-home.html')">🏠<br>Home</button><button onclick="go('oko-office.html')">👤<br>My Office</button></div><script>
-function init(){
-  const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND','OKOVERSE_PRODUCTS','OKOVERSE_SKILLS','OKOVERSE_CV'];
-  ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')});
-  let bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');
-  if(isNaN(bal)) { bal=11; localStorage.setItem('OKOVERSE_KEYBAL','11'); }
-  if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
-  if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');}
-  let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
-  if(s){ document.getElementById('drawerUser').innerText=s.name+' • '+s.phone; }
-  else { let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]'); if(users.length){ let u=users[users.length-1]; document.getElementById('drawerUser').innerText=(u.fullName||'Uchenna Kalu')+' • '+(u.contact||'0814594929'); } }
-  renderLive(); renderMerit(); log('SYSTEM','Home opened');
-  setInterval(renderLive, 5000);
-}
-function renderLive(){
-  let all=[];
-  let jobs=JSON.parse(localStorage.getItem('OKOVERSE_JOBS')||'[]'); jobs.forEach(j=>all.push({cat:'Jobs', icon:'💼', title:j.title||'Job', info:(j.state||'Lagos')+' • '+(j.price||'₦250k/month')+' • '+(j.created||'2m ago'), badge:'2 new', cls:'', extra:''}));
-  let props=JSON.parse(localStorage.getItem('OKOVERSE_PROPERTY')||'[]'); props.forEach(p=>all.push({cat:'Property', icon:'🏠', title:p.title||'Property', info:(p.state||'Surulere')+' • '+(p.price||'₦1.2m/year')+' • Available now', badge:'Verified', cls:'ver', extra:''}));
-  let errs=JSON.parse(localStorage.getItem('OKOVERSE_ERRAND')||'[]'); errs.forEach(e=>all.push({cat:'Errand', icon:'📦', title:e.title||'Errand', info:(e.state||'Ikeja')+' • '+(e.price||'₦2,000 fee')+' • 8m ago', badge:'Pending', cls:'pend', extra:''}));
-  let keys=JSON.parse(localStorage.getItem('OKOVERSE_KEYS')||'[]'); keys.forEach(k=>all.push({cat:'Keys', icon:'🔑', title:k.title||'Keys', info:(k.state||'Lekki')+' • Request access • 12m ago', badge:'Pending', cls:'pend', extra:'Awaiting pickup'}));
-  let sos=JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]'); sos.forEach(s=>all.push({cat:'SOS', icon:'🛡️', title:s.title||'SOS Alert', info:(s.state||'Yaba')+' • Responding now • 1m ago', badge:'● Live', cls:'live', extra:''}));
-  let el=document.getElementById('liveFeed');
-  if(!all.length){
-    el.innerHTML='<div class="card"><div class="icon">💼</div><div><b>Jobs</b><br><b>Frontend Developer</b><br><small>Lagos (Remote) • ₦250k/month • 5 applicants • 2m ago</small></div><span class="badge">2 new</span></div><div class="card"><div class="icon">🏠</div><div><b>Property</b><br><b>2-bedroom Flat</b><br><small>Surulere • ₦1.2m/year • Available now • 4m ago</small></div><span class="badge ver">Verified</span></div><div class="card"><div class="icon">📦</div><div><b>Errand</b><br><b>Pickup groceries from Shoprite • Ikeja</b><br><small>₦2,000 fee • 8m ago</small></div><span class="badge pend">Pending</span></div><div class="card"><div class="icon">🔑</div><div style="flex:1"><b>Keys</b><br><b>Spare office keys</b><br><small>Lekki • Request access • 12m ago</small></div><div style="text-align:right"><span class="badge pend">Pending</span><br><span class="badge await">Awaiting pickup</span></div></div><div class="card"><div class="icon">🛡️</div><div><b>SOS</b><br><b>Emergency: Roadside assistance needed</b><br><small>Yaba • Responding now • 1m ago</small></div><span class="badge live">● Live</span></div>';
-    return;
-  }
-  all=all.reverse().slice(0,10);
-  el.innerHTML=all.map(a=>'<div class="card"><div class="icon">'+a.icon+'</div><div style="flex:1"><b>'+a.cat+'</b><br><b>'+a.title+'</b><br><small>'+a.info+'</small></div><div style="text-align:right"><span class="badge '+a.cls+'">'+a.badge+'</span>'+(a.extra?'<br><span class="badge await">'+a.extra+'</span>':'')+'</div></div>').join('');
-}
-function filterFeed(){
-  let q=(document.getElementById('homeSearch').value||'').toLowerCase();
-  if(!q){ renderLive(); return; }
-  let cards=document.querySelectorAll('#liveFeed .card');
-  cards.forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none'; });
-}
-function doSearch(){ closeFolder(); document.getElementById('homeSearch').focus(); document.getElementById('homeSearch').scrollIntoView({behavior:'smooth'}); showToast('Type to search Task Posts 🔍'); }
-function renderMerit(){
-  let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
-  let el=document.getElementById('meritList');
-  if(!users.length){ el.innerHTML='<div><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100"><div><b>Tolu</b><br><small>120 pts • Jobs</small></div></div><div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Amina</b><br><small>98 pts • Errands</small></div></div><div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"><div><b>David</b><br><small>76 pts • SOS</small></div></div>'; return; }
-  el.innerHTML=users.slice(0,5).map(u=>'<div><div style="font-size:28px">'+(u.gender==='Female'?'👩🏾':'👨🏾')+'</div><div><b>'+u.fullName.split(' ')[0]+'</b><br><small>'+(u.state||'')+' • Verified</small></div></div>').join('');
-}
-function openFolder(){ document.getElementById('drawer').style.display='block'; log('NAV','Folder opened'); }
-function closeFolder(){ document.getElementById('drawer').style.display='none'; }
-function toggleContact(){ let b=document.getElementById('contactBox'); b.style.display=b.style.display==='none'?'block':'none'; }
-function contactEmail(){ document.getElementById('contactInfo').innerText='📧 Email: support@okoverse.com — Copied! Paste in your mail app.'; try{navigator.clipboard.writeText('support@okoverse.com');}catch(e){} showToast('Email copied: support@okoverse.com 📧'); log('CONTACT','Email copied'); }
-function contactGoogle(){ document.getElementById('contactInfo').innerText='💬 Google Chat: OKOVERSE Support — Search OKOVERSE in Google Chat.'; showToast('Google Chat: Search OKOVERSE 💬'); log('CONTACT','Google Chat'); }
-function contactTelegram(){ document.getElementById('contactInfo').innerText='✈️ Telegram: @OKOVERSE — Copied! Paste in Telegram.'; try{navigator.clipboard.writeText('@OKOVERSE');}catch(e){} showToast('Telegram copied: @OKOVERSE ✈️'); log('CONTACT','Telegram copied'); }
-function doLogout(){ if(confirm('Log out of OKOVERSE?')){ localStorage.removeItem('OKOVERSE_SESSION'); log('LOGOUT','User logged out'); location.href='preview-login.html'; } }
-function toggleMode(){ let l=document.body.classList.toggle('light'); localStorage.setItem('OKOVERSE_MODE',l?'light':'dark'); }
-function go(p){ log('NAV','Home → '+p); location.href=p; }
-function showToast(msg){ let t=document.getElementById('toast'); t.innerText=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
-function log(who,what){ try{ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }catch(e){} }
-init();
+<div id="msg" class="hidden"></div>
+<form id="form-signup">
+<div class="row"><div><label>First Name</label><input id="suFirst" required placeholder="First Name"></div>
+<div><label>Middle Name</label><input id="suMiddle" placeholder="Middle Name"></div></div>
+<label>Surname</label><input id="suSurname" required placeholder="Surname">
+<label>State of Origin</label><select id="state" required><option value="">Select State</option></select>
+<label>Local Government Area</label><select id="lga" required><option value="">Select LGA - select State first</option></select>
+<p class="hint">LGA list updates after State is selected.</p>
+<label>Email (optional)</label><input id="suEmail" type="email" placeholder="Email (optional)">
+<label>Phone Number</label><input id="suPhone" type="tel" required placeholder="Phone Number">
+<label>Gender</label><select id="suGender" required><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
+<label>Residential Address</label><input id="suAddress" required placeholder="Residential Address">
+<label>Upload Valid ID</label><div class="upload">Voter Card / NIN / Intl Passport / State of Origin / LGA ID<br><input id="suID" type="file"></div>
+<label>Selfie</label><div class="upload">Take / Upload Selfie<br><input id="suSelfie" type="file" accept="image/*"></div>
+<label>Create Password</label><input id="suPass" type="password" required placeholder="Create Password">
+<label>Confirm Password</label><input id="suPass2" type="password" required placeholder="Confirm Password">
+<button class="btn-gold" type="submit">Sign Up</button>
+</form>
+<form id="form-login" class="hidden">
+<label>Phone Number or Email</label><input id="liUser" required placeholder="Phone or Email">
+<label>Password</label><input id="liPass" type="password" required placeholder="Password">
+<button class="btn-gold" type="submit">Login</button>
+<p class="center"><a href="#" onclick="alert('Contact Admin One to reset password.');return false;">Forgotten Password?</a></p>
+</form>
+<p class="small">By signing up you agree to OKOVERSE Terms.</p>
+</div>
+<script>
+function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function showMsg(t,ok){let m=document.getElementById('msg');m.textContent=t;m.className=ok?'ok':'err';m.classList.remove('hidden');}
+function showForm(w){document.getElementById('form-signup').classList.toggle('hidden',w!=='signup');document.getElementById('form-login').classList.toggle('hidden',w!=='login');document.getElementById('tab-signup').classList.toggle('active',w==='signup');document.getElementById('tab-login').classList.toggle('active',w==='login');}
+const STATES={Lagos:["Ikeja","Lekki","Surulere","Yaba","Ikorodu","Epe","Badagry","Ajah","Agege","Oshodi"],Abuja:["Garki","Wuse","Maitama","Asokoro","Gwagwalada","Kuje","Bwari","Kubwa","Lugbe","Nyanya"],Rivers:["Port Harcourt","Obio-Akpor","Eleme","Ikwerre","Oyigbo"],Kano:["Kano Municipal","Nasarawa","Fagge","Dala","Gwale"],Kaduna:["Kaduna North","Kaduna South","Chikun","Zaria","Sabon Gari"],Oyo:["Ibadan North","Ibadan South-West","Ogbomoso North","Oyo East"],Enugu:["Enugu North","Enugu South","Enugu East","Nsukka"],Anambra:["Awka South","Onitsha North","Onitsha South","Nnewi North"],Imo:["Owerri Municipal","Owerri North","Orlu","Okigwe"],Delta:["Warri South","Asaba","Ughelli North","Sapele"],Borno:["Maiduguri","Jere","Biu","Konduga"],Bauchi:["Bauchi","Misau","Azare","Dass"],Benue:["Makurdi","Gboko","Otukpo","Katsina-Ala"],Abia:["Umuahia North","Aba North","Aba South","Ohafia"],Adamawa:["Yola North","Yola South","Mubi North","Numan"],AkwaIbom:["Uyo","Eket","Ikot Ekpene","Oron"],Bayelsa:["Yenagoa","Brass","Ogbia","Sagbama"],CrossRiver:["Calabar Municipal","Calabar South","Ogoja","Ikom"],Ebonyi:["Abakaliki","Afikpo North","Onicha"],Edo:["Benin City","Ekpoma","Auchi","Uromi"],Ekiti:["Ado-Ekiti","Ikere","Ilawe","Oye"],Gombe:["Gombe","Kumo","Kaltungo"],Jigawa:["Dutse","Hadejia","Gumel"],Katsina:["Katsina","Daura","Funtua"],Kebbi:["Birnin Kebbi","Argungu","Yauri"],Kogi:["Lokoja","Okene","Idah"],Kwara:["Ilorin West","Ilorin East","Offa"],Nasarawa:["Lafia","Keffi","Akwanga"],Niger:["Minna","Bida","Suleja"],Ogun:["Abeokuta South","Ijebu-Ode","Sagamu","Ota"],Ondo:["Akure South","Ondo West","Owo"],Osun:["Osogbo","Ile-Ife","Ilesa"],Plateau:["Jos North","Jos South","Barkin Ladi"],Sokoto:["Sokoto North","Sokoto South","Wamakko"],Taraba:["Jalingo","Wukari","Bali"],Yobe:["Damaturu","Potiskum","Gashua"],Zamfara:["Gusau","Kaura Namoda","Talata Mafara"]};
+let st=document.getElementById('state');Object.keys(STATES).forEach(s=>{let o=document.createElement('option');o.value=s;o.textContent=s;st.appendChild(o);});
+st.onchange=()=>{let l=document.getElementById('lga');l.innerHTML='<option value="">Select LGA</option>';(STATES[st.value]||[]).forEach(x=>{let o=document.createElement('option');o.value=x;o.textContent=x;l.appendChild(o);});};
+document.getElementById('form-signup').onsubmit=e=>{e.preventDefault();
+let p=document.getElementById('suPass').value, p2=document.getElementById('suPass2').value;
+if(p!==p2) return showMsg('Passwords do not match');
+let phone=document.getElementById('suPhone').value.trim();
+let users=loadK('OKOVERSE_USERS',[]);
+if(users.find(u=>u.phone===phone)) return showMsg('This phone is already registered. Please Login.');
+let user={id:Date.now(),first:document.getElementById('suFirst').value.trim(),middle:document.getElementById('suMiddle').value.trim(),surname:document.getElementById('suSurname').value.trim(),state:st.value,lga:document.getElementById('lga').value,email:document.getElementById('suEmail').value.trim(),phone,gender:document.getElementById('suGender').value,address:document.getElementById('suAddress').value.trim(),password:p,keys:0,status:'PENDING',created:new Date().toLocaleString()};
+users.push(user);saveK('OKOVERSE_USERS',users);
+let audit=loadK('OKOVERSE_AUDIT',[]);audit.push({when:new Date().toLocaleString(),who:user.first+' '+user.surname,action:'Signed Up - Awaiting Admin One Approval'});saveK('OKOVERSE_AUDIT',audit);
+showMsg('Sign Up Successful! Awaiting Admin One Approval. Then Login.',true);e.target.reset();showForm('login');};
+document.getElementById('form-login').onsubmit=e=>{e.preventDefault();
+let id=document.getElementById('liUser').value.trim().toLowerCase(), pw=document.getElementById('liPass').value;
+let users=loadK('OKOVERSE_USERS',[]);
+let u=users.find(x=>(x.phone.toLowerCase()===id||(x.email||'').toLowerCase()===id)&&x.password===pw);
+if(!u) return showMsg('Wrong Phone/Email or Password.');
+if(u.status!=='APPROVED') return showMsg('Account PENDING Admin One Approval. Please wait.');
+sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(u));
+showMsg('Login Successful! Welcome '+u.first,true);
+setTimeout(()=>{location.href='oko-home.html';},800);};
 </script></body></html>
