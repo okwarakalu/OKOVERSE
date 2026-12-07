@@ -1,110 +1,82 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE — Admin One</title>
+<title>OKOVERSE - Admin Control Room</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A0F1E;color:#fff;padding-bottom:40px}
-.top{background:#111A2E;padding:16px;text-align:center;position:sticky;top:0;border-bottom:1px solid #1E293B}
-.top b{font-size:22px}.top b span{color:#22C55E}.top small{color:#9CA3AF}
-.wrap{max-width:640px;margin:auto;padding:12px}
-.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
-.stat{background:#1A2542;border:1px solid #22304F;border-radius:14px;padding:12px;text-align:center}
-.stat b{font-size:22px;display:block}.stat small{color:#9CA3AF;font-size:12px}
-h2{font-size:18px;margin:18px 0 8px}
-.card{background:#1A2542;border:1px solid #22304F;border-radius:14px;padding:14px;margin:8px 0}
-.card b{font-size:15px}.card small{color:#9CA3AF;font-size:12px;display:block;margin:3px 0}
-.btn{padding:9px 14px;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 4px 0 0}
-.btn-green{background:#22C55E;color:#000}.btn-red{background:#EF4444;color:#fff}.btn-gray{background:#475569;color:#fff}.btn-gold{background:#FFC107;color:#000;width:100%;padding:14px;margin-top:10px}
-.badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:#FACC15;color:#000;margin-left:6px}
-.badge.ok{background:#22C55E}.badge.no{background:#EF4444;color:#fff}
-.empty{background:#111A2E;border:1px dashed #334155;border-radius:14px;padding:16px;text-align:center;color:#9CA3AF;font-size:13px}
-.nav{display:flex;gap:8px;margin-top:12px}.nav button{flex:1}
-label{display:block;font-size:12px;margin:10px 0 4px;opacity:.85}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;color:#000;background:#fff}
+body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding:14px}h2,h3{color:#D4AF37}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;color:#000;margin:4px 0}button{padding:10px 14px;border:0;border-radius:8px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin:4px 2px}.card{background:#13294B;padding:12px;border-radius:12px;margin:8px 0}.small{font-size:12px;opacity:.75}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #FFFFFF22;font-size:13px;text-align:left}
 </style></head><body>
-<div class="top"><b>OKO<span>VERSE</span> — ADMIN ONE</b><br><small>Approve Users • Approve Tasks • Audit • Contacts</small></div>
-<div class="wrap">
-<div class="stats">
-<div class="stat"><b id="cUsers">0</b><small>Total Users</small></div>
-<div class="stat"><b id="cPending">0</b><small>Pending Users</small></div>
-<div class="stat"><b id="cTasks">0</b><small>Pending Tasks</small></div>
-</div>
-<div class="nav"><button class="btn btn-gray" onclick="location.href='oko-home.html'">🏪 Home (New)</button><button class="btn btn-gray" onclick="location.href='oko-home.html'">🏪 Live Market</button><button class="btn btn-gray" onclick="location.href='oko-office.html'">👤 My Office</button></div>
+<h2>🛡️ OKOVERSE — ADMIN CONTROL ROOM</h2>
+<p class="small">You control Prices, Agents, Approvals, Users. Countdown starts at APPROVAL.</p>
 
-<h2>📞 Contact Settings — Edit Anytime</h2>
-<div class="card">
-<label>Support Email</label><input id="cEmail" placeholder="e.g. support@okoverse.com">
-<label>Telegram Username (without @)</label><input id="cTelegram" placeholder="e.g. okoverse">
-<label>Google Chat / Gmail</label><input id="cChat" placeholder="e.g. okoverse@gmail.com">
-<label>WhatsApp Number (optional)</label><input id="cWhats" placeholder="e.g. 2348012345678">
-<button class="btn btn-gold" onclick="saveContacts()">💾 SAVE CONTACTS</button>
-<small id="cSaved" style="color:#22C55E"></small>
-<small>Saved contacts appear instantly in My Office → Menu → Contact Us. No code edit needed.</small>
-</div>
+<h3>👥 Users — Approve / Block</h3>
+<div id="userList"></div>
 
-<h2>⏳ Pending Users — Awaiting Approval</h2>
-<div id="pendingUsers"></div>
+<h3>📋 Tasks — Approve to Live Market</h3>
+<div id="taskList"></div>
 
-<h2>✅ Approved Users</h2>
-<div id="approvedUsers"></div>
+<h3>💰 Set Key Price Per Task — Per Day</h3>
+<p class="small">Office calculates: Base × Duration Days + Go Viral. Example: Errand 3 × 2 Days = 6 Keys.</p>
+<div id="priceBox"></div>
+<button onclick="savePrices()">💾 Save Prices</button>
 
-<h2>📋 Pending Tasks — From My Office</h2>
-<div id="pendingTasks"></div>
+<h3>⚙️ System Settings</h3>
+Accept Task Cost (Keys — Accepter pays): <input id="acceptCost" type="number" value="2">
+Auto-Approve Trusted Users (3+ approved tasks): <select id="autoAp"><option value="true">ON</option><option value="false">OFF</option></select>
+<button onclick="saveSys()">💾 Save Settings</button>
 
-<h2>📜 Audit Log — Last 20</h2>
-<div id="auditLog"></div>
-</div>
-<script>
-function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
-function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
-function esc(s){return String(s||'').replace(/</g,'&lt;');}
-function loadContacts(){ return loadK('OKOVERSE_CONTACTS',{email:'',telegram:'',chat:'',whatsapp:''}); }
-function saveContacts(){
-  var c={email:document.getElementById('cEmail').value.trim(),telegram:document.getElementById('cTelegram').value.trim().replace(/^@/,''),
-  chat:document.getElementById('cChat').value.trim(),whatsapp:document.getElementById('cWhats').value.trim().replace(/[^0-9]/g,'')};
-  saveK('OKOVERSE_CONTACTS',c);
-  document.getElementById('cSaved').textContent='✅ Contacts Saved! Users will see them in My Office now.';
-  logAudit('ADMIN','Updated Contact Settings'); render();
+<h3>👥 Approved Key Agents — Admin Updates List</h3>
+<div id="agentList"></div>
+<input id="agName" placeholder="Agent Name e.g. Chidi - Lagos">
+<input id="agDetails" placeholder="Bank, Acct, WhatsApp e.g. GTB 0123456789 • WhatsApp 080...">
+<button onclick="addAgent()">+ Add Agent</button>
+
+<h3>📞 Contact Us — Shown in Office Drawer</h3>
+Email: <input id="cEmail" placeholder="support@okoverse.com">
+Telegram: <input id="cTelegram" placeholder="@okoverse">
+WhatsApp: <input id="cWhatsapp" placeholder="080...">
+<button onclick="saveContact()">💾 Save Contact</button>
+
+<h3>📜 Audit Trail</h3>
+<div id="auditList"></div><script>
+function get(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function renderUsers(){
+let users=get('OKOVERSE_USERS',[]);
+document.getElementById('userList').innerHTML=users.length?users.map((u,i)=>`<div class="card"><b>${u.first} ${u.surname}</b> — ${u.phone} • ${u.state} / ${u.lga} • Keys: ${u.keys||0} • Status: ${u.status||'PENDING'} • ID: ${u.idVerified||'NOT VERIFIED'}<br><button onclick="approveUser(${i})">✅ APPROVE</button> <button onclick="blockUser(${i})">🚫 BLOCK</button> <button onclick="addKeys(${i})">+ Add 10 Keys</button> <button onclick="delUser(${i})">🗑 Delete</button></div>`).join(''):'No users yet';
 }
-function render(){
-  var ct=loadContacts();
-  document.getElementById('cEmail').value=ct.email||''; document.getElementById('cTelegram').value=ct.telegram||'';
-  document.getElementById('cChat').value=ct.chat||''; document.getElementById('cWhats').value=ct.whatsapp||'';
-  let users=loadK('OKOVERSE_USERS',[]);
-  document.getElementById('cUsers').textContent=users.length;
-  let pend=users.filter(u=>u.status!=='APPROVED');
-  let appr=users.filter(u=>u.status==='APPROVED');
-  document.getElementById('cPending').textContent=pend.length;
-  let pu=document.getElementById('pendingUsers');
-  if(!pend.length) pu.innerHTML='<div class="empty">No pending users.</div>';
-  else pu.innerHTML=pend.map((u)=>{
-    let idx=users.indexOf(u); let nm=u.fullName||u.name||((u.first||'')+' '+(u.surname||''));
-    return '<div class="card"><b>'+esc(nm)+'</b><span class="badge">PENDING</span><small>📞 '+esc(u.phone||u.contact||'')+' • '+(u.email||'No email')+'</small><small>📍 '+(u.state||'')+' • '+(u.lga||'')+' • '+(u.gender||'')+' • '+(u.address||'')+'</small><small>🕒 '+(u.created||'')+'</small><button class="btn btn-green" onclick="approveUser('+idx+')">✅ APPROVE</button><button class="btn btn-red" onclick="rejectUser('+idx+')">❌ REJECT</button></div>';
-  }).join('');
-  let au=document.getElementById('approvedUsers');
-  if(!appr.length) au.innerHTML='<div class="empty">No approved users yet.</div>';
-  else au.innerHTML=appr.map((u)=>{
-    let idx=users.indexOf(u); let nm=u.fullName||u.name||((u.first||'')+' '+(u.surname||''));
-    return '<div class="card"><b>'+esc(nm)+'</b><span class="badge ok">APPROVED</span><small>📞 '+esc(u.phone||u.contact||'')+' • '+(u.state||'')+' • '+(u.lga||'')+'</small><button class="btn btn-gray" onclick="unapproveUser('+idx+')">↩ Back to Pending</button></div>';
-  }).join('');
-  let allTasks=[];
-  ['OKOVERSE_JOBS','OKOVERSE_ERRAND','OKOVERSE_PROPERTY','OKOVERSE_PRODUCTS','OKOVERSE_KEYS','OKOVERSE_SOS'].forEach(k=>{
-    let arr=loadK(k,[]); arr.forEach(t=>allTasks.push({key:k,t:t}));
-  });
-  let pTasks=allTasks.filter(x=>x.t.status==='PENDING_ADMIN'||x.t.status==='PENDING');
-  document.getElementById('cTasks').textContent=pTasks.length;
-  let pt=document.getElementById('pendingTasks');
-  if(!pTasks.length) pt.innerHTML='<div class="empty">No pending tasks.</div>';
-  else pt.innerHTML=pTasks.map((x)=>'<div class="card"><b>'+esc(x.t.title||'Task')+'</b><span class="badge">'+esc(x.t.type||x.key)+'</span><small>Status: '+esc(x.t.status)+' • Fee: '+(x.t.keysFee||'')+' Keys • ID: '+esc(x.t.id)+'</small><small>'+esc(x.t.created||'')+'</small><button class="btn btn-green" onclick="approveTask(\''+x.key+'\',\''+x.t.id+'\')">✅ APPROVE TO MARKET</button><button class="btn btn-red" onclick="rejectTask(\''+x.key+'\',\''+x.t.id+'\')">❌ REJECT</button></div>').join('');
-  let audit=loadK('OKOVERSE_AUDIT',[]);
-  let al=document.getElementById('auditLog');
-  if(!audit.length) al.innerHTML='<div class="empty">No audit yet.</div>';
-  else al.innerHTML=audit.slice(-20).reverse().map(a=>'<div class="card"><small>'+esc(a.time||a.when||'')+' • <b>'+esc(a.who||'')+'</b> — '+esc(a.what||a.action||'')+'</small></div>').join('');
+function approveUser(i){let u=get('OKOVERSE_USERS',[]);u[i].status='APPROVED';set('OKOVERSE_USERS',u);let n=get('OKOVERSE_NOTIFS',[]);n.push({id:Date.now(),toPhone:u[i].phone,text:'✅ Admin approved you! You can now login + post tasks.',when:new Date().toLocaleString()});set('OKOVERSE_NOTIFS',n);let a=get('OKOVERSE_AUDIT',[]);a.push({when:new Date().toLocaleString(),who:'MASTER ADMIN',action:'Approved User '+u[i].first+' '+u[i].surname});set('OKOVERSE_AUDIT',a);renderUsers();renderAudit();alert('Approved '+u[i].first);}
+function blockUser(i){let u=get('OKOVERSE_USERS',[]);u[i].status='BLOCKED';set('OKOVERSE_USERS',u);renderUsers();}
+function addKeys(i){let u=get('OKOVERSE_USERS',[]);u[i].keys=(u[i].keys||0)+10;set('OKOVERSE_USERS',u);renderUsers();}
+function delUser(i){if(!confirm('Delete user?')) return;let u=get('OKOVERSE_USERS',[]);u.splice(i,1);set('OKOVERSE_USERS',u);renderUsers();}
+function renderTasks(){
+let tasks=get('OKOVERSE_TASKS',[]);
+document.getElementById('taskList').innerHTML=tasks.length?tasks.map(t=>`<div class="card"><b>${t.type} — ${t.title} ${t.extra&&t.extra.viral?'🔥 GO VIRAL':''}</b> by ${t.owner} (${t.ownerPhone})<br>${t.desc||''}<br>📍 ${t.loc} • 💰 ₦${t.price} • Duration: ${t.durDays} Day(s) • Paid: ${t.cost} Keys<br>Status: <b>${t.status}</b> ${t.expires?'• Expires: '+new Date(t.expires).toLocaleString():''}<br><button onclick="approveTask(${t.id})">✅ APPROVE → MARKET</button> <button onclick="rejectTask(${t.id})">❌ REJECT</button></div>`).join(''):'No tasks yet';
 }
-function logAudit(who,what){let a=loadK('OKOVERSE_AUDIT',[]);a.push({who,what,time:new Date().toLocaleString()});saveK('OKOVERSE_AUDIT',a);}
-function approveUser(idx){let u=loadK('OKOVERSE_USERS',[]);u[idx].status='APPROVED';saveK('OKOVERSE_USERS',u);logAudit('ADMIN','Approved user: '+(u[idx].fullName||u[idx].first));alert('✅ Approved! User can now Login.');render();}
-function rejectUser(idx){if(!confirm('Reject / delete this user?'))return;let u=loadK('OKOVERSE_USERS',[]);let nm=u[idx].fullName||u[idx].first;u.splice(idx,1);saveK('OKOVERSE_USERS',u);logAudit('ADMIN','Rejected user: '+nm);render();}
-function unapproveUser(idx){let u=loadK('OKOVERSE_USERS',[]);u[idx].status='PENDING';saveK('OKOVERSE_USERS',u);render();}
-function approveTask(key,id){let arr=loadK(key,[]);let t=arr.find(x=>String(x.id)===String(id));if(!t)return; t.status='APPROVED';saveK(key,arr);logAudit('ADMIN','Approved task: '+t.title);alert('✅ Task approved! Now in Live Market.');render();}
-function rejectTask(key,id){if(!confirm('Reject / delete this task?'))return;let arr=loadK(key,[]);arr=arr.filter(x=>String(x.id)!==String(id));saveK(key,arr);logAudit('ADMIN','Rejected task: '+id);render();}
-render();
-</script></body></html>
+function approveTask(id){let ts=get('OKOVERSE_TASKS',[]);let t=ts.find(x=>x.id===id);if(!t) return;t.status='APPROVED';t.approvedAt=Date.now();t.expires=Date.now()+t.durDays*86400000;set('OKOVERSE_TASKS',ts);let n=get('OKOVERSE_NOTIFS',[]);n.push({id:Date.now(),toPhone:t.ownerPhone,text:'✅ Admin approved your '+t.type+' — LIVE for '+t.durDays+' Day(s)! Countdown started (only you see it).',when:new Date().toLocaleString()});set('OKOVERSE_NOTIFS',n);let a=get('OKOVERSE_AUDIT',[]);a.push({when:new Date().toLocaleString(),who:'MASTER ADMIN',action:'Approved Task '+t.type+' by '+t.owner});set('OKOVERSE_AUDIT',a);alert('Approved! LIVE for '+t.durDays+' Day(s). Countdown started.');renderTasks();renderAudit();}
+function rejectTask(id){let ts=get('OKOVERSE_TASKS',[]);let t=ts.find(x=>x.id===id);t.status='REJECTED';set('OKOVERSE_TASKS',ts);renderTasks();}
+function renderPrices(){let p=get('OKOVERSE_PRICES',{HIRE_ME:2,VACANCY:5,ERRAND:3,DELIVERY:4,PROPERTY:6,PRODUCT:4,RENT_ME:4,TUTOR:3,EVENT:4,FOOD:3,EMERGENCY:6});document.getElementById('priceBox').innerHTML=Object.keys(p).map(k=>k+' — Keys / Day: <input id="price_'+k+'" type="number" value="'+p[k]+'">').join('');}
+function savePrices(){let p={};['HIRE_ME','VACANCY','ERRAND','DELIVERY','PROPERTY','PRODUCT','RENT_ME','TUTOR','EVENT','FOOD','EMERGENCY'].forEach(k=>p[k]=parseInt(document.getElementById('price_'+k).value||0));set('OKOVERSE_PRICES',p);alert('Prices Saved!');}
+function saveSys(){localStorage.setItem('OKOVERSE_ACCEPT_COST',document.getElementById('acceptCost').value);localStorage.setItem('OKOVERSE_AUTO_APPROVE',document.getElementById('autoAp').value);alert('Settings Saved!');}
+function renderAgents(){let a=get('OKOVERSE_AGENTS',[]);document.getElementById('agentList').innerHTML=a.map((x,i)=>'<div class="card">'+x.name+' — '+x.details+' <button onclick="delAgent('+i+')">Delete</button></div>').join('')||'No agents yet';}
+function addAgent(){let a=get('OKOVERSE_AGENTS',[]);if(!document.getElementById('agName').value) return alert('Enter Agent Name');a.push({name:document.getElementById('agName').value,details:document.getElementById('agDetails').value});set('OKOVERSE_AGENTS',a);document.getElementById('agName').value='';document.getElementById('agDetails').value='';renderAgents();}
+function delAgent(i){let a=get('OKOVERSE_AGENTS',[]);a.splice(i,1);set('OKOVERSE_AGENTS',a);renderAgents();}
+function saveContact(){set('OKOVERSE_CONTACT',{email:document.getElementById('cEmail').value,telegram:document.getElementById('cTelegram').value,whatsapp:document.getElementById('cWhatsapp').value});alert('Contact Saved!');}
+function renderAudit(){let a=get('OKOVERSE_AUDIT',[]);document.getElementById('auditList').innerHTML=a.slice(-50).reverse().map(x=>'<div class="small">'+x.when+' — <b>'+x.who+'</b> — '+x.action+'</div>').join('')||'No audit yet';}
+
+// --- MASTER CONTROLS SECOND ADMIN ACCESS ---
+function renderAccess(){
+let acc=get('OKOVERSE_ADMIN2_ACCESS',{approveTasks:true,approveUsers:true,verifyID:true,login:true});
+let box=document.getElementById('accessBox'); if(!box) return;
+box.innerHTML='<label><input type="checkbox" id="accLogin" '+(acc.login?'checked':'')+'> Admin 2 Can Login</label><label><input type="checkbox" id="accTasks" '+(acc.approveTasks?'checked':'')+'> Admin 2 Can Approve Tasks</label><label><input type="checkbox" id="accUsers" '+(acc.approveUsers?'checked':'')+'> Admin 2 Can Approve Users / Registration</label><label><input type="checkbox" id="accID" '+(acc.verifyID?'checked':'')+'> Admin 2 Can Verify Identity</label><button onclick="saveAccess()">💾 Save Access Control</button>';
+}
+function saveAccess(){let acc={login:document.getElementById('accLogin').checked,approveTasks:document.getElementById('accTasks').checked,approveUsers:document.getElementById('accUsers').checked,verifyID:document.getElementById('accID').checked};set('OKOVERSE_ADMIN2_ACCESS',acc);let a=get('OKOVERSE_AUDIT',[]);a.push({when:new Date().toLocaleString(),who:'MASTER ADMIN',action:'Changed Admin 2 Access: '+JSON.stringify(acc)});set('OKOVERSE_AUDIT',a);alert('Admin 2 Access Saved!');renderAudit();}
+
+document.getElementById('acceptCost').value=localStorage.getItem('OKOVERSE_ACCEPT_COST')||'2';
+document.getElementById('autoAp').value=localStorage.getItem('OKOVERSE_AUTO_APPROVE')||'true';
+let c=get('OKOVERSE_CONTACT',{email:'',telegram:'',whatsapp:''});document.getElementById('cEmail').value=c.email||'';document.getElementById('cTelegram').value=c.telegram||'';document.getElementById('cWhatsapp').value=c.whatsapp||'';
+renderUsers();renderTasks();renderPrices();renderAgents();renderAudit();
+</script>
+
+<h3>🔐 MASTER: Control Second Admin (Admin 2)</h3>
+<div class="card" id="accessBox"></div>
+<p class="small">Admin 2 file = <b>admin2.html</b> — Only Approval / Registration / ID Verification. No Prices, No Agents, No Settings. Every Admin 2 action appears here in Audit Trail above as "ADMIN 2".</p>
+</body></html>
