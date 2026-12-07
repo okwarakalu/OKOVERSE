@@ -1,100 +1,140 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OKOVERSE - My Office - Task 1 Post Errand</title>
+<title>OKOVERSE - My Office</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#F2F7F3;color:#111}
-.top{background:#fff;padding:14px;border-bottom:1px solid #ddd;position:sticky;top:0}.top b{color:#0A7A3A;font-size:22px}
-.wrap{padding:14px;max-width:520px;margin:auto}.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
-input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#F6F9F7}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;font-weight:700;cursor:pointer}.green{background:#0A7A3A;color:#fff}.dark{background:#101E2A;color:#fff}.grey{background:#eee}
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#F2F7F3;padding-bottom:80px}
+.top{background:#fff;padding:12px;text-align:center;border-bottom:1px solid #ddd}.top b{color:#0A7A3A;font-size:22px}
+.wrap{max-width:520px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obtn{background:#101E2A;color:#fff;border:2px solid #C9A227;border-radius:12px;padding:14px 8px;font-weight:700;cursor:pointer;text-align:left;font-size:14px}
+.obtn:active{transform:scale(.98)} .obtn small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:4px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:10px}
+.btn{width:100%;padding:12px;border:0;border-radius:10px;font-weight:700;cursor:pointer}.green{background:#0A7A3A;color:#fff}.navy{background:#101E2A;color:#fff}.gold{background:#C9A227;color:#000}.grey{background:#eee}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:1px solid #ddd;max-width:520px;margin:auto}
+.bottom button{flex:1;padding:14px;border:0;font-weight:800;cursor:pointer}
 .pill{display:inline-block;background:#DFF7E6;color:#0A7A3A;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
-.feed{border:1px solid #eee;border-radius:12px;padding:12px;margin-top:10px}
-.chatbox{border:1px solid #ddd;border-radius:12px;padding:10px;background:#F9FBF9;max-height:180px;overflow:auto}
-.msg{background:#fff;border-radius:10px;padding:8px;margin:6px 0}
-.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#ddd;display:block}
+.item{border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px}
+.avatar{width:70px;height:70px;border-radius:50%;object-fit:cover;background:#ddd}
 </style></head><body>
-<div class="top"><b>OKOVERSE</b> <span class="pill">MY OFFICE • TASK 1</span></div>
+<div class="top"><b>OKOVERSE</b></div>
 <div class="wrap">
 
-<!-- MY OFFICE HEADER -->
+<!-- PROFILE HEADER -->
 <div class="card" style="text-align:center">
 <img id="pfp" class="avatar" style="margin:auto">
 <input type="file" accept="image/*" onchange="upPfp(event)">
-<b id="uName">Uchenna Kalu</b><br>
-<span class="pill">⭐ Trust Score: <span id="trust">850</span> • Gold • PENDING VERIFY</span><br>
-<small>OKO ID: OKO-NG-004872 • Phone: 08145949429</small><br>
-<small>Keys Balance: <b id="keys">120</b> Keys</small>
+<h3 style="margin:6px 0">Uchenna Kalu</h3>
+<span class="pill">⭐ Trust Score: <span id="trust">850</span> • Gold</span><br>
+<small>OKO ID: OKO-NG-004872 • 08145949429</small><br>
+<small>Keys Balance: <b id="keys">120</b> Keys • Key Bag: <b id="bag">0</b></small>
 </div>
 
-<!-- TASK 1: POST ERRAND -->
+<!-- MY OFFICE BUTTONS - PHOTO ARRANGEMENT -->
+<div class="card"><h3 style="margin:0 0 10px">MY OFFICE</h3><div class="grid">
+<button class="obtn" onclick="openForm('skill')">🛠️ My Skills<small>Hire Me - list your skill</small></button>
+<button class="obtn" onclick="openForm('rentuser')">🏷️ Rent Username<small>Rent Me - rent your name</small></button>
+<button class="obtn" onclick="openForm('errand')">📦 Post Errand<small>5 Keys - Admin approval</small></button>
+<button class="obtn" onclick="openForm('vacancy')">💼 Post Vacancy<small>10 Keys - Admin approval</small></button>
+<button class="obtn" onclick="openForm('product')">🛍️ Post Product<small>5 Keys - Admin approval</small></button>
+<button class="obtn" onclick="openForm('property')">🏠 Sell Property<small>20 Keys - Admin approval</small></button>
+<button class="obtn" onclick="openForm('keyshop')">🪙 Key Shop<small>Buy Keys</small></button>
+<button class="obtn" onclick="openForm('keybag')">🎒 My Key Bag<small>View saved Keys</small></button>
+<button class="obtn" onclick="openForm('share')">↗️ Share Keys<small>Send Keys to friend</small></button>
+<button class="obtn" onclick="openForm('watch')">👁️ Watch Me<small>Followers watch you</small></button>
+<button class="obtn" onclick="openForm('gift')">🎁 Gift Me<small>Receive gifts / Keys</small></button>
+<button class="obtn" onclick="openForm('clients')">👥 Clients<small>Your clients list</small></button>
+<button class="obtn" onclick="openForm('people')">👨‍👩‍👧 My People<small>Your people / team</small></button>
+<button class="obtn" onclick="openForm('clubs')">🏆 Clubs<small>Your clubs</small></button>
+</div></div>
+
+<!-- DYNAMIC FORM / CONTENT AREA -->
+<div class="card" id="workCard" style="display:none">
+<h3 id="workTitle">Create</h3>
+<div id="workBody"></div>
+</div>
+
+<!-- MY POSTS - BACKEND VIEW -->
 <div class="card">
-<h3>1. POST ERRAND</h3>
-<p style="font-size:13px">Post an errand. Cost: <b>5 Keys</b>. Goes to Admin for approval first.</p>
-<textarea id="eDesc" placeholder="Describe errand - e.g. Buy groceries from Shoprite Ikeja"></textarea>
-<input id="eLoc" placeholder="Location - e.g. Ikeja, Lagos">
-<input id="ePay" type="number" placeholder="Payment offer - e.g. 2000">
-<button class="btn green" onclick="postErrand()">POST ERRAND - 5 KEYS</button>
-<p id="eMsg" style="font-size:13px;color:#0A7A3A"></p>
-</div>
-
-<!-- HOME FEED PREVIEW -->
-<div class="card">
-<h3>Home Feed — Approved Errands</h3>
-<div id="feed">No approved errands yet.</div>
-<h3 style="margin-top:14px">Pending Admin Approval</h3>
-<div id="pending">No pending errands.</div>
-</div>
-
-<!-- CHAT ROOM -->
-<div class="card" id="chatCard" style="display:none">
-<h3>Chat Room — Errand</h3>
-<p id="chatWith" style="font-size:13px"></p>
-<div class="chatbox" id="chatBox"></div>
-<input id="chatIn" placeholder="Type message...">
-<button class="btn dark" onclick="sendChat()">SEND</button>
-<button class="btn grey" onclick="closeChat()">Close Chat</button>
-</div>
-
-<!-- NEXT TASKS - LOCKED -->
-<div class="card"><h3>Next Tasks</h3>
-<button class="btn grey">2. POST VACANCY — Coming Next</button><br><br>
-<button class="btn grey">3. HIRE ME — Coming Next</button><br><br>
-<button class="btn grey">4. SELL PROPERTY — Coming Next</button><br><br>
-<button class="btn grey">5. SELL PRODUCT — Coming Next</button><br><br>
-<button class="btn grey">6. RENT ME — Coming Next</button>
+<h3>My Posts — Backend</h3>
+<p style="font-size:12px">All posts go to Admin for approval, then auto-appear on HOME / Life Market.</p>
+<div id="myPosts">No posts yet.</div>
+<h4 style="margin-top:14px">Pending Approval</h4>
+<div id="pending">No pending.</div>
 </div>
 
 </div>
+
+<!-- BOTTOM NAV - ONLY 2 -->
+<div class="bottom">
+<button class="gold" onclick="goHome()">🏠 HOME</button>
+<button class="navy" onclick="goProfile()">👤 PROFILE</button>
+</div>
+
 <script>
-let keys=120, errands=JSON.parse(localStorage.getItem('oko_errands')||'[]'), chats={};
+// ===== BACKEND LAYER =====
+// Change this ONE line later to real backend (Firebase/Supabase/API)
+// For now: BACKEND = localStorage (works on GitHub Pages, no server needed)
+const API_URL = ""; // e.g. "https://your-api.com"
+const Backend = {
+  get(k){ try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]} },
+  set(k,v){ localStorage.setItem(k,JSON.stringify(v)); },
+  savePost(post){ let a=this.get('oko_posts'); a.unshift(post); this.set('oko_posts',a); return post; },
+  getPosts(){ return this.get('oko_posts'); }
+};
+let keys=parseInt(localStorage.getItem('oko_keys')||'120'), bag=parseInt(localStorage.getItem('oko_bag')||'0');
+let posts=Backend.getPosts();
+let curType='errand';
+const COST={errand:5,vacancy:10,product:5,property:20,skill:0,rentuser:0};
+const LABEL={errand:'Post Errand',vacancy:'Post Vacancy',product:'Post Product',property:'Sell Property',skill:'My Skills / Hire Me',rentuser:'Rent Username / Rent Me',keyshop:'Key Shop',keybag:'My Key Bag',share:'Share Keys',watch:'Watch Me',gift:'Gift Me',clients:'Clients',people:'My People',clubs:'Clubs'};
+
 function upPfp(e){let r=new FileReader();r.onload=()=>{document.getElementById('pfp').src=r.result;localStorage.setItem('oko_pfp',r.result)};r.readAsDataURL(e.target.files[0])}
 if(localStorage.getItem('oko_pfp')) document.getElementById('pfp').src=localStorage.getItem('oko_pfp');
+
+function openForm(type){
+ curType=type; let c=document.getElementById('workCard'), b=document.getElementById('workBody');
+ c.style.display='block'; document.getElementById('workTitle').innerText=LABEL[type]; c.scrollIntoView({behavior:'smooth'});
+ if(['keyshop','keybag','share','watch','gift','clients','people','clubs'].includes(type)){
+   if(type=='keyshop') b.innerHTML=`<p>Buy Keys: 100 Keys = ₦1000</p><button class="btn green" onclick="buyKeys(100)">BUY 100 KEYS</button><br><br><button class="btn navy" onclick="buyKeys(500)">BUY 500 KEYS</button>`;
+   if(type=='keybag') b.innerHTML=`<p>Key Bag: <b>${bag} Keys</b> saved<br>Wallet: <b>${keys} Keys</b></p><button class="btn navy" onclick="moveToBag()">MOVE 20 KEYS TO BAG</button>`;
+   if(type=='share') b.innerHTML=`<input id="fPhone" placeholder="Friend phone"><input id="fAmt" type="number" placeholder="Keys to send"><button class="btn green" onclick="shareKeys()">SEND KEYS</button>`;
+   if(type=='watch') b.innerHTML=`<p>👁️ 128 people watching you. Followers will see your posts first on HOME.</p><button class="btn navy" onclick="alert('Watch Me is ON')">TURN ON WATCH ME</button>`;
+   if(type=='gift') b.innerHTML=`<p>🎁 Your Gift Link: <b>okoverse.com/gift/UchennaKalu</b><br>People can gift you Keys.</p><button class="btn green" onclick="alert('Gift link copied')">COPY GIFT LINK</button>`;
+   if(type=='clients') b.innerHTML=`<input id="cName" placeholder="Client name"><button class="btn green" onclick="addSimple('clients')">ADD CLIENT</button><div id="listClients"></div>`;
+   if(type=='people') b.innerHTML=`<input id="cName" placeholder="Person name"><button class="btn green" onclick="addSimple('people')">ADD PERSON</button><div id="listClients"></div>`;
+   if(type=='clubs') b.innerHTML=`<input id="cName" placeholder="Club name"><button class="btn green" onclick="addSimple('clubs')">CREATE / JOIN CLUB</button><div id="listClients"></div>`;
+   return;
+ }
+ b.innerHTML=`
+  <textarea id="fTitle" placeholder="Title - e.g. ${LABEL[type]}"></textarea>
+  <textarea id="fDesc" placeholder="Description"></textarea>
+  <input id="fLoc" placeholder="Location">
+  <input id="fPrice" type="number" placeholder="Price / Payment (₦)">
+  <button class="btn green" onclick="submitPost()">SUBMIT - ${COST[type]||0} KEYS - TO ADMIN</button>
+  <p id="fMsg" style="font-size:13px;color:#0A7A3A"></p>`;
+}
+function submitPost(){
+ let t=document.getElementById('fTitle').value.trim(), d=document.getElementById('fDesc').value.trim(), l=document.getElementById('fLoc').value.trim(), p=document.getElementById('fPrice').value.trim();
+ if(!t||!d){document.getElementById('fMsg').innerText='Fill Title + Description';return}
+ let cost=COST[curType]||0; if(keys<cost){document.getElementById('fMsg').innerText='Not enough Keys';return}
+ keys-=cost; localStorage.setItem('oko_keys',keys);
+ let post={id:Date.now(),type:curType,title:t,desc:d,loc:l,price:p,poster:'Uchenna Kalu',posterId:'OKO-NG-004872',status:'pending',time:new Date().toLocaleString()};
+ Backend.savePost(post); posts=Backend.getPosts();
+ document.getElementById('fMsg').innerText='✅ Sent to Admin. -'+cost+' Keys. Remaining: '+keys;
+ render(); alert('Sent to Admin for approval. After approval it will show on HOME.');
+}
+function buyKeys(n){keys+=n;localStorage.setItem('oko_keys',keys);render();alert('Added '+n+' Keys. Balance: '+keys)}
+function moveToBag(){if(keys<20){alert('Not enough Keys');return} keys-=20;bag+=20;localStorage.setItem('oko_keys',keys);localStorage.setItem('oko_bag',bag);render();openForm('keybag')}
+function shareKeys(){let ph=document.getElementById('fPhone').value, amt=parseInt(document.getElementById('fAmt').value||'0'); if(!ph||!amt){alert('Fill phone + amount');return} if(keys<amt){alert('Not enough Keys');return} keys-=amt;localStorage.setItem('oko_keys',keys);render();alert('Sent '+amt+' Keys to '+ph)}
+function addSimple(t){let v=document.getElementById('cName').value.trim();if(!v)return;let a=Backend.get('oko_'+t);a.unshift(v);Backend.set('oko_'+t,a);document.getElementById('listClients').innerHTML=a.map(x=>`<div class="item">${x}</div>`).join('');document.getElementById('cName').value=''}
+function adminApprove(id){let p=posts.find(x=>x.id==id);if(p)p.status='approved';Backend.set('oko_posts',posts);render();alert('Admin Approved — Now LIVE on HOME / Life Market')}
 function render(){
- document.getElementById('keys').innerText=keys;
- let ap=errands.filter(x=>x.status==='approved'), pe=errands.filter(x=>x.status==='pending');
- document.getElementById('feed').innerHTML=ap.length?ap.map((x,i)=>`<div class="feed"><b>${x.desc}</b><br><small>${x.loc} • ₦${x.pay} • Posted by You</small><br><button class="btn green" style="margin-top:8px" onclick="acceptErrand(${errands.indexOf(x)})">ACCEPT ERRAND - 2 KEYS</button></div>`).join(''):'No approved errands yet.';
- document.getElementById('pending').innerHTML=pe.length?pe.map(x=>`<div class="feed">⏳ ${x.desc} — <b>Waiting Admin Approval</b><br><small>${x.loc} • ₦${x.pay}</small><br><button class="btn grey" onclick="adminApprove('${x.id}')">ADMIN DEMO: APPROVE</button></div>`).join(''):'No pending errands.';
- localStorage.setItem('oko_errands',JSON.stringify(errands));
+ document.getElementById('keys').innerText=keys; document.getElementById('bag').innerText=bag;
+ let ap=posts.filter(x=>x.status=='approved'), pe=posts.filter(x=>x.status=='pending');
+ document.getElementById('myPosts').innerHTML=ap.length?ap.map(x=>`<div class="item"><b>${LABEL[x.type]}:</b> ${x.title}<br><small>${x.desc} • ${x.loc} • ₦${x.price} • By ${x.poster}</small><br><span style="color:green">✅ LIVE ON HOME</span></div>`).join(''):'No approved posts yet.';
+ document.getElementById('pending').innerHTML=pe.length?pe.map(x=>`<div class="item">⏳ <b>${LABEL[x.type]}:</b> ${x.title}<br><small>${x.loc} • ₦${x.price}</small><br><button class="btn gold" onclick="adminApprove(${x.id})">ADMIN DEMO: APPROVE</button></div>`).join(''):'No pending.';
 }
-function postErrand(){
- let d=document.getElementById('eDesc').value.trim(), l=document.getElementById('eLoc').value.trim(), p=document.getElementById('ePay').value.trim();
- if(!d||!l||!p){document.getElementById('eMsg').innerText='Please fill all fields.';return}
- if(keys<5){document.getElementById('eMsg').innerText='Not enough Keys.';return}
- keys-=5; errands.unshift({id:Date.now(),desc:d,loc:l,pay:p,status:'pending'});
- document.getElementById('eMsg').innerText='✅ Errand sent to Admin for approval. -5 Keys. Remaining: '+keys+' Keys.';
- document.getElementById('eDesc').value='';document.getElementById('eLoc').value='';document.getElementById('ePay').value=''; render();
-}
-function adminApprove(id){let e=errands.find(x=>x.id==id);if(e)e.status='approved';render();alert('Admin Approved — Now live in Home Feed');}
-let curId=null;
-function acceptErrand(idx){
- if(keys<2){alert('Not enough Keys to accept.');return}
- keys-=2; let e=errands[idx]; curId=e.id; if(!chats[curId]) chats[curId]=[{who:'System',t:'Chat room opened. You accepted: '+e.desc}];
- document.getElementById('chatCard').style.display='block';
- document.getElementById('chatWith').innerText='Chatting about: '+e.desc+' • '+e.loc+' • ₦'+e.pay;
- renderChat(); render(); alert('Accepted! -2 Keys. Chat room opened with poster.');
-}
-function renderChat(){document.getElementById('chatBox').innerHTML=(chats[curId]||[]).map(m=>`<div class="msg"><b>${m.who}:</b> ${m.t}</div>`).join('')}
-function sendChat(){let v=document.getElementById('chatIn').value.trim();if(!v||!curId)return;chats[curId].push({who:'You',t:v});document.getElementById('chatIn').value='';renderChat()}
-function closeChat(){document.getElementById('chatCard').style.display='none'}
+function goHome(){window.location.href='https://okwarakalu.github.io/OKOVERSE/';}
+function goProfile(){window.scrollTo({top:0,behavior:'smooth'})}
 render();
 </script></body></html>
