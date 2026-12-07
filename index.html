@@ -1,129 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OKOVERSE - Admin Control Room</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OKOVERSE — Home</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:40px}
-header{background:#081226;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:18px}header p{margin:0;font-size:11px;color:#D4AF37}
-.wrap{padding:12px;max-width:560px;margin:0 auto}
-.card{background:#13294B;padding:14px;border-radius:16px;border:1px solid #FFFFFF1A;margin:10px 0}
-.small{font-size:12px;opacity:.75}
-input,select{width:100%;padding:12px;border-radius:10px;margin:6px 0;border:1px solid #ddd;color:#000}
-button{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;margin:6px 0}
-.btnGold{background:#D4AF37;color:#0A1931}.btnGreen{background:#22c55e;color:#000}.btnRed{background:#ef4444;color:#fff}.btnDark{background:#0f172a;color:#fff;border:1px solid #D4AF37}
-.row{display:flex;gap:8px}.row button{flex:1}
-.hidden{display:none!important}
-.item{background:#0A1931;border:1px solid #D4AF37AA;padding:12px;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.6}
-.tag{display:inline-block;background:#D4AF37;color:#0A1931;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:800}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0A1931;color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;z-index:999;border:1px solid #D4AF37;white-space:nowrap}
-</style>
-</head>
-<body>
-<header><div><h1>OKOVERSE</h1><p>Admin Control Room • Hidden • Not Linked On Homepage</p></div><div><button onclick="okLogout()" style="width:auto;padding:8px 14px;background:#ef4444;color:#fff;border:0;border-radius:20px;font-weight:800">Logout</button></div></header>
+:root{--bg:#0A0F1E;--card:#111A2E;--card2:#1A2542;--text:#fff;--muted:#9CA3AF;--green:#22C55E;--blue:#38BDF8;--border:#1E293B}
+body.light{--bg:#F8FAFC;--card:#fff;--card2:#F1F5F9;--text:#0F172A;--muted:#64748B;--border:#E2E8F0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:var(--bg);color:var(--text);padding-bottom:90px}
+.top{position:sticky;top:0;background:var(--bg);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.logo{font-weight:900;font-size:28px}.logo span{color:var(--green)}
+.mode{padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;cursor:pointer}
+.wrap{max-width:520px;margin:auto;padding:0 16px}
+.search{width:100%;padding:14px 14px 14px 44px;border-radius:999px;border:1px solid #2A3A5E;background:#1A2542;color:var(--text);font-size:15px;outline:none}
+.searchWrap{position:relative;margin:6px 0 14px}.searchWrap span{position:absolute;left:16px;top:13px;font-size:20px}
+.live{color:var(--blue);font-size:14px;font-weight:700}
+.card{background:var(--card2);border:1px solid #22304F;border-radius:16px;padding:14px;margin:10px 0;display:flex;gap:12px;align-items:flex-start}
+.card .icon{font-size:32px}.card b{font-size:16px}.card small{color:var(--muted);font-size:13px}
+.badge{margin-left:auto;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px;background:#38BDF8;color:#000;white-space:nowrap}
+.badge.ver{background:#38BDF8}.badge.pend{background:#475569;color:#fff}.badge.live{background:#7F1D1D;color:#FCA5A5}.badge.await{background:#fff;color:#000}
+.section{margin:22px 0 6px}.section h2{margin:0;font-size:22px}.section p{margin:4px 0;color:var(--muted);font-size:14px}
+.chioma{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:12px;align-items:center}
+.chioma img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.btn{padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;cursor:pointer;white-space:nowrap}
+.merit{display:flex;gap:10px;overflow-x:auto}.merit div{min-width:150px;background:var(--card);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
+.merit img{width:36px;height:36px;border-radius:50%}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:#111A2E;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:12px 0 18px;z-index:20;border-radius:24px 24px 0 0}
+.tabbar button{background:none;border:0;color:var(--muted);font-weight:700;cursor:pointer;font-size:14px}.tabbar button.on{color:var(--blue)}
+.folder{font-size:26px;cursor:pointer}
+.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100}
+.drawerBox{background:#fff;width:85%;max-width:340px;height:100%;padding:16px;color:#0F172A;overflow:auto}
+.drawerBox .btn{width:100%;text-align:left;padding:13px;margin:6px 0;background:#fff;border:1px solid #E2E8F0;color:#0F172A}
+.ziro{background:var(--card);border-radius:16px;padding:12px;margin:10px 0}
+.small{font-size:12px;color:var(--muted);text-align:center}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;padding:12px 18px;border-radius:99px;z-index:200;display:none;font-size:14px;font-weight:700;max-width:90%;text-align:center}
+</style></head><body>
+<div class="toast" id="toast"></div>
+<!-- MENU — SINGLE LIST, NO DUPLICATES -->
+<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') closeFolder()"><div class="drawerBox"><h2 style="margin:0">📁 Menu</h2><p style="color:#64748B;font-size:13px" id="drawerUser"></p><button class="btn" onclick="toggleContact()">📞 Contact Us ▼</button><div id="contactBox" style="display:none;padding:0 4px"><button class="btn" onclick="contactEmail()">📧 Email</button><button class="btn" onclick="contactGoogle()">💬 Google Chat</button><button class="btn" onclick="contactTelegram()">✈️ Telegram</button><p class="small" id="contactInfo" style="text-align:left"></p></div><button class="btn" onclick="doSearch()">🔍 Search</button><button class="btn" onclick="closeFolder();go('preview-final.html')">🏠 Home</button><button class="btn" style="background:#FEE2E2;color:#991B1B;border-color:#FECACA" onclick="doLogout()">🚪 Log Out</button><button class="btn" onclick="closeFolder()">✕ Close</button></div></div>
+<div class="top"><div style="display:flex;gap:12px;align-items:center"><div class="folder" onclick="openFolder()">☰📁</div><div class="logo">OKO<span>VERSE</span></div></div><button class="mode" onclick="toggleMode()" id="modeBtn">☀️ Dark</button></div>
 <div class="wrap">
-<div id="loginBox" class="card">
-<h2 style="margin:0">🔒 OKOVERSE Admin Login</h2>
-<p class="small">Username = Department Name. Enter ALL 3: Username + Password + PIN.</p>
-<label class="small">Username (Department Name)</label><input id="adminUser" placeholder="e.g. CEO Department">
-<label class="small">Password</label><input id="adminPass" type="password" placeholder="Password">
-<label class="small">PIN — Default 223456 For All Departments</label><input id="adminPin" type="password" placeholder="PIN - Default 223456">
-<button class="btnGold" onclick="doAdminLogin()">Enter Control Room</button>
-<div id="loginMsg" class="small"></div>
-<p class="small">Default: CEO Department / 1234 / 223456 • Others / 123456 / 223456</p>
+<div class="searchWrap"><span>🔍</span><input class="search" id="homeSearch" placeholder="Search jobs, properties, errands, keys, SOS..." oninput="filterFeed()" onkeydown="if(event.key==='Enter') filterFeed()"></div>
+<div class="live">🟢 Live • Updating task posts</div>
+<div class="section" style="display:flex;justify-content:space-between;align-items:center"><h2>Task Posts</h2><span class="live" onclick="renderLive()" style="cursor:pointer">Live ↻</span></div>
+<div id="liveFeed"></div>
+<div class="section"><h2>CHIOMA</h2><p>Recommended for you</p></div>
+<div class="chioma"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200" onerror="this.style.display='none'"><div style="flex:1"><b>CHIOMA</b><br><small>Errand • Deliver documents to Ikeja Courthouse<br>₦3,500 • Available now • 15min away</small></div><button class="btn" onclick="showToast('Request sent to CHIOMA ✅')">Send Request</button></div>
+<div class="section"><h2>ZIRO — Picked For You</h2><p>Personalized suggestions</p></div>
+<div class="ziro"><span style="font-size:22px">⭐</span> <b>ZIRO recommends: Night Security Guard</b><br><small style="color:var(--muted)">Victoria Island • ₦180k/month • Matches your profile</small></div>
+<div class="section"><h2>Merit Wall</h2><p>Top contributors this week</p></div>
+<div class="merit" id="meritList"></div>
+<div class="small" style="margin-top:16px">OKOVERSE © 2026 • Trust First</div>
 </div>
-<div id="dashBox" class="hidden">
-<div class="card"><h2 id="welcomeTitle" style="margin:0">Welcome</h2><p class="small" id="welcomeSub"></p>
-<div class="row"><button class="btnGold" onclick="showTab('users')">👥 Users</button><button class="btnGold" onclick="showTab('keys')">🔑 Key Orders</button></div>
-<div class="row"><button class="btnGold" onclick="showTab('tasks')">📋 Tasks</button><button class="btnGold" onclick="showTab('pricing')">💰 Pricing</button></div>
-<div class="row"><button class="btnGold" onclick="showTab('audit')">📜 Audit</button><button class="btnGold" onclick="showTab('settings')">⚙️ Settings</button></div>
-<p class="small">Mode Admin One: <b id="modeA1Label"></b> | Mode Admin Two: <b id="modeA2Label"></b> | Price Lock: <b id="priceLockLabel"></b></p></div>
-<div id="modeCard" class="card hidden" style="border:1px solid #ffcc00">
-<h3 style="margin:0">👑 CEO ONLY — Set Mode</h3><p class="small">CEO decision overrides all. GM cannot change Mode. FULLY MANUAL = Safest.</p>
-<label class="small">Admin One Mode</label><select id="modeA1Sel"><option>AUTOMATIC</option><option>SEMI-AUTOMATIC</option><option selected>FULLY MANUAL</option></select>
-<label class="small">Admin Two Mode</label><select id="modeA2Sel"><option>AUTOMATIC</option><option>SEMI-AUTOMATIC</option><option selected>FULLY MANUAL</option></select>
-<button class="btnGold" onclick="saveModes()">Save Modes — CEO ONLY</button><div id="modeMsg" class="small"></div></div>
-<div id="credCard" class="card hidden" style="background:#facc15;color:#000">
-<h3 style="margin:0">✏️ CEO + GM — Update Username + Password + PIN</h3><p class="small">CEO can change ALL. GM can change GM / Admin One / Admin Two ONLY — GM CANNOT change CEO credentials.</p>
-<label class="small">Select Department</label><select id="credDept"><option value="ceo">CEO Department</option><option value="gm">General Managers Department</option><option value="a1">Admin One</option><option value="a2">Admin Two</option></select>
-<label class="small">New Username</label><input id="credNewUser" placeholder="New Username">
-<label class="small">New Password</label><input id="credNewPass" placeholder="New Password">
-<label class="small">New PIN</label><input id="credNewPin" placeholder="New PIN e.g. 223456">
-<button style="background:#000;color:#fff" onclick="updateCred()">UPDATE USERNAME + PASSWORD + PIN — LIVE</button><div id="credMsg" class="small"></div></div>
-<div id="keySettingsCard" class="card hidden">
-<h3 style="margin:0">🔑 Key Shop Settings — CEO + GM</h3>
-<label class="small">Key Agent Name *</label><input id="ksAgent" value="Adea">
-<label class="small">Agent Account Name *</label><input id="ksAcctName" value="Adea Johnson">
-<label class="small">Agent Bank *</label><input id="ksBank" value="GTBank">
-<label class="small">Agent Account Number *</label><input id="ksAcctNum" value="0123456789">
-<label class="small">Agent Location</label><input id="ksLoc" value="Lagos">
-<button class="btnGold" onclick="saveKeyAgent()">Save Key Agent</button><div id="ksMsg" class="small"></div></div>
-<div id="pricingCard" class="card hidden" style="border:1px solid #22c55e">
-<h3 style="margin:0">💰 Task Price Control — CEO Supreme + APPROVAL Rule</h3><p class="small" id="pricingRoleInfo"></p>
-<p class="small">Live Price = What users pay NOW. GM edits create PENDING proposal. CEO must Approve for it to go live. If Locked, GM cannot edit.</p>
-<div id="pricingPendingBox" class="small" style="background:#0A1931;padding:10px;border-radius:10px"></div>
-<label class="small">Post Vacancy / Job (Keys)</label><input id="prVacancy" type="number" value="5">
-<label class="small">Apply For Job (Keys)</label><input id="prApply" type="number" value="1">
-<label class="small">Send Errand (Keys)</label><input id="prSendErrand" type="number" value="3">
-<label class="small">Accept Errand (Keys)</label><input id="prAcceptErrand" type="number" value="1">
-<label class="small">Create Viral Post (Keys)</label><input id="prViral" type="number" value="4">
-<label class="small">Post Property (Keys)</label><input id="prProperty" type="number" value="6">
-<label class="small">Boost Post 24h (Keys)</label><input id="prBoost" type="number" value="2">
-<label class="small">Send Private Task (Keys)</label><input id="prPrivate" type="number" value="2">
-<label class="small">Verify / Badge Post (Keys)</label><input id="prBadge" type="number" value="3">
-<label class="small">Open Dispute (Keys)</label><input id="prDispute" type="number" value="1">
-<label class="small">Platform Fee % on Escrow (CEO Only)</label><input id="prFee" type="number" value="10">
-<div id="pricingButtons"></div><div id="pricingMsg" class="small"></div></div>
-<div id="tab-users" class="card"><h3 style="margin:0">👥 Users — Admin One Queue</h3><p class="small" id="userCount"></p><div id="userList"></div></div>
-<div id="tab-keys" class="card hidden"><h3 style="margin:0">🔑 Key Orders — Admin Two Queue</h3><p class="small" id="keyCount"></p><div id="keyList"></div></div>
-<div id="tab-tasks" class="card hidden"><h3 style="margin:0">📋 Tasks — Admin One Queue (FULLY MANUAL)</h3><p class="small">Admin One approves tasks. CEO / GM can override. Keys already deducted FIRST — If Admin rejects, Keys are refunded.</p><p class="small" id="taskCount"></p><div id="taskList"></div></div>
-<div id="tab-pricing" class="card hidden"><h3 style="margin:0">💰 Pricing — Live Prices Users Pay</h3><div id="pricingLiveBox" class="small"></div></div>
-<div id="tab-audit" class="card hidden"><h3 style="margin:0">📜 Audit — Who Did What, When</h3><div id="auditList" class="small"></div></div>
-<div id="tab-settings" class="card hidden"><h3 style="margin:0">⚙️ Settings / Info</h3><div id="settingsBox" class="small"></div><button class="btnRed" onclick="clearAllData()">⚠️ CEO ONLY — Clear All Test Users + Orders + Audit</button></div>
-</div></div>
-<div id="toast" class="toast hidden"></div>
-<script>
-function loadK(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
-function saveK(k,v){localStorage.setItem(k,JSON.stringify(v));}
-let creds=loadK('OKOVERSE_CREDENTIALS',{ceo:{username:"CEO Department",password:"1234",pin:"223456",label:"CEO Department"},gm:{username:"General Managers Department",password:"123456",pin:"223456",label:"General Managers Department"},a1:{username:"Admin One",password:"123456",pin:"223456",label:"Admin One"},a2:{username:"Admin Two",password:"123456",pin:"223456",label:"Admin Two"}});
-let modes=loadK('OKOVERSE_MODES',{a1:"FULLY MANUAL",a2:"FULLY MANUAL"});
-let audit=loadK('OKOVERSE_AUDIT',[]);
-let DEFAULT_PRICES={vacancy:5,apply:1,sendErrand:3,acceptErrand:1,viral:4,property:6,boost:2,private:2,badge:3,dispute:1,fee:10};
-let prices=loadK('OKOVERSE_TASK_PRICES',DEFAULT_PRICES);
-let pendingPrices=loadK('OKOVERSE_TASK_PRICES_PENDING',null);
-let priceLocked=loadK('OKOVERSE_PRICE_LOCKED',false);
-function addAudit(who,action){audit.push({when:new Date().toLocaleString(),who,action});saveK('OKOVERSE_AUDIT',audit);}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000);}
-function me(){return sessionStorage.getItem('OKOVERSE_ADMIN');}
-function doAdminLogin(){let u=document.getElementById('adminUser').value.trim(),p=document.getElementById('adminPass').value.trim(),pin=document.getElementById('adminPin').value.trim();let found=null;for(let k in creds){if(creds[k].username.toLowerCase()===u.toLowerCase()&&creds[k].password===p&&creds[k].pin===pin){found=k;break;}}if(!found){document.getElementById('loginMsg').innerHTML='<b style="color:red">Wrong Username / Password / PIN. PIN default is 223456.</b>';return;}sessionStorage.setItem('OKOVERSE_ADMIN',found);addAudit(creds[found].label,'Logged in');openDash();}
-function okLogout(){sessionStorage.removeItem('OKOVERSE_ADMIN');location.reload();}
-function openDash(){let m=me();if(!m)return;document.getElementById('loginBox').classList.add('hidden');document.getElementById('dashBox').classList.remove('hidden');document.getElementById('welcomeTitle').textContent='Welcome — '+creds[m].label;document.getElementById('welcomeSub').textContent=(m==='ceo'?'👑 SUPREME: You control everything.':m==='gm'?'👀 GM: Propose prices, fix users/keys. Cannot change Modes / Lock / CEO credentials.':m==='a1'?'You control Users + Tasks.':'You control Key Shop.');document.getElementById('modeCard').classList.toggle('hidden',m!=='ceo');let canCred=(m==='ceo'||m==='gm');document.getElementById('credCard').classList.toggle('hidden',!canCred);document.getElementById('keySettingsCard').classList.toggle('hidden',!canCred);document.getElementById('pricingCard').classList.toggle('hidden',!(m==='ceo'||m==='gm'));document.getElementById('modeA1Sel').value=modes.a1;document.getElementById('modeA2Sel').value=modes.a2;document.getElementById('modeA1Label').textContent=modes.a1;document.getElementById('modeA2Label').textContent=modes.a2;document.getElementById('priceLockLabel').textContent=priceLocked?'🔒 LOCKED':'🔓 UNLOCKED';let ag=loadK('okoverse_key_agents_v1',[])[0]||{agent:'Adea',accountName:'Adea Johnson',bank:'GTBank',accountNumber:'0123456789',location:'Lagos'};document.getElementById('ksAgent').value=ag.agent||'Adea';document.getElementById('ksAcctName').value=ag.accountName||'Adea Johnson';document.getElementById('ksBank').value=ag.bank||'GTBank';document.getElementById('ksAcctNum').value=ag.accountNumber||'0123456789';document.getElementById('ksLoc').value=ag.location||'Lagos';renderPricing();renderAll();}
-if(me())openDash();
-function showTab(t){['users','keys','tasks','pricing','audit','settings'].forEach(x=>document.getElementById('tab-'+x).classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');renderAll();}
-// PRICING ENGINE
-function getPricingInputs(){return{vacancy:parseInt(document.getElementById('prVacancy').value)||5,apply:parseInt(document.getElementById('prApply').value)||1,sendErrand:parseInt(document.getElementById('prSendErrand').value)||3,acceptErrand:parseInt(document.getElementById('prAcceptErrand').value)||1,viral:parseInt(document.getElementById('prViral').value)||4,property:parseInt(document.getElementById('prProperty').value)||6,boost:parseInt(document.getElementById('prBoost').value)||2,private:parseInt(document.getElementById('prPrivate').value)||2,badge:parseInt(document.getElementById('prBadge').value)||3,dispute:parseInt(document.getElementById('prDispute').value)||1,fee:parseInt(document.getElementById('prFee').value)||10};}
-function fillPricingInputs(p){document.getElementById('prVacancy').value=p.vacancy;document.getElementById('prApply').value=p.apply;document.getElementById('prSendErrand').value=p.sendErrand;document.getElementById('prAcceptErrand').value=p.acceptErrand;document.getElementById('prViral').value=p.viral;document.getElementById('prProperty').value=p.property;document.getElementById('prBoost').value=p.boost;document.getElementById('prPrivate').value=p.private;document.getElementById('prBadge').value=p.badge;document.getElementById('prDispute').value=p.dispute;document.getElementById('prFee').value=p.fee;}
-function renderPricing(){let m=me();fillPricingInputs(prices);let labels={vacancy:'Post Vacancy',apply:'Apply Job',sendErrand:'Send Errand',acceptErrand:'Accept Errand',viral:'Viral Post',property:'Post Property',boost:'Boost Post',private:'Private Task',badge:'Verify Badge',dispute:'Open Dispute',fee:'Platform Fee %'};document.getElementById('pricingLiveBox').innerHTML='LIVE Prices:<br>'+Object.keys(labels).map(k=>labels[k]+': <b>'+prices[k]+(k==='fee'?'%':' Keys')+'</b>').join('<br>')+'<br><br>Price Lock: <b>'+(priceLocked?'🔒 LOCKED':'🔓 UNLOCKED')+'</b>';document.getElementById('pricingPendingBox').innerHTML=pendingPrices?('<b style="color:#ffcc00">⏳ PENDING CEO APPROVAL:</b><br>'+Object.keys(labels).map(k=>labels[k]+': Live <b>'+prices[k]+'</b> → Proposed <b>'+pendingPrices[k]+'</b>').join('<br>')):'No pending proposal. Live prices are active.';document.getElementById('pricingRoleInfo').innerHTML=(m==='ceo'?'👑 CEO: Save goes LIVE instantly.':m==='gm'?'👀 GM: Save creates PENDING proposal.':'');let btns='';if(m==='ceo'){btns+='<button class="btnGreen" onclick="ceoSavePricesLive()">CEO — Save Prices LIVE 👑</button>';if(pendingPrices)btns+='<div class="row"><button class="btnGreen" onclick="approvePendingPrices()">✅ Approve GM Prices</button><button class="btnRed" onclick="rejectPendingPrices()">❌ Reject GM Prices</button></div>';btns+='<div class="row"><button class="btnDark" onclick="togglePriceLock(true)">🔒 Lock Prices</button><button class="btnDark" onclick="togglePriceLock(false)">🔓 Unlock Prices</button></div>';}else if(m==='gm'){btns+='<button class="btnGold" onclick="gmProposePrices()" '+(priceLocked?'disabled':'')+'>'+(priceLocked?'🔒 LOCKED by CEO':'GM — Propose Prices To CEO')+'</button>';}document.getElementById('pricingButtons').innerHTML=btns;}
-function ceoSavePricesLive(){if(me()!=='ceo')return toast('CEO ONLY');let np=getPricingInputs();prices=np;saveK('OKOVERSE_TASK_PRICES',prices);pendingPrices=null;saveK('OKOVERSE_TASK_PRICES_PENDING',null);addAudit('CEO Department','Set Task Prices LIVE');document.getElementById('pricingMsg').innerHTML='<b>✅ CEO Prices LIVE</b>';toast('CEO Prices LIVE ✅');renderPricing();renderAll();}
-function gmProposePrices(){if(me()!=='gm')return toast('GM ONLY');if(priceLocked)return toast('🔒 LOCKED by CEO');let np=getPricingInputs();pendingPrices=np;saveK('OKOVERSE_TASK_PRICES_PENDING',np);addAudit('General Managers Department','Proposed Task Prices for CEO Approval');document.getElementById('pricingMsg').innerHTML='<b>⏳ GM Proposal Sent To CEO.</b>';toast('Proposal Sent ⏳');renderPricing();}
-function approvePendingPrices(){if(me()!=='ceo')return toast('CEO ONLY');if(!pendingPrices)return toast('No pending');prices=pendingPrices;saveK('OKOVERSE_TASK_PRICES',prices);addAudit('CEO Department','APPROVED GM Task Prices');pendingPrices=null;saveK('OKOVERSE_TASK_PRICES_PENDING',null);document.getElementById('pricingMsg').innerHTML='<b>✅ CEO APPROVED — Now LIVE.</b>';toast('Approved ✅ LIVE');renderPricing();renderAll();}
-function rejectPendingPrices(){if(me()!=='ceo')return toast('CEO ONLY');if(!pendingPrices)return toast('No pending');addAudit('CEO Department','REJECTED GM Task Prices');pendingPrices=null;saveK('OKOVERSE_TASK_PRICES_PENDING',null);document.getElementById('pricingMsg').innerHTML='<b>❌ CEO REJECTED GM Prices.</b>';toast('Rejected ❌');renderPricing();}
-function togglePriceLock(v){if(me()!=='ceo')return toast('CEO ONLY');priceLocked=v;saveK('OKOVERSE_PRICE_LOCKED',v);addAudit('CEO Department',v?'Locked Task Prices':'Unlocked Task Prices');renderPricing();renderAll();toast(v?'Locked 🔒':'Unlocked 🔓');}
-// MODES + CREDENTIALS + KEY AGENT
-function saveModes(){if(me()!=='ceo')return toast('CEO ONLY');modes={a1:document.getElementById('modeA1Sel').value,a2:document.getElementById('modeA2Sel').value};saveK('OKOVERSE_MODES',modes);addAudit('CEO Department','Set Modes A1='+modes.a1+' A2='+modes.a2);document.getElementById('modeMsg').innerHTML='<b>✅ Modes Saved</b>';toast('Modes Saved ✅');openDash();}
-function updateCred(){let m=me();if(!(m==='ceo'||m==='gm'))return toast('CEO/GM ONLY');let d=document.getElementById('credDept').value;if(m==='gm'&&d==='ceo')return toast('GM CANNOT change CEO');let nu=document.getElementById('credNewUser').value.trim(),np=document.getElementById('credNewPass').value.trim(),npi=document.getElementById('credNewPin').value.trim();if(!nu||!np||!npi)return toast('Fill Username + Password + PIN');creds[d]={username:nu,password:np,pin:npi,label:creds[d].label};saveK('OKOVERSE_CREDENTIALS',creds);addAudit(creds[m].label,'Updated credentials for '+creds[d].label);document.getElementById('credMsg').innerHTML='<b>✅ Updated LIVE for '+creds[d].label+'</b>';toast('Credentials Updated ✅');}
-function saveKeyAgent(){let m=me();if(!(m==='ceo'||m==='gm'))return toast('CEO/GM ONLY');let ag={agent:document.getElementById('ksAgent').value,accountName:document.getElementById('ksAcctName').value,bank:document.getElementById('ksBank').value,accountNumber:document.getElementById('ksAcctNum').value,location:document.getElementById('ksLoc').value};saveK('okoverse_key_agents_v1',[ag]);addAudit(creds[m].label,'Updated Key Agent: '+ag.agent);document.getElementById('ksMsg').innerHTML='<b>✅ Key Agent Saved</b>';toast('Key Agent Saved ✅');}
-// RENDER ALL LISTS
-function renderAll(){let users=loadK('OKOVERSE_USERS',[]);let keys=loadK('OKOVERSE_KEY_ORDERS',[]);let tasks=loadK('OKOVERSE_TASKS',[]);document.getElementById('userCount').textContent='Total: '+users.length+' | Pending: '+users.filter(u=>u.status==='PENDING').length+' | Approved: '+users.filter(u=>u.status==='APPROVED').length;document.getElementById('userList').innerHTML=users.length?users.map(u=>'<div class="item"><b>'+u.first+' '+u.surname+'</b> <span class="tag">'+u.status+'</span><br>📞 '+u.phone+' | '+u.state+' / '+u.lga+'<br>Keys: <b>'+(u.keys||0)+'</b> | '+u.created+'<br><div class="row"><button class="btnGreen" onclick="approveUser('+u.id+')">✅ Approve</button><button class="btnRed" onclick="rejectUser('+u.id+')">❌ Reject</button></div></div>').join(''):'<p class="small">No users yet. Users appear here after Sign Up.</p>';document.getElementById('keyCount').textContent='Total Key Orders: '+keys.length;document.getElementById('keyList').innerHTML=keys.length?keys.map((o,i)=>'<div class="item"><b>'+(o.user||'User')+'</b> — '+o.keys+' Keys — ₦'+(o.amount||'')+' <span class="tag">'+(o.status||'PENDING')+'</span><br>'+(o.when||'')+'<br><div class="row"><button class="btnGreen" onclick="approveKey('+i+')">✅ Approve + Add Keys</button><button class="btnRed" onclick="rejectKey('+i+')">❌ Reject</button></div></div>').join(''):'<p class="small">No Key Orders yet.</p>';document.getElementById('taskCount').textContent='Total Tasks: '+tasks.length;document.getElementById('taskList').innerHTML=tasks.length?tasks.map((t,i)=>'<div class="item"><b>'+(t.type||'Task')+'</b> <span class="tag">'+(t.status||'PENDING')+'</span><br>'+(t.title||'')+' — '+(t.keys||'')+' Keys<br>By: '+(t.by||'')+'<br><div class="row"><button class="btnGreen" onclick="approveTask('+i+')">✅ Approve</button><button class="btnRed" onclick="rejectTask('+i+')">❌ Reject + Refund</button></div></div>').join(''):'<p class="small">No Tasks yet.</p>';document.getElementById('auditList').innerHTML=audit.length?audit.slice().reverse().map(a=>a.when+' — <b>'+a.who+'</b>: '+a.action).join('<br>'):'No audit yet.';document.getElementById('settingsBox').innerHTML='System: OKOVERSE Same System<br>Users: '+users.length+' | Keys Orders: '+keys.length+' | Tasks: '+tasks.length+' | Audit: '+audit.length+'<br>Modes: A1='+modes.a1+' A2='+modes.a2+'<br>Price Lock: '+(priceLocked?'LOCKED':'UNLOCKED');}
-function approveUser(id){let users=loadK('OKOVERSE_USERS',[]);let u=users.find(x=>x.id===id);if(!u)return;u.status='APPROVED';saveK('OKOVERSE_USERS',users);addAudit(me()?creds[me()].label:'Admin','Approved User '+u.first+' '+u.surname);toast('User Approved ✅');renderAll();}
-function rejectUser(id){if(!confirm('Reject + Delete this user?'))return;let users=loadK('OKOVERSE_USERS',[]).filter(x=>x.id!==id);saveK('OKOVERSE_USERS',users);addAudit(me()?creds[me()].label:'Admin','Rejected/Deleted User');toast('User Rejected');renderAll();}
-function approveKey(i){let keys=loadK('OKOVERSE_KEY_ORDERS',[]);let o=keys[i];if(!o)return;o.status='APPROVED';saveK('OKOVERSE_KEY_ORDERS',keys);let users=loadK('OKOVERSE_USERS',[]);let u=users.find(x=>x.phone===o.phone||(x.first+' '+x.surname)===o.user);if(u){u.keys=(u.keys||0)+parseInt(o.keys||0);saveK('OKOVERSE_USERS',users);}addAudit(me()?creds[me()].label:'Admin','Approved Key Order +'+o.keys+' Keys for '+(o.user||''));toast('Keys Approved ✅');renderAll();}
-function rejectKey(i){let keys=loadK('OKOVERSE_KEY_ORDERS',[]);keys[i].status='REJECTED';saveK('OKOVERSE_KEY_ORDERS',keys);addAudit(me()?creds[me()].label:'Admin','Rejected Key Order');toast('Key Order Rejected');renderAll();}
-function approveTask(i){let tasks=loadK('OKOVERSE_TASKS',[]);tasks[i].status='APPROVED';saveK('OKOVERSE_TASKS',tasks);addAudit(me()?creds[me()].label:'Admin','Approved Task');toast('Task Approved ✅');renderAll();}
-function rejectTask(i){let tasks=loadK('OKOVERSE_TASKS',[]);let t=tasks[i];if(!t)return;let users=loadK('OKOVERSE_USERS',[]);let u=users.find(x=>(x.first+' '+x.surname)===t.by);if(u){u.keys=(u.keys||0)+parseInt(t.keys||0);saveK('OKOVERSE_USERS',users);}t.status='REJECTED';saveK('OKOVERSE_TASKS',tasks);addAudit(me()?creds[me()].label:'Admin','Rejected Task + Refunded Keys');toast('Task Rejected + Refunded');renderAll();}
-function clearAllData(){if(me()!=='ceo')return toast('CEO ONLY');if(!confirm('CEO ONLY: Clear ALL Users + Orders + Audit?'))return;localStorage.removeItem('OKOVERSE_USERS');localStorage.removeItem('OKOVERSE_KEY_ORDERS');localStorage.removeItem('OKOVERSE_TASKS');localStorage.removeItem('OKOVERSE_AUDIT');audit=[];toast('Cleared');renderAll();}
-</script>
-</body>
-</html>
+<div class="tabbar"><button class="on" onclick="go('preview-final.html')">🏠<br>Home</button><button onclick="go('profile.html')">👤<br>Profile</button></div><script>
+function init(){
+  // FIX NaN: NEVER init KEYBAL as [] — it must be a number string
+  const ks=['OKOVERSE_USERS','OKOVERSE_JOBS','OKOVERSE_PROPERTY','OKOVERSE_KEYS','OKOVERSE_SOS','OKOVERSE_AUDIT','OKOVERSE_ERRAND','OKOVERSE_PRODUCTS','OKOVERSE_SKILLS','OKOVERSE_CV'];
+  ks.forEach(k=>{if(!localStorage.getItem(k)) localStorage.setItem(k,'[]')});
+  // FIX: If KEYBAL is [] or NaN, reset to 11
+  let bal=parseInt(localStorage.getItem('OKOVERSE_KEYBAL')||'11');
+  if(isNaN(bal)) { bal=11; localStorage.setItem('OKOVERSE_KEYBAL','11'); }
+  if(!localStorage.getItem('OKOVERSE_MODE')) localStorage.setItem('OKOVERSE_MODE','dark');
+  if(localStorage.getItem('OKOVERSE_MODE')==='light'){document.body.classList.add('light');}
+  let s=JSON.parse(localStorage.getItem('OKOVERSE_SESSION')||'null');
+  if(s){ document.getElementById('drawerUser').innerText=s.name+' • '+s.phone; }
+  else { let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]'); if(users.length){ let u=users[users.length-1]; document.getElementById('drawerUser').innerText=(u.fullName||'Uchenna Kalu')+' • '+(u.contact||'0814594929'); } }
+  renderLive(); renderMerit(); log('SYSTEM','Home opened');
+  setInterval(renderLive, 5000);
+}
+function renderLive(){
+  let all=[];
+  let jobs=JSON.parse(localStorage.getItem('OKOVERSE_JOBS')||'[]'); jobs.forEach(j=>all.push({cat:'Jobs', icon:'💼', title:j.title||'Job', info:(j.state||'Lagos')+' • '+(j.price||'₦250k/month')+' • '+(j.created||'2m ago'), badge:'2 new', cls:'', extra:''}));
+  let props=JSON.parse(localStorage.getItem('OKOVERSE_PROPERTY')||'[]'); props.forEach(p=>all.push({cat:'Property', icon:'🏠', title:p.title||'Property', info:(p.state||'Surulere')+' • '+(p.price||'₦1.2m/year')+' • Available now', badge:'Verified', cls:'ver', extra:''}));
+  let errs=JSON.parse(localStorage.getItem('OKOVERSE_ERRAND')||'[]'); errs.forEach(e=>all.push({cat:'Errand', icon:'📦', title:e.title||'Errand', info:(e.state||'Ikeja')+' • '+(e.price||'₦2,000 fee')+' • 8m ago', badge:'Pending', cls:'pend', extra:''}));
+  let keys=JSON.parse(localStorage.getItem('OKOVERSE_KEYS')||'[]'); keys.forEach(k=>all.push({cat:'Keys', icon:'🔑', title:k.title||'Keys', info:(k.state||'Lekki')+' • Request access • 12m ago', badge:'Pending', cls:'pend', extra:'Awaiting pickup'}));
+  let sos=JSON.parse(localStorage.getItem('OKOVERSE_SOS')||'[]'); sos.forEach(s=>all.push({cat:'SOS', icon:'🛡️', title:s.title||'SOS Alert', info:(s.state||'Yaba')+' • Responding now • 1m ago', badge:'● Live', cls:'live', extra:''}));
+  let el=document.getElementById('liveFeed');
+  if(!all.length){
+    el.innerHTML='<div class="card"><div class="icon">💼</div><div><b>Jobs</b><br><b>Frontend Developer</b><br><small>Lagos (Remote) • ₦250k/month • 5 applicants • 2m ago</small></div><span class="badge">2 new</span></div><div class="card"><div class="icon">🏠</div><div><b>Property</b><br><b>2-bedroom Flat</b><br><small>Surulere • ₦1.2m/year • Available now • 4m ago</small></div><span class="badge ver">Verified</span></div><div class="card"><div class="icon">📦</div><div><b>Errand</b><br><b>Pickup groceries from Shoprite • Ikeja</b><br><small>₦2,000 fee • 8m ago</small></div><span class="badge pend">Pending</span></div><div class="card"><div class="icon">🔑</div><div style="flex:1"><b>Keys</b><br><b>Spare office keys</b><br><small>Lekki • Request access • 12m ago</small></div><div style="text-align:right"><span class="badge pend">Pending</span><br><span class="badge await">Awaiting pickup</span></div></div><div class="card"><div class="icon">🛡️</div><div><b>SOS</b><br><b>Emergency: Roadside assistance needed</b><br><small>Yaba • Responding now • 1m ago</small></div><span class="badge live">● Live</span></div>';
+    return;
+  }
+  all=all.reverse().slice(0,10);
+  el.innerHTML=all.map(a=>'<div class="card"><div class="icon">'+a.icon+'</div><div style="flex:1"><b>'+a.cat+'</b><br><b>'+a.title+'</b><br><small>'+a.info+'</small></div><div style="text-align:right"><span class="badge '+a.cls+'">'+a.badge+'</span>'+(a.extra?'<br><span class="badge await">'+a.extra+'</span>':'')+'</div></div>').join('');
+}
+function filterFeed(){
+  let q=(document.getElementById('homeSearch').value||'').toLowerCase();
+  if(!q){ renderLive(); return; }
+  let cards=document.querySelectorAll('#liveFeed .card');
+  cards.forEach(c=>{ c.style.display=c.innerText.toLowerCase().includes(q)?'flex':'none'; });
+}
+// FIX SEARCH: No more search.html 404 — Search stays on Home, filters Task Posts
+function doSearch(){ closeFolder(); document.getElementById('homeSearch').focus(); document.getElementById('homeSearch').scrollIntoView({behavior:'smooth'}); showToast('Type to search Task Posts 🔍'); }
+function renderMerit(){
+  let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');
+  let el=document.getElementById('meritList');
+  if(!users.length){ el.innerHTML='<div><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100"><div><b>Tolu</b><br><small>120 pts • Jobs</small></div></div><div><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100"><div><b>Amina</b><br><small>98 pts • Errands</small></div></div><div><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"><div><b>David</b><br><small>76 pts • SOS</small></div></div>'; return; }
+  el.innerHTML=users.slice(0,5).map(u=>'<div><div style="font-size:28px">'+(u.gender==='Female'?'👩🏾':'👨🏾')+'</div><div><b>'+u.fullName.split(' ')[0]+'</b><br><small>'+(u.state||'')+' • Verified</small></div></div>').join('');
+}
+function openFolder(){ document.getElementById('drawer').style.display='block'; log('NAV','Folder opened'); }
+function closeFolder(){ document.getElementById('drawer').style.display='none'; }
+function toggleContact(){ let b=document.getElementById('contactBox'); b.style.display=b.style.display==='none'?'block':'none'; }
+// FIX CONTACT: Do NOT use window.location / window.open — it causes black screen. Just show + copy, stay in app.
+function contactEmail(){ document.getElementById('contactInfo').innerText='📧 Email: support@okoverse.com — Copied! Paste in your mail app.'; try{navigator.clipboard.writeText('support@okoverse.com');}catch(e){} showToast('Email copied: support@okoverse.com 📧'); log('CONTACT','Email copied'); }
+function contactGoogle(){ document.getElementById('contactInfo').innerText='💬 Google Chat: OKOVERSE Support — Search OKOVERSE in Google Chat.'; showToast('Google Chat: Search OKOVERSE 💬'); log('CONTACT','Google Chat'); }
+function contactTelegram(){ document.getElementById('contactInfo').innerText='✈️ Telegram: @OKOVERSE — Copied! Paste in Telegram.'; try{navigator.clipboard.writeText('@OKOVERSE');}catch(e){} showToast('Telegram copied: @OKOVERSE ✈️'); log('CONTACT','Telegram copied'); }
+function doLogout(){ if(confirm('Log out of OKOVERSE?')){ localStorage.removeItem('OKOVERSE_SESSION'); log('LOGOUT','User logged out'); location.href='preview-login.html'; } }
+function toggleMode(){ let l=document.body.classList.toggle('light'); localStorage.setItem('OKOVERSE_MODE',l?'light':'dark'); }
+function go(p){ log('NAV','Home → '+p); location.href=p; }
+function showToast(msg){ let t=document.getElementById('toast'); t.innerText=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2500); }
+function log(who,what){ try{ let a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]'); a.push({who,what,time:new Date().toLocaleString()}); localStorage.setItem('OKOVERSE_AUDIT', JSON.stringify(a)); }catch(e){} }
+init();
+</script></body></html>
