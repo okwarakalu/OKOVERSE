@@ -38,8 +38,6 @@
 <a href="#" id="linkWhats">💚 WhatsApp</a>
 </div>
 <button class="mItem" onclick="location.href='oko-home.html'">🏪 Live Market</button>
-<button class="mItem" onclick="location.href='oko-home.html'">🏠 Home (New)</button>
-<button class="mItem" onclick="location.href='admin.html'">🛡️ Admin One</button>
 <button class="mItem red" onclick="logout()">🚪 Log Out</button>
 <button class="mItem" onclick="closeMenu()">✕ Close</button>
 </div>
@@ -94,7 +92,6 @@ function refresh(){
   document.getElementById('skillLabel').textContent=u.skill||'Member';
   document.getElementById('rentUser').textContent='@'+(u.name||'user').toLowerCase().replace(/\s+/g,'.');
   try{var a=JSON.parse(localStorage.getItem('OKOVERSE_AUDIT')||'[]');document.getElementById('auditCount').textContent='Audit: '+a.length;}catch(e){}
-  // CONTACTS FROM ADMIN - editable, no code needed
   var c=getContacts(); var me=u.name||'OKOVERSE User';
   var e=document.getElementById('linkEmail');
   if(c.email){ e.href='mailto:'+c.email+'?subject=OKOVERSE%20Support%20-%20'+encodeURIComponent(me); e.textContent='📧 Email - '+c.email; e.classList.remove('disabled'); }
