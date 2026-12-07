@@ -36,7 +36,19 @@ WhatsApp: <input id="cWhatsapp" placeholder="080...">
 <button onclick="saveContact()">💾 Save Contact</button>
 
 <h3>📜 Audit Trail</h3>
-<div id="auditList"></div><script>
+<div id="auditList"></div><h3>🔐 MASTER: Control Second Admin (Admin 2)</h3>
+<div class="card" id="accessBox"></div>
+
+<div class="card">
+<h3>🔑 Set Admin 2 Staff Password</h3>
+<p class="small">Staff uses this to login to admin2.html. Default is <b>admin2</b> until you change it.</p>
+<input id="admin2PassInput" type="text" placeholder="Enter new Staff Password e.g. staff123">
+<button onclick="setAdmin2Pass()">💾 Save Staff Password</button>
+<p class="small" id="admin2PassMsg"></p>
+</div>
+<p class="small">Admin 2 file = <b>admin2.html</b> — Only Approval / Registration / ID Verification. No Prices, No Agents, No Settings. Every Admin 2 action appears here in Audit Trail above as "ADMIN 2".</p>
+
+<script>
 function get(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
 function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
 function renderUsers(){
@@ -55,28 +67,31 @@ function approveTask(id){let ts=get('OKOVERSE_TASKS',[]);let t=ts.find(x=>x.id==
 function rejectTask(id){let ts=get('OKOVERSE_TASKS',[]);let t=ts.find(x=>x.id===id);t.status='REJECTED';set('OKOVERSE_TASKS',ts);renderTasks();}
 function renderPrices(){let p=get('OKOVERSE_PRICES',{HIRE_ME:2,VACANCY:5,ERRAND:3,DELIVERY:4,PROPERTY:6,PRODUCT:4,RENT_ME:4,TUTOR:3,EVENT:4,FOOD:3,EMERGENCY:6});document.getElementById('priceBox').innerHTML=Object.keys(p).map(k=>k+' — Keys / Day: <input id="price_'+k+'" type="number" value="'+p[k]+'">').join('');}
 function savePrices(){let p={};['HIRE_ME','VACANCY','ERRAND','DELIVERY','PROPERTY','PRODUCT','RENT_ME','TUTOR','EVENT','FOOD','EMERGENCY'].forEach(k=>p[k]=parseInt(document.getElementById('price_'+k).value||0));set('OKOVERSE_PRICES',p);alert('Prices Saved!');}
-function saveSys(){localStorage.setItem('OKOVERSE_ACCEPT_COST',document.getElementById('acceptCost').value);localStorage.setItem('OKOVERSE_AUTO_APPROVE',document.getElementById('autoAp').value);alert('Settings Saved!');}
-function renderAgents(){let a=get('OKOVERSE_AGENTS',[]);document.getElementById('agentList').innerHTML=a.map((x,i)=>'<div class="card">'+x.name+' — '+x.details+' <button onclick="delAgent('+i+')">Delete</button></div>').join('')||'No agents yet';}
+function saveSys(){localStorage.setItem('OKOVERSE_ACCEPT_COST',document.getElementById('acceptCost').value);localStorage.setItem('OKOVERSE_AUTO_APPROVE',document.getElementById('autoAp').value);alert('Settings Saved!');}function renderAgents(){let a=get('OKOVERSE_AGENTS',[]);document.getElementById('agentList').innerHTML=a.map((x,i)=>'<div class="card">'+x.name+' — '+x.details+' <button onclick="delAgent('+i+')">Delete</button></div>').join('')||'No agents yet';}
 function addAgent(){let a=get('OKOVERSE_AGENTS',[]);if(!document.getElementById('agName').value) return alert('Enter Agent Name');a.push({name:document.getElementById('agName').value,details:document.getElementById('agDetails').value});set('OKOVERSE_AGENTS',a);document.getElementById('agName').value='';document.getElementById('agDetails').value='';renderAgents();}
 function delAgent(i){let a=get('OKOVERSE_AGENTS',[]);a.splice(i,1);set('OKOVERSE_AGENTS',a);renderAgents();}
 function saveContact(){set('OKOVERSE_CONTACT',{email:document.getElementById('cEmail').value,telegram:document.getElementById('cTelegram').value,whatsapp:document.getElementById('cWhatsapp').value});alert('Contact Saved!');}
 function renderAudit(){let a=get('OKOVERSE_AUDIT',[]);document.getElementById('auditList').innerHTML=a.slice(-50).reverse().map(x=>'<div class="small">'+x.when+' — <b>'+x.who+'</b> — '+x.action+'</div>').join('')||'No audit yet';}
-
-// --- MASTER CONTROLS SECOND ADMIN ACCESS ---
 function renderAccess(){
 let acc=get('OKOVERSE_ADMIN2_ACCESS',{approveTasks:true,approveUsers:true,verifyID:true,login:true});
 let box=document.getElementById('accessBox'); if(!box) return;
 box.innerHTML='<label><input type="checkbox" id="accLogin" '+(acc.login?'checked':'')+'> Admin 2 Can Login</label><label><input type="checkbox" id="accTasks" '+(acc.approveTasks?'checked':'')+'> Admin 2 Can Approve Tasks</label><label><input type="checkbox" id="accUsers" '+(acc.approveUsers?'checked':'')+'> Admin 2 Can Approve Users / Registration</label><label><input type="checkbox" id="accID" '+(acc.verifyID?'checked':'')+'> Admin 2 Can Verify Identity</label><button onclick="saveAccess()">💾 Save Access Control</button>';
 }
 function saveAccess(){let acc={login:document.getElementById('accLogin').checked,approveTasks:document.getElementById('accTasks').checked,approveUsers:document.getElementById('accUsers').checked,verifyID:document.getElementById('accID').checked};set('OKOVERSE_ADMIN2_ACCESS',acc);let a=get('OKOVERSE_AUDIT',[]);a.push({when:new Date().toLocaleString(),who:'MASTER ADMIN',action:'Changed Admin 2 Access: '+JSON.stringify(acc)});set('OKOVERSE_AUDIT',a);alert('Admin 2 Access Saved!');renderAudit();}
-
+function setAdmin2Pass(){
+let p=document.getElementById('admin2PassInput').value.trim();
+if(!p) return alert('Enter a password first');
+localStorage.setItem('OKOVERSE_ADMIN2_PASS',p);
+let a=get('OKOVERSE_AUDIT',[]);
+a.push({when:new Date().toLocaleString(),who:'MASTER ADMIN',action:'Changed Admin 2 Staff Password'});
+set('OKOVERSE_AUDIT',a);
+document.getElementById('admin2PassMsg').textContent='✅ Staff Password Saved! Staff can now login to admin2.html with: '+p;
+alert('✅ Staff Password Saved: '+p);
+renderAudit();
+}
 document.getElementById('acceptCost').value=localStorage.getItem('OKOVERSE_ACCEPT_COST')||'2';
 document.getElementById('autoAp').value=localStorage.getItem('OKOVERSE_AUTO_APPROVE')||'true';
 let c=get('OKOVERSE_CONTACT',{email:'',telegram:'',whatsapp:''});document.getElementById('cEmail').value=c.email||'';document.getElementById('cTelegram').value=c.telegram||'';document.getElementById('cWhatsapp').value=c.whatsapp||'';
-renderUsers();renderTasks();renderPrices();renderAgents();renderAudit();
-</script>
-
-<h3>🔐 MASTER: Control Second Admin (Admin 2)</h3>
-<div class="card" id="accessBox"></div>
-<p class="small">Admin 2 file = <b>admin2.html</b> — Only Approval / Registration / ID Verification. No Prices, No Agents, No Settings. Every Admin 2 action appears here in Audit Trail above as "ADMIN 2".</p>
-</body></html>
+let curPass=localStorage.getItem('OKOVERSE_ADMIN2_PASS')||'admin2';document.getElementById('admin2PassInput').value=curPass;
+renderUsers();renderTasks();renderPrices();renderAgents();renderAudit();renderAccess();
+</script></body></html>
