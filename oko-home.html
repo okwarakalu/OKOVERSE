@@ -2,63 +2,94 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OKOVERSE - Live Market</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding-bottom:90px}
-.top{display:flex;align-items:center;gap:10px;padding:12px;background:#13294B;position:sticky;top:0;z-index:10}
-.searchBar{display:flex;gap:6px;padding:10px}.searchBar button{flex:1;padding:10px;border:0;border-radius:20px;background:#13294B;color:#fff;cursor:pointer}.searchBar button.active{background:#D4AF37;color:#0A1931;font-weight:900}
-.searchBox{padding:0 10px;display:none}.searchBox.show{display:block}.searchBox input{width:100%;padding:11px;border-radius:9px;border:1px solid #ddd;color:#000}
-.card{background:#13294B;border-radius:14px;padding:14px;margin:10px;border:1px solid #FFFFFF1A}
-.btn-gold{width:100%;padding:11px;border:0;border-radius:10px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin-top:8px}
-.btn-dark{width:100%;padding:10px;border:0;border-radius:10px;background:#fff;color:#0A1931;font-weight:800;cursor:pointer;margin-top:6px}
-.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:#13294B;border-top:1px solid #FFFFFF22}.bottom a{flex:1;text-align:center;padding:12px;color:#fff;text-decoration:none}.bottom a.active{color:#D4AF37;font-weight:900}
-.small{font-size:12px;opacity:.75}.viral{border:2px solid #D4AF37!important;background:#2A1A00!important}
+body{margin:0;font-family:Arial;background:#0A1931;color:#fff;padding:14px}h1{color:#D4AF37;text-align:center}h3{color:#D4AF37}button{padding:10px 14px;border:0;border-radius:8px;background:#D4AF37;color:#0A1931;font-weight:900;cursor:pointer;margin:4px 2px}.card{background:#13294B;padding:12px;border-radius:12px;margin:8px 0;border:1px solid #1E3A5F}.viral{border:2px solid #D4AF37;background:#2A1F00}.small{font-size:12px;opacity:.75}input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #ddd;color:#000;margin:6px 0;box-sizing:border-box}.badge{background:#D4AF37;color:#0A1931;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:900}
 </style></head><body>
-<div class="top"><b>🏪 OKOVERSE — LIVE MARKET</b><span style="margin-left:auto" id="topKeys">0 Keys</span></div>
-<div class="searchBar">
-<button id="btnWorker" onclick="toggleSearch('worker')">🔍 Search Worker</button>
-<button id="btnSkill" onclick="toggleSearch('skill')">🔍 Search Skill</button>
-<button id="btnState" onclick="toggleSearch('state')">🔍 Search State</button>
+<h1>🌍 OKOVERSE — Live Market</h1>
+<p style="text-align:center" class="small">Hire • Buy • Sell • Rent • Errands — All in One Place</p>
+
+<div style="text-align:center">
+<button onclick="location.href='oko-office.html'">🏢 My Office</button>
+<button onclick="location.href='index.html'">🔐 Login / Sign Up</button>
 </div>
-<div class="searchBox" id="boxWorker"><input id="inWorker" placeholder="Search worker name e.g. Ada" oninput="renderLiveTasks()"></div>
-<div class="searchBox" id="boxSkill"><input id="inSkill" placeholder="Search skill / task e.g. Plumber, Errand" oninput="renderLiveTasks()"></div>
-<div class="searchBox" id="boxState"><input id="inState" placeholder="Search state e.g. Lagos, Abuja" oninput="renderLiveTasks()"></div>
-<div id="liveTasks"></div>
-<div class="bottom"><a href="oko-home.html" class="active">🏪 Live Market</a><a href="oko-office.html">💼 My Office</a></div><script>
-let user=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null'); if(user) document.getElementById('topKeys').textContent=(user.keys||0)+' Keys';
-function toggleSearch(k){['worker','skill','state'].forEach(x=>{let box=document.getElementById('box'+x[0].toUpperCase()+x.slice(1));let btn=document.getElementById('btn'+x[0].toUpperCase()+x.slice(1));if(x===k){let show=!box.classList.contains('show');box.classList.toggle('show',show);btn.classList.toggle('active',show);}else{box.classList.remove('show');btn.classList.remove('active');}});}
-function getAcceptCost(){try{return parseInt(localStorage.getItem('OKOVERSE_ACCEPT_COST')||'2');}catch(e){return 2;}}
-function renderLiveTasks(){
-let tasks=JSON.parse(localStorage.getItem('OKOVERSE_TASKS')||'[]');let now=Date.now();let changed=false;
-tasks.forEach(t=>{if(t.status==='APPROVED'&&t.expires&&now>t.expires){t.status='EXPIRED';changed=true;}});if(changed) localStorage.setItem('OKOVERSE_TASKS',JSON.stringify(tasks));
-let live=tasks.filter(t=>t.status==='APPROVED'&&t.expires>now);
-live.sort((a,b)=>{let sa=(a.extra&&a.extra.viral?100:0)+(a.type==='EMERGENCY'?50:0);let sb=(b.extra&&b.extra.viral?100:0)+(b.type==='EMERGENCY'?50:0);return (sb-sa)||(b.created-a.created);});
-let w=(document.getElementById('inWorker').value||'').toLowerCase(), s=(document.getElementById('inSkill').value||'').toLowerCase(), st=(document.getElementById('inState').value||'').toLowerCase();
-if(w) live=live.filter(t=>t.owner.toLowerCase().includes(w)||t.title.toLowerCase().includes(w));
-if(s) live=live.filter(t=>(t.type+' '+t.title+' '+t.desc).toLowerCase().includes(s));
-if(st) live=live.filter(t=>t.loc.toLowerCase().includes(st));
-let box=document.getElementById('liveTasks');let cost=getAcceptCost();
-if(!live.length){box.innerHTML='<p style="text-align:center;opacity:.7;padding:20px">No live tasks yet. Be first to post from My Office!</p>';return;}
-box.innerHTML=live.map(t=>`<div class="card ${(t.extra&&t.extra.viral)?'viral':''}">
-${(t.extra&&t.extra.viral)?'<div style="color:#D4AF37;font-weight:900">🔥 GO VIRAL — TOP</div>':''}
-<b>${t.type} — ${t.title}</b><br><span>${t.desc||''}</span><br>
-<span class="small">📍 ${t.loc} • 💰 ₦${t.price} • 👤 ${t.owner}</span><br>
-<span class="small">Posted: ${new Date(t.created).toLocaleString()}</span>
-<button class="btn-gold" onclick="acceptTask(${t.id})">✅ Accept Task — ${cost} Keys → Chat Opens</button>
-<button class="btn-dark" onclick="favTask(${t.id},'${t.title.replace(/'/g,'')}')">🔖 Save to Favourites</button>
-</div>`).join('');
+
+<div class="card">
+<h3>🔍 Search & Filter Market</h3>
+<input id="searchBox" placeholder="Search e.g. Plumber, Wuse, iPhone..." oninput="renderMarket()">
+<select id="filterType" onchange="renderMarket()"><option value="ALL">All Types</option><option value="HIRE_ME">HIRE ME</option><option value="VACANCY">VACANCY</option><option value="ERRAND">ERRAND</option><option value="DELIVERY">DELIVERY</option><option value="PROPERTY">PROPERTY</option><option value="PRODUCT">PRODUCT</option><option value="RENT_ME">RENT ME</option><option value="TUTOR">TUTOR</option><option value="EVENT">EVENT</option><option value="FOOD">FOOD</option><option value="EMERGENCY">EMERGENCY</option></select>
+<select id="filterState" onchange="renderMarket()"><option value="ALL">All States</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>FCT - Abuja</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Lagos</option><option>Nasarawa</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Rivers</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option></select>
+</div>
+
+<div id="marketList"></div>
+<p class="small" style="text-align:center">OKOVERSE • Only APPROVED tasks show here • Viral tasks show first</p><script>
+function get(k,f){try{let v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function set(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function fmtLeft(expires){
+if(!expires) return '';
+let ms=expires-Date.now();
+if(ms<=0) return '⛔ EXPIRED';
+let d=Math.floor(ms/86400000);let h=Math.floor((ms%86400000)/3600000);let m=Math.floor((ms%3600000)/60000);
+if(d>0) return '⏳ '+d+'d '+h+'h left';
+if(h>0) return '⏳ '+h+'h '+m+'m left';
+return '⏳ '+m+'m left';
 }
-function acceptTask(taskId){
-let tasks=JSON.parse(localStorage.getItem('OKOVERSE_TASKS')||'[]');let t=tasks.find(x=>x.id===taskId);if(!t) return;
-let me=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null');if(!me) return alert('Login first');
-if(t.ownerPhone===me.phone) return alert('This is your own task');
-let cost=getAcceptCost();let users=JSON.parse(localStorage.getItem('OKOVERSE_USERS')||'[]');let idx=users.findIndex(u=>u.phone===me.phone);
-if((users[idx].keys||0)<cost) return alert('Not enough Keys! Need '+cost+' Keys. Go to Office → Key Shop.');
-users[idx].keys-=cost;localStorage.setItem('OKOVERSE_USERS',JSON.stringify(users));sessionStorage.setItem('OKOVERSE_USER',JSON.stringify(users[idx]));
-let chats=JSON.parse(localStorage.getItem('OKOVERSE_CHATS')||'[]');let chat={id:Date.now(),taskId:t.id,title:t.type+' — '+t.title,members:[t.ownerPhone,me.phone],created:Date.now()};chats.push(chat);localStorage.setItem('OKOVERSE_CHATS',JSON.stringify(chats));
-let acc=JSON.parse(localStorage.getItem('OKOVERSE_ACCEPTS')||'[]');acc.push({taskId:t.id,type:t.type,title:t.title,ownerPhone:t.ownerPhone,accepterPhone:me.phone,accepterName:me.first+' '+me.surname,chatId:chat.id});localStorage.setItem('OKOVERSE_ACCEPTS',JSON.stringify(acc));
-let notifs=JSON.parse(localStorage.getItem('OKOVERSE_NOTIFS')||'[]');notifs.push({id:Date.now(),toPhone:t.ownerPhone,text:'✅ '+me.first+' accepted your '+t.type+' — Chat Room opened!',when:new Date().toLocaleString()});localStorage.setItem('OKOVERSE_NOTIFS',JSON.stringify(notifs));
-let h=JSON.parse(localStorage.getItem('OKOVERSE_WALLET_HIST')||'[]');h.push({phone:me.phone,when:new Date().toLocaleString(),change:'-'+cost,reason:'Accept '+t.type});localStorage.setItem('OKOVERSE_WALLET_HIST',JSON.stringify(h));
-alert('✅ Accepted! '+cost+' Keys deducted. Chat Room opened with '+t.owner);location.href='oko-office.html';
+function renderMarket(){
+let tasks=get('OKOVERSE_TASKS',[]);
+let users=get('OKOVERSE_USERS',[]);
+// 1. Only APPROVED + Not Expired
+let live=tasks.filter(t=>{
+if(t.status!=='APPROVED') return false;
+if(t.expires && t.expires < Date.now()) return false;
+return true;
+});
+// 2. Search + Filter
+let q=(document.getElementById('searchBox').value||'').toLowerCase();
+let ft=document.getElementById('filterType').value;
+let fs=document.getElementById('filterState').value;
+live=live.filter(t=>{
+if(ft!=='ALL' && t.type!==ft) return false;
+if(q && !((t.title+' '+t.desc+' '+t.loc+' '+t.owner).toLowerCase().includes(q))) return false;
+if(fs!=='ALL'){
+let owner=users.find(u=>u.phone===t.ownerPhone);
+if(!owner || owner.state!==fs) return false;
 }
-function favTask(id,title){let me=JSON.parse(sessionStorage.getItem('OKOVERSE_USER')||'null');if(!me) return alert('Login first');let f=JSON.parse(localStorage.getItem('OKOVERSE_FAVS')||'[]');if(f.find(x=>x.taskId===id&&x.phone===me.phone)) return alert('Already saved');f.push({phone:me.phone,taskId:id,title});localStorage.setItem('OKOVERSE_FAVS',JSON.stringify(f));alert('✅ Saved to Favourites');}
-renderLiveTasks();setInterval(renderLiveTasks,10000);
-</script></body></html>
+return true;
+});
+// 3. Sort: VIRAL FIRST, then Newest First
+live.sort((a,b)=>{
+let av=a.extra&&a.extra.viral?1:0;let bv=b.extra&&b.extra.viral?1:0;
+if(bv!==av) return bv-av;
+return (b.approvedAt||b.createdAt||0)-(a.approvedAt||a.createdAt||0);
+});
+let box=document.getElementById('marketList');
+if(!live.length){box.innerHTML='<div class="card">No live tasks yet. Be the first to post!</div>';return;}
+box.innerHTML=live.map(t=>{
+let isViral=t.extra&&t.extra.viral;
+let owner=users.find(u=>u.phone===t.ownerPhone);
+let verified=owner&&owner.idVerified==='VERIFIED'?' ✅ VERIFIED':'';
+return '<div class="card '+(isViral?'viral':'')+'">'+(isViral?'<span class="badge">🔥 VIRAL — SHOWS FIRST</span> ':'')+'<span class="badge">'+t.type+'</span><br><br><b style="font-size:17px">'+t.title+'</b><br>'+(t.desc||'')+'<br><br>📍 '+(t.loc||'')+' • 💰 ₦'+(t.price||0)+' • 👤 '+t.owner+verified+'<br><span class="small">'+fmtLeft(t.expires)+'</span><br><button onclick="contactOwner(\''+t.ownerPhone+'\',\''+(t.title||'').replace(/\'/g,'')+'\')">💬 Chat / Contact Owner</button> <button onclick="viewOwner(\''+t.ownerPhone+'\')">👤 View Profile</button></div>';
+}).join('');
+}
+function contactOwner(phone,title){
+let mePhone=localStorage.getItem('OKOVERSE_LOGGED');
+if(!mePhone) return alert('Please Login first to contact owner');
+if(mePhone===phone) return alert('This is your own task');
+let msg=encodeURIComponent('Hi, I saw your OKOVERSE task: '+title+'. I am interested.');
+// Use owner phone as WhatsApp if available
+window.open('https://wa.me/234'+phone.replace(/^0/,'' )+'?text='+msg,'_blank');
+}
+function viewOwner(phone){
+let users=get('OKOVERSE_USERS',[]);
+let u=users.find(x=>x.phone===phone);
+if(!u) return alert('Profile not found');
+alert('👤 '+u.first+' '+u.surname+'\n📍 '+u.state+' / '+u.lga+'\n'+(u.idVerified==='VERIFIED'?'✅ ID VERIFIED':'⚠️ Not Verified')+'\nJoined: '+new Date(u.createdAt).toLocaleDateString());
+}
+renderMarket();
+setInterval(renderMarket,30000);
+</script><script>
+// Auto-refresh countdown every 30 seconds without losing search
+setInterval(()=>{
+let els=document.querySelectorAll('[data-expires]');
+els.forEach(el=>{let e=parseInt(el.dataset.expires);let ms=e-Date.now();el.textContent=ms<=0?'⛔ EXPIRED':'⏳ '+Math.floor(ms/86400000)+'d '+Math.floor((ms%86400000)/3600000)+'h left';});
+},30000);
+</script>
+</body></html>
